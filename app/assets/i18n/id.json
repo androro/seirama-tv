@@ -1559,7 +1559,7 @@
  "That doesn't look like an RPDB key.": "Itu tidak terlihat seperti kunci RPDB.",
  "That isn't a Jellyfin server.": "Itu bukan server Jellyfin.",
  "That isn't a Seirama TV settings file.": "Itu bukan file setelan Seirama TV.",
- "The GitHub logo follows your theme in About and the developer profile.": "Warna logo GitHub di Tentang dan profil pengembang mengikuti tema.",
+ "The GitHub logo follows your theme in About and the developer profile. Official Android builds check GitHub Releases weekly. You can also check manually in Advanced settings.": "Warna logo GitHub di Tentang dan profil pengembang mengikuti tema. Versi resmi Android memeriksa GitHub Releases setiap minggu. Kamu juga bisa memeriksa pembaruan di Setelan Lanjutan.",
  "The TV could not save the account.": "TV gagal menyimpan akun.",
  "The TV didn't allow it.": "TV tidak mengizinkannya.",
  "The TV didn't let Seirama TV run in the background, so nothing changed. Try again in a minute.": "TV tidak mengizinkan Seirama TV berjalan di latar belakang, jadi tidak ada yang berubah. Coba lagi dalam satu menit.",

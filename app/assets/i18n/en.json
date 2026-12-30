@@ -1559,7 +1559,7 @@
  "That doesn't look like an RPDB key.": "That doesn't look like an RPDB key.",
  "That isn't a Jellyfin server.": "That isn't a Jellyfin server.",
  "That isn't a Seirama TV settings file.": "That isn't a Seirama TV settings file.",
- "The GitHub logo follows your theme in About and the developer profile.": "The GitHub logo follows your theme in About and the developer profile.",
+ "The GitHub logo follows your theme in About and the developer profile. Official Android builds check GitHub Releases weekly. You can also check manually in Advanced settings.": "The GitHub logo follows your theme in About and the developer profile. Official Android builds check GitHub Releases weekly. You can also check manually in Advanced settings.",
  "The TV could not save the account.": "The TV could not save the account.",
  "The TV didn't allow it.": "The TV didn't allow it.",
  "The TV didn't let Seirama TV run in the background, so nothing changed. Try again in a minute.": "The TV didn't let Seirama TV run in the background, so nothing changed. Try again in a minute.",

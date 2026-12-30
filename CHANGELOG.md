@@ -1,7 +1,8 @@
 # Catatan perubahan
 
-## 0.5.8 · 30 Desember 2026
+## 0.5.8 · 31 Desember 2026
 
+- Mengaktifkan pemeriksaan pembaruan mingguan dan manual dari GitHub Releases pada APK resmi Android. Android meminta persetujuan sebelum memasang pembaruan.
 - Menyesuaikan warna logo GitHub di Tentang dan profil androro dengan tema serta fokus remote.
 
 ## 0.5.7 · 30 Desember 2026

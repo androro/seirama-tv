@@ -3,7 +3,7 @@
 Seirama TV · Copyright © 2026 Andro dan kontributor Seirama TV.
 SPDX-License-Identifier: GPL-3.0-only
 
-Seirama TV sebagai satu kesatuan dan perubahan asli didistribusikan dengan GNU GPL versi 3 saja, tanpa jaminan. Teks lisensi utama ada di LICENSE. Kode, aset dan data pihak ketiga mempertahankan ketentuan masing-masing. Perubahan hingga 30 Desember 2026 dicatat di CHANGELOG.md.
+Seirama TV sebagai satu kesatuan dan perubahan asli didistribusikan dengan GNU GPL versi 3 saja, tanpa jaminan. Teks lisensi utama ada di LICENSE. Kode, aset dan data pihak ketiga mempertahankan ketentuan masing-masing. Perubahan hingga 31 Desember 2026 dicatat di CHANGELOG.md.
 
 Seirama TV dikembangkan dari [Free My TV](https://github.com/simbasjungles/free-my-tv) oleh Free My TV contributors. [Lisensi MIT asli](LICENSE-UPSTREAM) disertakan bersama kode dan paket aplikasi. Pengembangan ini mencakup perubahan identitas, antarmuka Android, widget, integrasi musik dan kamera, cuaca lokal, screensaver dan pemisahan konfigurasi pribadi.
 

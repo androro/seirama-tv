@@ -69,3 +69,10 @@ Vorbis	vorbis.txt
 x264	x264.txt
 zlib	zlib.txt
 ZVBI	zvbi.txt
+LLVM libcxx · 64-bit	libcxx_r563880c.txt
+LLVM libcxxabi · 64-bit	libcxxabi_r563880c.txt
+LLVM libunwind · 64-bit	libunwind_r563880c.txt
+LLVM compiler-rt · 64-bit	compiler-rt_r563880c.txt
+LLVM compiler-rt · 32-bit	compiler-rt_r365631b.txt
+GCC libgcc · Android NDK r21e	libgcc.txt
+GCC configuration · Android NDK r21e	gcc-config.txt

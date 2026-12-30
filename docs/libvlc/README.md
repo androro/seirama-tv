@@ -17,6 +17,10 @@ Keempat arsip memiliki 84 nama pustaka statis dan 76 entri nama/versi pkg-config
 
 Beberapa label versi pkg-config berbeda dari nomor arsip. CMakeLists.txt libmysofa 1.2.1 menetapkan PROJECT_VERSION 1.1. libnfs 6.0.2 menetapkan 16.2.0 pada configure.ac. FreeType 2.14.3 memakai version_info 26:6:20. Untuk versi sumber, gunakan nama dan checksum dari resep VLC. Jangan mengganti versi hanya karena perbedaan label.
 
+## Hasil pemeriksaan APK 0.5.8
+
+Pada 31 Desember 2026, perbandingan dengan [simbol resmi 3.7.8](https://artifacts.videolan.org/vlc-android/publish_libs/libvlc-3.7.8.dbg.zip) menemukan kecocokan Build ID dan isi setiap bagian ELF teralokasi yang menyimpan data pada 12 pustaka. Unit kompilasi DWARF memperluas inventaris modul dengan 164 jalur tambahan. Empat berkas spatializer memiliki pemberitahuan domain publik. Pemberitahuan untuk opus_header.c dan json.c disertakan di vlc.txt. Kode access/cache.c berasal dari patch Android 0016. Lihat SOURCES.md dan NATIVE-REVIEW.md pada rilis untuk versi runtime dan batas pemeriksaan.
+
 ## Pemeriksaan ulang
 
 1. Unduh tiap URL dari architectures dan periksa SHA-256 sebelum membuka. Gunakan tar dengan dukungan zstd. Daftar nama berkas .a dengan tar -tf dan baca pasangan Name dan Version pada lib/pkgconfig/*.pc. Tidak perlu menjalankan pustaka.

@@ -2,11 +2,11 @@
 
 # Seirama TV
 
-Launcher TV dengan navigasi remote, pintasan aplikasi, cuaca dan screensaver. Seirama TV adalah pengembangan independen dari [Free My TV](https://github.com/simbasjungles/free-my-tv). Versi awal ini disiapkan untuk pengujian dari kode sumber.
+Launcher TV dengan navigasi remote, pintasan aplikasi, cuaca dan screensaver. Seirama TV adalah pengembangan independen dari [Free My TV](https://github.com/simbasjungles/free-my-tv). Untuk Android TV dan Google TV, gunakan [GitHub Releases](https://github.com/androro/seirama-tv/releases) untuk mencari APK resmi. Versi LG dan Samsung tersedia sebagai kode sumber.
 
 **Android TV v0.5.8** · [GitHub](https://github.com/androro/seirama-tv) · [Catatan perubahan](CHANGELOG.md) · [GPL-3.0-only](LICENSE) · [Kredit](NOTICE.md)
 
-[Instal dengan bantuan AI](#instal-dengan-bantuan-ai) · [Dukungan perangkat](#dukungan-perangkat) · [Mulai di Android TV](#mulai-di-android-tv) · [Build dari sumber](#membangun-aplikasi) · [Privasi](PRIVACY.md) · [Kontribusi](CONTRIBUTING.md)
+[APK Android TV](#instal-apk-resmi-android-tv) · [Instal dengan bantuan AI](#instal-dengan-bantuan-ai) · [Dukungan perangkat](#dukungan-perangkat) · [Mulai di Android TV](#mulai-di-android-tv) · [Build dari sumber](#membangun-aplikasi) · [Privasi](PRIVACY.md) · [Kontribusi](CONTRIBUTING.md)
 
 ## Dukungan perangkat
 
@@ -17,6 +17,12 @@ Launcher TV dengan navigasi remote, pintasan aplikasi, cuaca dan screensaver. Se
 | Samsung Tizen | `SeiramaTV1.SeiramaTV` | Aplikasi web dengan antarmuka bersama LG dan integrasi Samsung |
 
 Fitur yang tersedia bergantung pada model TV, izin, dan data dari aplikasi lain. Tema khusus, karaoke, BMKG dan CCTV di bawah ini berlaku untuk Android. Sebagian antarmuka Android masih menggunakan bahasa Indonesia saat bahasa sistem berbeda.
+
+## Instal APK resmi Android TV
+
+Di [GitHub Releases](https://github.com/androro/seirama-tv/releases), pilih berkas `SeiramaTV.apk` pada rilis yang sesuai. Salin ke TV dan buka dengan pengelola berkas. Jika diminta, izinkan pemasangan dari aplikasi tersebut, lalu konfirmasi di TV. Buka Seirama TV dari daftar aplikasi. Kamu bisa mencoba Beranda tanpa mengganti fungsi tombol Home.
+
+**Sudah memakai APK uji?** Kunci debug dan kunci rilis berbeda. Jika Android menolak pembaruan, jangan hapus aplikasi atau datanya. Ekspor setelan terlebih dahulu dan periksa isi cadangan. Kamera, akun, izin, dan kunci layanan perlu diatur kembali bila kamu memilih memasang ulang. Untuk mempertahankan instalasi uji, lanjutkan memakai build dengan kunci lama.
 
 ## Instal dengan bantuan AI
 
@@ -159,7 +165,7 @@ Build Android, webOS dan Tizen mengabaikan konfigurasi pribadi di komputer serta
 
 Masukkan alamat dan port ONVIF di TV. HTTP lokal hanya untuk IPv4 privat yang dipilih pengguna pada subnet Wi-Fi atau Ethernet yang terhubung langsung ke TV, tanpa VPN, pengalihan atau pemindaian jaringan. HTTP tidak mengenkripsi lalu lintas. Gunakan hanya jaringan tepercaya.
 
-Baca [privasi](PRIVACY.md), [panduan kontribusi dan rilis](CONTRIBUTING.md) dan [kredit](NOTICE.md). Pembaruan Android dinonaktifkan sampai sidik jari sertifikat rilis dikonfigurasi. Aplikasi web diperbarui secara manual.
+Baca [privasi](PRIVACY.md), [panduan kontribusi dan rilis](CONTRIBUTING.md) dan [kredit](NOTICE.md). Pemeriksaan pembaruan di **Setelan → Lanjutan → Pembaruan** tersedia pada APK resmi Android. Build debug melewati pemeriksaan tersebut. Aplikasi web diperbarui secara manual.
 
 ## Dukung pengembang
 

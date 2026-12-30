@@ -541,6 +541,48 @@
       "sha256": "35ce0ee1741ea38def304ddfe84a958901413aa829698357f0bee5bb8f0a223b",
       "sha512": "0e07e7d37f2013164d75b530a5528f54847271fd20f3b7bedb192a05d1f61dcf006d10dc2927efe155a01eddcc57b940bc31d8ac88d5dfc4f1a09771caa84e0a",
       "url": "https://download.videolan.org/pub/contrib/cddb/libcddb-1.3.2.tar.bz2"
+    },
+    {
+      "id": "libcxx_r563880c",
+      "name": "libcxx-r563880c.tar.gz",
+      "sha256": "5f52f9b180fc4626dc49140ed6123eb47152b4ba551e5f2179253fb1dae34e0f",
+      "url": "https://android.googlesource.com/toolchain/llvm-project/+archive/5e96669f06077099aa41290cdb4c5e6fa0f59349/libcxx.tar.gz"
+    },
+    {
+      "id": "libcxxabi_r563880c",
+      "name": "libcxxabi-r563880c.tar.gz",
+      "sha256": "a2c5f55be35fb160345b9c94fd2e478faef752ce28526ad39adf196a86d03305",
+      "url": "https://android.googlesource.com/toolchain/llvm-project/+archive/5e96669f06077099aa41290cdb4c5e6fa0f59349/libcxxabi.tar.gz"
+    },
+    {
+      "id": "libunwind_r563880c",
+      "name": "libunwind-r563880c.tar.gz",
+      "sha256": "e33d2ef761fbbc1ab67eb53fdbbe8fdd586b5b583c8b3a030ffd6fcb4b443f9e",
+      "url": "https://android.googlesource.com/toolchain/llvm-project/+archive/5e96669f06077099aa41290cdb4c5e6fa0f59349/libunwind.tar.gz"
+    },
+    {
+      "id": "compiler-rt_r563880c",
+      "name": "compiler-rt-r563880c.tar.gz",
+      "sha256": "f14ee57d3414712b228d0299a110880741b1bb4d131781253219a6a81b23b1b1",
+      "url": "https://android.googlesource.com/toolchain/llvm-project/+archive/5e96669f06077099aa41290cdb4c5e6fa0f59349/compiler-rt.tar.gz"
+    },
+    {
+      "id": "compiler-rt_r365631b",
+      "name": "compiler-rt-r365631b.tar.gz",
+      "sha256": "e097f60eaf365e3f5fc632b18fe56d8e6dafa9df8f15750af320407f20d7c793",
+      "url": "https://android.googlesource.com/toolchain/llvm-project/+archive/888a58ee8d6fb1670e1728abe3c37806249dfbcf/compiler-rt.tar.gz"
+    },
+    {
+      "id": "libgcc",
+      "name": "libgcc-ndk-r21e.tar.gz",
+      "sha256": "3a2471465e93671e8a6c7edcfa87ef1e542490e5b44b76c5bb9298a16c2b0c1e",
+      "url": "https://android.googlesource.com/toolchain/gcc/+archive/refs/tags/ndk-r21e/gcc-4.9/libgcc.tar.gz"
+    },
+    {
+      "id": "gcc-config",
+      "name": "gcc-config-ndk-r21e.tar.gz",
+      "sha256": "90f493b37e5cbfe5037cb867cd37a6f4e4a68ba1933d1f4e80299002e279b961",
+      "url": "https://android.googlesource.com/toolchain/gcc/+archive/refs/tags/ndk-r21e/gcc-4.9/config.tar.gz"
     }
   ],
   "libvlcjni": "0c32e70aff29b01a67f5c734f9f7fd72070bbe7b",
