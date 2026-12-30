@@ -4,7 +4,7 @@
 
 Launcher TV dengan navigasi remote, pintasan aplikasi, cuaca dan screensaver. Seirama TV adalah pengembangan independen dari [Free My TV](https://github.com/simbasjungles/free-my-tv). Untuk Android TV dan Google TV, gunakan [GitHub Releases](https://github.com/androro/seirama-tv/releases) untuk mencari APK resmi. Versi LG dan Samsung tersedia sebagai kode sumber.
 
-**Android TV v0.5.8** · [GitHub](https://github.com/androro/seirama-tv) · [Catatan perubahan](CHANGELOG.md) · [GPL-3.0-only](LICENSE) · [Kredit](NOTICE.md)
+**Android TV v0.5.9** · [GitHub](https://github.com/androro/seirama-tv) · [Catatan perubahan](CHANGELOG.md) · [GPL-3.0-only](LICENSE) · [Kredit](NOTICE.md)
 
 [APK Android TV](#instal-apk-resmi-android-tv) · [Instal dengan bantuan AI](#instal-dengan-bantuan-ai) · [Dukungan perangkat](#dukungan-perangkat) · [Mulai di Android TV](#mulai-di-android-tv) · [Build dari sumber](#membangun-aplikasi) · [Privasi](PRIVACY.md) · [Kontribusi](CONTRIBUTING.md)
 
@@ -154,6 +154,21 @@ Buka **Setelan → Lanjutan** untuk mengakses tiga kelompok menu berikut.
 - **Tentang Seirama TV** menampilkan versi, arsitektur proses dan jenis build. Pilih GitHub, Laporkan bug atau Free My TV untuk membuka kode QR. Pilih **androro** untuk membuka profil pengembang, GitHub pribadi, dan menu **Dukung pengembang**. Tekan arah bawah ke **Sumber terbuka** untuk melihat daftar GPL-3.0-only, Lisensi, Kredit, dan Kode sumber.
 
 Di **Tentang Seirama TV → Lisensi → LibVLC Android**, pilih **Lisensi komponen** untuk membaca teks lisensi di TV. [Sumber LibVLC](SOURCES.md) · [Pemberitahuan pihak ketiga](THIRD_PARTY_NOTICES.md) · [Persiapan rilis](CONTRIBUTING.md)
+
+## Cadangan dan migrasi Android
+
+Buka **Setelan → Lanjutan → Cadangkan & pulihkan → Ekspor setelan** pada instalasi lama. Gunakan komputer yang sudah diizinkan di TV. Ganti `IP_TV` dengan alamat perangkat. Simpan cadangan di luar repositori karena isinya bisa memuat lokasi dan daftar aplikasi.
+
+```sh
+python3 tools/settings.py IP_TV pull ../tv-settings.json
+python3 tools/settings.py verify ../tv-settings.json
+```
+
+Bandingkan SHA-256 dengan hasil penyalinan pertama. Pemeriksaan ini memastikan format dan ukuran berkas. Periksa juga pilihan yang ingin dipindahkan sebelum mencopot aplikasi. Ekspor versi lama mungkin belum mencakup tampilan Gallery atau Ambient. Pembaruan dengan sertifikat yang sama biasanya cukup dipasang di atas versi sebelumnya.
+
+**Batas ekspor JSON** meliputi preferensi tampilan, urutan aplikasi, widget, dan lokasi yang didukung. Ekspor tidak menyertakan akun CCTV, kata sandi, token, kunci layanan, foto lokal, atau izin sistem. Siapkan kembali akses tersebut secara terpisah. Jika Seirama adalah Beranda utama, pastikan launcher lain berfungsi sebelum melepasnya. Jangan mencopot aplikasi jika cadangan gagal atau ada data penting yang belum bisa dipulihkan.
+
+Setelah memasang aplikasi tujuan, jalankan `python3 tools/settings.py IP_TV push ../tv-settings.json`. Pilih **Impor setelan** dalam menu yang sama untuk cadangan Seirama TV. Panduan awal menerima sebagian setelan yang kompatibel dari Seirama TV dan Free My TV. Periksa hasil impor dan izin di Pusat Konfigurasi.
 
 ## Setelan setiap TV
 

@@ -26,6 +26,9 @@ final class BackupRules {
             "wxBmkgFirst","wxAqi","neoAlbumBlur","neoBlurMove","neoBlurSaver",
             "nothingDots","nothingClock","nothingLed","nothingCctv",
             "neoAdaptive","neoFastHome","neoLazyLoad","neoSmartCache","neoSmoothPages",
+            "ambientMode","ambientDevice","ambientTime","ambientWeather","ambientTemperature","ambientSong",
+            "ambientZoom","ambientHoldArtist","ambientPrefetch","ambientFade","ambientArtistCredit","ambientSmartCache",
+            "galleryShuffle","galleryColor","galleryCredit","galleryMusicColor","galleryPerSong","neoBigArtwork",
             "neoCard0","neoCard1","neoCard2","neoCard3","neoCard4","neoCard5","neoCard6","neoCard7","neoCard8"));
     /** Comma lists (shelf, top buttons, inputs, services): not set in Home Settings until the person changes them. */
     static final List<String> LISTS = Collections.unmodifiableList(Arrays.asList("servicesOff", "servicesOn", "shelf",
@@ -33,6 +36,11 @@ final class BackupRules {
     static final List<String> CHOICES = Collections.unmodifiableList(Arrays.asList("language", "temperature", "theme",
             "clock", "topContent", "recents", "powerOn", "forecast", "cards", "sleepPlace", "darkFrom", "darkUntil",
             "matMode","matStyle","matSource","matPalette","matStrength","matShape","matMotion","matWall","wxVillage","wxProvince","wxInterval",
+            "ambientPicture","ambientCollection","ambientInterval","ambientRotate","ambientBrightness","ambientArtistWait",
+            "ambientArtistFade","ambientArtistFallback","ambientArtistStyle","ambientCacheMb","ambientCacheDays","ambientInfoMode",
+            "gallerySource","galleryInterval","galleryBrightness","galleryGlass","galleryText","galleryGradient","galleryFit",
+            "galleryIdle","galleryExplore","galleryArtistRotation","galleryArtistFade","galleryArtistPause","galleryArtistStop",
+            "locationCountry","locationProvince","locationCounty","locationDistrict","locationZone",
             "neoBlurStrength","neoBlurLight","neoBlurSpeed","neoBlurFade",
             "blur", "appOptions","neoAppOptions","neoAccent","neoOrder","neoPerformance","neoSaverSize","neoPauseDelay","neoSaverForecast",
             "neoSaverDim","neoSaverRotation","neoLyricSource","neoLyricOffset","neoProviderOrder","neoMusicSwap"));
@@ -68,6 +76,21 @@ final class BackupRules {
         if (LISTS.contains(key)) return value instanceof String && LIST.matcher((String) value).matches();
         if (COIN_UNIT.matcher(key).matches()) return one(value, "", "USD");
         switch (key) {
+            case "ambientCollection": return index(value,10);
+            case "ambientInfoMode": return index(value,5);
+            case "gallerySource": case "galleryInterval": return index(value,6);
+            case "ambientArtistFallback": case "galleryExplore": case "galleryArtistPause": case "galleryArtistStop":
+                return index(value,2);
+            case "ambientPicture": case "ambientInterval": case "ambientRotate": case "ambientArtistWait":
+            case "ambientArtistFade": case "ambientCacheMb": case "ambientCacheDays": case "galleryBrightness":
+            case "galleryIdle": case "galleryArtistFade": return index(value,4);
+            case "ambientBrightness": case "ambientArtistStyle": case "galleryGlass": case "galleryText":
+            case "galleryGradient": case "galleryFit": case "galleryArtistRotation": return index(value,3);
+            case "locationCountry": return value instanceof String && ((String)value).matches("[A-Z]{2}");
+            case "locationZone": return value instanceof String && ((String)value).length()<=80
+                    && java.util.TimeZone.getTimeZone((String)value).getID().equals(value);
+            case "locationProvince": case "locationCounty": case "locationDistrict":
+                return value instanceof String && ((String)value).matches("[^\\p{Cntrl}]{1,100}");
             case "neoProviderOrder": return value instanceof String && ((String)value).matches("(?!(?:.*([2-9]).*\\1))[2-9]{8}");
             case "neoLyricSource": return value instanceof Integer && (Integer)value>=0 && (Integer)value<10;
             case "neoLyricOffset": return value instanceof Integer && (Integer)value>=-5000 && (Integer)value<=5000 && (Integer)value%250==0;
@@ -111,6 +134,10 @@ final class BackupRules {
             case "sleepPlace": return value instanceof Integer && (Integer) value >= 0 && (Integer) value < places;
             default: return false;
         }
+    }
+
+    private static boolean index(Object v,int count) {
+        return v instanceof Integer && (Integer)v>=0 && (Integer)v<count;
     }
 
     private static boolean one(Object value, String... allowed) {

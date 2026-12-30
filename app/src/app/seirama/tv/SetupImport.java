@@ -30,7 +30,10 @@ final class SetupImport {
         String city=obj.optString("city",""),lat=obj.optString("latitude",""),lon=obj.optString("longitude","");
         if(!city.isEmpty() && BackupRules.city(city,lat,lon)){
             out.put("city",city);out.put("latitude",lat);out.put("longitude",lon);
-        }else{out.remove("wxVillage");out.remove("wxProvince");}
+        }else{
+            out.remove("wxVillage");out.remove("wxProvince");
+            for(String key:BackupRules.managed())if(key.startsWith("location"))out.remove(key);
+        }
         return out;
     }
 }

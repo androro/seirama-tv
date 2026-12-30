@@ -6,11 +6,14 @@ This tool only carries that file between the TV and this computer, so a reinstal
 doesn't mean choosing everything again. Your choices only: never a key or a token, and no photos.
 
   python3 tools/settings.py <TV-IP> pull [file]    # after Export settings on the TV; file defaults to seiramatv-settings.json
+  python3 tools/settings.py verify file          # local format, size, count and checksum
   python3 tools/settings.py <TV-IP> push [file]    # then Import settings on the TV
 
 Needs adb (the Android platform tools) and USB debugging on the TV, as for installing the app.
 """
 import json
+import tempfile
+import hashlib
 import os
 import shutil
 import subprocess
@@ -37,34 +40,69 @@ def text(r):
 
 
 def is_settings(data):
+    if not data or len(data) > 65536:
+        return False
     try:
         d = json.loads(data.decode('utf-8'))
-    except ValueError:
+    except (ValueError, RecursionError):
         return False
     return isinstance(d, dict) and any(type(d.get(k)) is int and d[k] == 1 for k in ('seiramatv', 'freemytv')) and isinstance(d.get('settings'), dict)
 
 
+def fetch():
+    with tempfile.TemporaryDirectory() as tmp:
+        path = os.path.join(tmp, NAME)
+        if adb('pull', REMOTE, path).returncode == 0:
+            with open(path, 'rb') as f:
+                return f.read(65537)
+    result = adb('exec-out', 'content', 'read', '--uri', URI)
+    return result.stdout if result.returncode == 0 else b''
+
+
+def verify(data):
+    if not is_settings(data):
+        print('Missing, damaged or unsupported export. Keep the current installation.')
+        return 1
+    count = len(json.loads(data.decode('utf-8'))['settings'])
+    print('Verified format and size. Settings: %d. SHA-256: %s' % (count, hashlib.sha256(data).hexdigest()))
+    return 0
+
+
 def pull(local):
-    r = adb('pull', REMOTE, local)
-    if r.returncode == 0:
-        return 0
-    r2 = adb('exec-out', 'content', 'read', '--uri', URI)
-    if r2.returncode == 0 and is_settings(r2.stdout):
-        with open(local, 'wb') as f:
-            f.write(r2.stdout)
-        return 0
-    print('No settings file could be taken from the TV. Choose Home Settings > Export settings on the TV first.')
-    print('adb said: ' + text(r))
-    return 1
+    data = fetch()
+    if not is_settings(data) or data != fetch():
+        print('No stable settings file. Choose Home Settings > Export settings on the TV first.')
+        return 1
+    try:
+        with open(local, 'xb') as f:
+            f.write(data)
+            f.flush()
+            os.fsync(f.fileno())
+        with open(local, 'rb') as f:
+            if f.read() != data:
+                print('Backup verification failed. Keep the current installation.')
+                return 1
+    except FileExistsError:
+        print('A backup already exists. Choose a new filename.')
+        return 1
+    except OSError:
+        print('Could not save the backup. Check permissions and free space.')
+        return 1
+    return verify(data)
 
 
 def push(local):
     with open(local, 'rb') as f:
         data = f.read()
     adb('shell', 'mkdir', '-p', os.path.dirname(REMOTE))
+    if not is_settings(data):
+        return 1
     r = adb('push', local, REMOTE)
     if r.returncode == 0:
-        return 0
+        if fetch() == data:
+            return 0
+        print('The copy on the TV differs. Do not import it.')
+        return 1
     # Through the app: read from a file on the TV, as tools/photos.py does (fed by `adb exec-in`, `content write` can
     # lose the end of what it's sent, #380).
     staged = adb('push', local, STAGED)
@@ -84,6 +122,13 @@ def push(local):
 def main():
     global SERIAL
     args = sys.argv[1:]
+    if len(args) == 2 and args[0] == 'verify':
+        try:
+            with open(args[1], 'rb') as f:
+                return verify(f.read(65537))
+        except OSError:
+            print('Cannot read the backup.')
+            return 1
     if len(args) < 2 or args[1] not in ('pull', 'push'):
         print(__doc__)
         return 0 if not args else 2
@@ -96,7 +141,7 @@ def main():
         print('Could not connect to %s: %s' % (target, (out.stdout + out.stderr).strip()))
         return 1
     SERIAL = ['-s', target]
-    if PACKAGE not in adb('shell', 'pm', 'list', 'packages', PACKAGE).stdout.decode('utf-8', 'replace'):
+    if 'package:' + PACKAGE not in adb('shell', 'pm', 'list', 'packages', PACKAGE).stdout.decode('utf-8', 'replace').splitlines():
         print('Seirama TV is not installed on this TV.')
         return 1
     local = args[2] if len(args) > 2 else NAME

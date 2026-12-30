@@ -43,7 +43,8 @@ public final class BackupRulesTest {
         }
         check(BackupRules.managed().contains("shelf") && BackupRules.managed().contains("watchOff")
                 && BackupRules.managed().containsAll(Arrays.asList("neoExploreOff","neoAccent","neoOrder","neoCard7","neoLatinReading"))
-                && BackupRules.managed().size() == 74 + 8 + 42 + 10 + 3 + 2, "the managed list");
+                && BackupRules.managed().size() == 92 + 8 + 72 + 10 + 3 + 2
+                && new java.util.HashSet<>(BackupRules.managed()).size() == BackupRules.managed().size(), "the managed list");
         for(String key:new String[]{"nothingDots","nothingClock","nothingLed","nothingCctv"})
             check(BackupRules.managed().contains(key) && ok(key,true) && !ok(key,1),key);
         check(!ok("nothingAppliedV1",true),"Device activation is never exported");
@@ -110,6 +111,16 @@ public final class BackupRulesTest {
                 && !BackupRules.sameRemote(Arrays.asList("190", "191", "313", "4062"), streamer)
                 && !BackupRules.sameRemote(Arrays.asList("190", "191", "x"), streamer)
                 && !BackupRules.sameRemote(Arrays.<String>asList(), streamer), "remote buttons only from the same remote");
+        for (String k : new String[]{"ambientMode","galleryShuffle","ambientFade","galleryMusicColor"})
+            check(ok(k,true) && !ok(k,1) && BackupRules.managed().contains(k), k);
+        for (String k : new String[]{"gallerySource","galleryInterval","ambientInfoMode","ambientCollection",
+                "ambientCacheMb","galleryExplore","galleryArtistRotation","ambientArtistStyle"})
+            check(ok(k,1) && !ok(k,-1) && !ok(k,10) && !ok(k,"0") && BackupRules.managed().contains(k), k);
+        check(ok("ambientCollection",9) && ok("gallerySource",5) && !ok("gallerySource",6),"Gallery & Ambient");
+        check(ok("locationCountry","ID") && ok("locationZone","Asia/Tokyo") && !ok("locationZone","bad"),"location");
+        for(String k:new String[]{"ambientAccess","galleryArtistSearch","galleryUris","ambientArtist","ambientShowSsid",
+                "neoSaverLyrics","translateDetail","setupFinished","teras_local","artistKey"})
+            check(!BackupRules.managed().contains(k)&&!ok(k,true)&&!ok(k,"external"),"private "+k);
         System.out.println("BackupRules: " + assertions + " assertions passed");
     }
 }

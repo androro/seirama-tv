@@ -75,7 +75,12 @@ final class Backup {
                 stream.write(out.toString(1).getBytes(StandardCharsets.UTF_8));
                 stream.getFD().sync();
             }
-            if (!tmp.renameTo(f)) return -1;
+            // A failed write must not replace an earlier, readable export.
+            JSONObject checked = read(tmp);
+            if (checked == null || !out.toString().equals(checked.toString()) || !tmp.renameTo(f)) {
+                tmp.delete();
+                return -1;
+            }
             return settings.length() + remote.length();
         } catch (IOException | JSONException | RuntimeException e) {
             AppLog.w("export settings: " + e);
@@ -143,17 +148,22 @@ final class Backup {
         int changed = 0;
         String languageWas = Prefs.language();
         SharedPreferences.Editor ed = Prefs.store().edit();
-        for (String key : BackupRules.managed()) {   // what the file doesn't name goes back to its default
-            if (!settings.has(key)) ed.remove(key);
+        // Older exports omit whole groups. Keep missing and invalid preferences untouched.
+        String city = text(settings, "city"), lat = text(settings, "latitude"), lon = text(settings, "longitude");
+        boolean location = BackupRules.city(city, lat, lon);
+        if (location) {
+            for(String key : BackupRules.managed()) if(key.startsWith("location")) ed.remove(key);
+            ed.remove("wxVillage").remove("wxProvince");
         }
         for (Iterator<String> it = settings.keys(); it.hasNext(); ) {
             String key = it.next();
             Object v = settings.opt(key);
+            if (!location && (key.startsWith("location") || key.equals("wxVillage") || key.equals("wxProvince"))) continue;
             if (settings.isNull(key) || BackupRules.city().contains(key)) {
                 continue;   // a null is no value; the city is checked together, below
             } else if (key.equals("watchOff") || key.equals("neoExploreOff")) {
                 Set<String> set = packages(v);
-                if (set != null) { ed.putStringSet(key, set); changed++; } else ed.remove(key);
+                if (set != null) { ed.putStringSet(key, set); changed++; }
             } else if (BackupRules.ok(key, v, Arrays.asList(Ui.languages()), Recs.MAX_CARDS, SleepOverlay.PLACES)) {
                 // A Xiaomi TV's remote sends one Home press as a burst, which would read as two: Home Settings doesn't
                 // offer "home" there, and a file from another TV doesn't bring it.
@@ -164,17 +174,9 @@ final class Backup {
                 changed++;
             }
         }
-        String city = text(settings, "city"), lat = text(settings, "latitude"), lon = text(settings, "longitude");
-        if (BackupRules.city(city, lat, lon) ||
-                !settings.has("city") && !settings.has("latitude") && !settings.has("longitude")) {
-            ed.remove("locationCountry").remove("locationProvince").remove("locationCounty")
-                .remove("locationDistrict").remove("locationZone");
-        }
-        if (BackupRules.city(city, lat, lon)) {
+        if (location) {
             ed.putString("city", city).putString("latitude", lat).putString("longitude", lon);
             changed += 3;
-        } else if (!settings.has("city") && !settings.has("latitude") && !settings.has("longitude")) {
-            for (String key : BackupRules.city()) ed.remove(key);
         }
         ed.apply();
         changed += remoteKeys(c, all.optJSONObject("remoteKeys"));
@@ -185,13 +187,7 @@ final class Backup {
 
     /** Remote Buttons from the file, written once; the key service then follows them, as after a change on their screen. */
     private static int remoteKeys(Context c, JSONObject remote) {
-        if (remote == null) {   // none saved when the file was made: every button does its default
-            if (Prefs.hasSavedKeys()) {
-                Prefs.clearKeys();
-                HomeMode.ensureRemoteService(c, 3_000);
-            }
-            return 0;
-        }
+        if (remote == null) return 0;
         Set<String> codes = new HashSet<>();
         for (Iterator<String> it = remote.keys(); it.hasNext(); ) codes.add(it.next());
         // Another remote's buttons (or a TV without any of ours) leave this TV's as they are.
@@ -215,7 +211,7 @@ final class Backup {
     }
 
     private static Set<String> packages(Object v) {
-        if (!(v instanceof JSONArray)) return null;
+        if (!(v instanceof JSONArray) || ((JSONArray)v).length()>500) return null;
         JSONArray a = (JSONArray) v;
         Set<String> set = new HashSet<>();
         for (int i = 0; i < a.length() && i < 500; i++) {

@@ -54,7 +54,7 @@ shutil.which = lambda name: fake if name == 'adb' else None
 sys.argv.pop(0)
 runpy.run_path(sys.argv[0], run_name='__main__')
 """
-    return subprocess.run([sys.executable, '-c', driver, os.path.join(ROOT, 'tools', 'settings.py'), '192.0.2.1'] + list(args),
+    return subprocess.run([sys.executable, '-c', driver, os.path.join(ROOT, 'tools', 'settings.py')] + ([] if args[0] == 'verify' else ['192.0.2.1']) + list(args),
                           capture_output=True, text=True, env=env, cwd=tv)
 
 
@@ -86,7 +86,14 @@ def main():
                 f.write('{"settings": 3}')
             r = run(tv, 'push', 'bad.json')
             assert r.returncode == 1 and 'not a supported settings export' in r.stdout, r.stdout + r.stderr
-            checks += 4
+            assert run(tv, 'pull', 'back.json').returncode == 1
+            assert run(tv, 'verify', 'back.json').returncode == 0
+            assert run(tv, 'verify', 'bad.json').returncode == 1
+            with open(os.path.join(tv, 'settings.json'), 'wb') as f:
+                f.write(b'{"seiramatv":1,"settings":{}}' + b' ' * 65536)
+            assert run(tv, 'pull', 'broken.json').returncode == 1
+            assert not os.path.exists(os.path.join(tv, 'broken.json'))
+            checks += 9
     print('settings.py: %d checks passed' % checks)
 
 

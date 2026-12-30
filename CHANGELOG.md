@@ -1,5 +1,11 @@
 # Catatan perubahan
 
+## 0.5.9 · 31 Desember 2026
+
+- Memperluas cadangan setelan Gallery, Ambient, dan lokasi. Impor mempertahankan pilihan yang tidak ada di berkas lama.
+- Memeriksa ulang ekspor di TV sebelum mengganti salinan lama. Alat komputer membandingkan dua pembacaan, memverifikasi hasil salin, dan menolak penimpaan cadangan.
+- Menambahkan pemeriksaan format lokal dan panduan pindah dari APK uji ke rilis resmi. Kata sandi, kunci layanan, izin, dan foto pribadi tetap di luar ekspor JSON.
+
 ## 0.5.8 · 31 Desember 2026
 
 - Mengaktifkan pemeriksaan pembaruan mingguan dan manual dari GitHub Releases pada APK resmi Android. Android meminta persetujuan sebelum memasang pembaruan.

@@ -1729,7 +1729,7 @@ public class SettingsActivity extends Activity {
             new Thread(() -> {   // the file is synced to the flash, which can take a moment on a slow TV
                 int n = Backup.export(c);
                 handler.post(() -> say(n < 0 ? Ui.tr("Couldn't save the settings.")
-                        : Ui.trf("Saved {n} settings. Take the file with tools/settings.py.", "n", n)));
+                        : Ui.trf("Verified {n} settings. Copy the file to your computer before uninstalling.", "n", n)));
             }, "export-settings").start();
         }
 
@@ -1742,7 +1742,7 @@ public class SettingsActivity extends Activity {
             }
             AlertDialog dialog = ThemeDialogs.builder(activity, R.style.SeiramaTV_Dialog)
                     .setTitle(Ui.tr("Import settings"))
-                    .setMessage(Ui.tr("Replace your choices with the ones in the settings file? Keys and photos stay as they are."))
+                    .setMessage(Ui.tr("Restore matching settings? Missing choices stay unchanged. Passwords, accounts, photos and Android permissions are not included."))
                     .setPositiveButton(Ui.tr("Import"), (d, which) -> importSettings())
                     .setNegativeButton(Ui.tr("Cancel"), null)
                     .show();
