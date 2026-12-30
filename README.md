@@ -6,7 +6,7 @@ Launcher TV dengan navigasi remote, pintasan aplikasi, cuaca dan screensaver. Se
 
 **Android TV v0.5.8** · [GitHub](https://github.com/androro/seirama-tv) · [Catatan perubahan](CHANGELOG.md) · [GPL-3.0-only](LICENSE) · [Kredit](NOTICE.md)
 
-[Dukungan perangkat](#dukungan-perangkat) · [Mulai di Android TV](#mulai-di-android-tv) · [Build dari sumber](#membangun-aplikasi) · [Privasi](PRIVACY.md) · [Kontribusi](CONTRIBUTING.md)
+[Instal dengan bantuan AI](#instal-dengan-bantuan-ai) · [Dukungan perangkat](#dukungan-perangkat) · [Mulai di Android TV](#mulai-di-android-tv) · [Build dari sumber](#membangun-aplikasi) · [Privasi](PRIVACY.md) · [Kontribusi](CONTRIBUTING.md)
 
 ## Dukungan perangkat
 
@@ -17,6 +17,29 @@ Launcher TV dengan navigasi remote, pintasan aplikasi, cuaca dan screensaver. Se
 | Samsung Tizen | `SeiramaTV1.SeiramaTV` | Aplikasi web dengan antarmuka bersama LG dan integrasi Samsung |
 
 Fitur yang tersedia bergantung pada model TV, izin, dan data dari aplikasi lain. Tema khusus, karaoke, BMKG dan CCTV di bawah ini berlaku untuk Android. Sebagian antarmuka Android masih menggunakan bahasa Indonesia saat bahasa sistem berbeda.
+
+## Instal dengan bantuan AI
+
+Belum terbiasa dengan terminal? Gunakan asisten AI yang bisa membuka folder dan menjalankan perintah di komputer, misalnya Codex. Asisten yang hanya bisa mengobrol dapat memandu kamu menjalankan langkahnya sendiri.
+
+1. Nyalakan TV dan hubungkan ke jaringan rumah yang sama dengan komputer. Siapkan remote.
+2. Di halaman [Seirama TV di GitHub](https://github.com/androro/seirama-tv), pilih **Code → Download ZIP**. Ekstrak ZIP lalu buka folder yang berisi `README.md` dan `build.sh` di asisten AI. Kalau sudah punya folder proyek, gunakan folder itu.
+3. Salin pesan berikut. Kamu bisa langsung menambahkan merek dan model TV atau TV stick jika tahu.
+
+```text
+Bantu saya memasang Seirama TV dari folder ini. Baca AGENTS.md, README.md,
+CONTRIBUTING.md dan docs/instal-dengan-ai.md terlebih dahulu.
+Tanyakan jenis TV saya dan pandu saya menemukan alamat IP di TV.
+Jelaskan langkahnya dengan bahasa sederhana. Minta izin sebelum mengubah
+komputer atau TV. Pastikan perangkat tujuan benar sebelum memasang.
+Pertahankan data, launcher lama dan fungsi tombol Home.
+Biarkan saya memasukkan kode dan kata sandi sendiri di perangkat.
+Setelah selesai, cek hasil pemasangan dan jelaskan cara membuka aplikasinya.
+```
+
+Untuk Android TV dan Google TV, AI akan membuat APK uji dari kode sumber. Di LG webOS dan Samsung Tizen, skrip pemasangan otomatis membuka aplikasi setelah terpasang. **Jangan kirim kode penyandingan, kata sandi, atau kunci sertifikat ke chat.**
+
+[Lihat contoh pesan per platform, langkah di TV, dan solusi jika gagal](docs/instal-dengan-ai.md)
 
 ## Membangun aplikasi
 
