@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="remote_key_service">Tombol aplikasi di remote membuka aplikasi pilihanmu di Seirama TV. Di Fire TV, layanan ini juga memeriksa aplikasi yang sedang terbuka agar tombol Home bisa kembali ke Seirama TV. Layanan hanya membaca tombol tersebut dan nama aplikasi. Isi layar tetap pribadi.</string>
+</resources>

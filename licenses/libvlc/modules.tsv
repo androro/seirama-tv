@@ -1,0 +1,447 @@
+Source	Header	ABI	Attribution
+libvlc/jni/dummy.cpp	see upstream	arm64-v8a,armeabi-v7a,x86,x86_64	
+libvlc/jni/libvlcjni-dialog.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright © 2016 VLC authors, VideoLAN and VideoLabs
+libvlc/jni/libvlcjni-media.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright © 2015 VLC authors, VideoLAN and VideoLabs
+libvlc/jni/libvlcjni-mediadiscoverer.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright © 2015 VLC authors, VideoLAN and VideoLabs
+libvlc/jni/libvlcjni-medialist.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright © 2015 VLC authors, VideoLAN and VideoLabs
+libvlc/jni/libvlcjni-mediaplayer.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright © 2010-2015 VLC authors and VideoLAN
+libvlc/jni/libvlcjni-rendererdiscoverer.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright © 2017 VLC authors, VideoLAN and VideoLabs
+libvlc/jni/libvlcjni-vlcobject.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright © 2015 VLC authors, VideoLAN and VideoLabs
+libvlc/jni/libvlcjni-vlcobject.h	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright © 2015 VLC authors, VideoLAN and VideoLabs
+libvlc/jni/libvlcjni.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright © 2010-2013 VLC authors and VideoLAN
+libvlc/jni/log.h	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright © 2011-2012 VLC authors and VideoLAN
+libvlc/jni/std_logger.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright © 2015 VLC authors, VideoLAN and VideoLabs
+libvlc/jni/std_logger.h	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright © 2015 VLC authors, VideoLAN and VideoLabs
+libvlc/jni/utils.h	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright © 2012 VLC authors and VideoLAN
+libvlc/src/org/videolan/libvlc/AWindow.java	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright © 2015 VLC authors, VideoLAN and VideoLabs
+libvlc/src/org/videolan/libvlc/Dialog.java	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright © 2016 VLC authors, VideoLAN and VideoLabs
+libvlc/src/org/videolan/libvlc/FactoryManager.java	see upstream	arm64-v8a,armeabi-v7a,x86,x86_64	
+libvlc/src/org/videolan/libvlc/LibVLC.java	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright © 2010-2013 VLC authors and VideoLAN
+libvlc/src/org/videolan/libvlc/LibVLCFactory.java	see upstream	arm64-v8a,armeabi-v7a,x86,x86_64	
+libvlc/src/org/videolan/libvlc/Media.java	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright © 2015 VLC authors, VideoLAN and VideoLabs
+libvlc/src/org/videolan/libvlc/MediaDiscoverer.java	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright © 2015 VLC authors, VideoLAN and VideoLabs
+libvlc/src/org/videolan/libvlc/MediaFactory.java	see upstream	arm64-v8a,armeabi-v7a,x86,x86_64	
+libvlc/src/org/videolan/libvlc/MediaList.java	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright © 2015 VLC authors, VideoLAN and VideoLabs
+libvlc/src/org/videolan/libvlc/MediaPlayer.java	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright © 2015 VLC authors and VideoLAN
+libvlc/src/org/videolan/libvlc/RendererDiscoverer.java	GPL-2.0-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright © 2017 VLC authors and VideoLAN
+libvlc/src/org/videolan/libvlc/RendererItem.java	see upstream	arm64-v8a,armeabi-v7a,x86,x86_64	
+libvlc/src/org/videolan/libvlc/VLCObject.java	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright © 2015 VLC authors, VideoLAN and VideoLabs
+libvlc/src/org/videolan/libvlc/VideoHelper.java	see upstream	arm64-v8a,armeabi-v7a,x86,x86_64	
+libvlc/src/org/videolan/libvlc/interfaces/AbstractVLCEvent.java	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright © 2015 VLC authors, VideoLAN and VideoLabs
+libvlc/src/org/videolan/libvlc/interfaces/IComponentFactory.java	see upstream	arm64-v8a,armeabi-v7a,x86,x86_64	
+libvlc/src/org/videolan/libvlc/interfaces/ILibVLC.java	see upstream	arm64-v8a,armeabi-v7a,x86,x86_64	
+libvlc/src/org/videolan/libvlc/interfaces/ILibVLCFactory.java	see upstream	arm64-v8a,armeabi-v7a,x86,x86_64	
+libvlc/src/org/videolan/libvlc/interfaces/IMedia.java	see upstream	arm64-v8a,armeabi-v7a,x86,x86_64	public static final int Copyright = 3;
+libvlc/src/org/videolan/libvlc/interfaces/IMediaFactory.java	see upstream	arm64-v8a,armeabi-v7a,x86,x86_64	
+libvlc/src/org/videolan/libvlc/interfaces/IMediaList.java	see upstream	arm64-v8a,armeabi-v7a,x86,x86_64	
+libvlc/src/org/videolan/libvlc/interfaces/IVLCObject.java	see upstream	arm64-v8a,armeabi-v7a,x86,x86_64	
+libvlc/src/org/videolan/libvlc/interfaces/IVLCVout.java	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright © 2015 VLC authors, VideoLAN and VideoLabs
+libvlc/src/org/videolan/libvlc/media/MediaPlayer.java	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright © 2015 VLC authors and VideoLAN
+libvlc/src/org/videolan/libvlc/media/VideoView.java	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright © 2015 VLC authors and VideoLAN
+libvlc/src/org/videolan/libvlc/stubs/StubLibVLC.java	see upstream	arm64-v8a,armeabi-v7a,x86,x86_64	
+libvlc/src/org/videolan/libvlc/stubs/StubLibVLCFactory.java	see upstream	arm64-v8a,armeabi-v7a,x86,x86_64	
+libvlc/src/org/videolan/libvlc/stubs/StubMedia.java	see upstream	arm64-v8a,armeabi-v7a,x86,x86_64	
+libvlc/src/org/videolan/libvlc/stubs/StubMediaFactory.java	see upstream	arm64-v8a,armeabi-v7a,x86,x86_64	
+libvlc/src/org/videolan/libvlc/stubs/StubMediaList.java	see upstream	arm64-v8a,armeabi-v7a,x86,x86_64	
+libvlc/src/org/videolan/libvlc/stubs/StubVLCObject.java	see upstream	arm64-v8a,armeabi-v7a,x86,x86_64	
+libvlc/src/org/videolan/libvlc/util/AndroidUtil.java	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright © 2015 VLC authors, VideoLAN and VideoLabs
+libvlc/src/org/videolan/libvlc/util/DisplayManager.java	see upstream	arm64-v8a,armeabi-v7a,x86,x86_64	
+libvlc/src/org/videolan/libvlc/util/Dumper.java	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright © 2016 VLC authors, VideoLAN and VideoLabs
+libvlc/src/org/videolan/libvlc/util/Extensions.java	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright © 2015 VLC authors, VideoLAN and VideoLabs
+libvlc/src/org/videolan/libvlc/util/HWDecoderUtil.java	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright © 2010-2013 VLC authors and VideoLAN
+libvlc/src/org/videolan/libvlc/util/MediaBrowser.java	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright © 2015 VLC authors, VideoLAN and VideoLabs
+libvlc/src/org/videolan/libvlc/util/VLCUtil.java	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright © 2011-2013 VLC authors and VideoLAN
+libvlc/src/org/videolan/libvlc/util/VLCVideoLayout.java	see upstream	arm64-v8a,armeabi-v7a,x86,x86_64	
+modules/access/attachment.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2009 Laurent Aimar
+modules/access/avio.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2009 Laurent Aimar
+modules/access/bluray.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright © 2010-2012 VideoLAN, VLC authors and libbluray AUTHORS
+modules/access/concat.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2015 Rémi Denis-Courmont
+modules/access/dsm/access.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2001-2014 VLC authors and VideoLAN
+modules/access/dsm/sd.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright © 2014 Authors and the VideoLAN team
+modules/access/dtv/access.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright © 2011 Rémi Denis-Courmont
+modules/access/dtv/en50221.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2004-2005 VLC authors and VideoLAN | Based on code from libdvbci Copyright (C) 2000 Klaus Schmidinger
+modules/access/dtv/linux.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright © 2011 Rémi Denis-Courmont
+modules/access/dvb/access.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 1998-2010 VLC authors and VideoLAN
+modules/access/dvb/linux_dvb.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 1998-2010 VLC authors and VideoLAN
+modules/access/dvb/scan.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2008,2010 VLC authors and VideoLAN
+modules/access/dvb/scan_list.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2016 VLC authors and VideoLAN
+modules/access/dvdnav.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2004-2009 VLC authors and VideoLAN
+modules/access/dvdread.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2001-2006 VLC authors and VideoLAN
+modules/access/file.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2001-2006 VLC authors and VideoLAN | Copyright © 2006-2007 Rémi Denis-Courmont
+modules/access/ftp.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2001-2006 VLC authors and VideoLAN | Copyright © 2006 Rémi Denis-Courmont
+modules/access/http.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2001-2008 VLC authors and VideoLAN
+modules/access/http/access.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright © 2015 Rémi Denis-Courmont
+modules/access/http/connmgr.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright © 2015 Rémi Denis-Courmont
+modules/access/http/file.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2015 Rémi Denis-Courmont
+modules/access/http/h1conn.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright © 2015 Rémi Denis-Courmont
+modules/access/http/h2conn.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2015 Rémi Denis-Courmont
+modules/access/http/h2frame.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2015 Rémi Denis-Courmont
+modules/access/http/h2output.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2015 Rémi Denis-Courmont
+modules/access/http/hpack.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2015 Rémi Denis-Courmont
+modules/access/http/message.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2015 Rémi Denis-Courmont
+modules/access/http/tunnel.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2015 Rémi Denis-Courmont
+modules/access/imem-access.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2015 Rémi Denis-Courmont
+modules/access/live555.cpp	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2003-2007 VLC authors and VideoLAN
+modules/access/mms/buffer.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2001-2004 VLC authors and VideoLAN
+modules/access/mms/mmsh.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2001, 2002 VLC authors and VideoLAN
+modules/access/mms/mmstu.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2001, 2002 VLC authors and VideoLAN
+modules/access/nfs.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright © 2016  VLC authors, VideoLAN and VideoLabs
+modules/access/rist.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2023, SipRadius LLC
+modules/access/rist.h	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2023, SipRadius LLC
+modules/access/rtp/input.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright © 2008 Rémi Denis-Courmont
+modules/access/rtp/rtp.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2001-2005 VLC authors and VideoLAN | Copyright © 2007-2009 Rémi Denis-Courmont
+modules/access/rtp/session.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright © 2008 Rémi Denis-Courmont
+modules/access/rtp/srtp.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2007  Rémi Denis-Courmont
+modules/access/rtp/xiph.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright © 2008 Rémi Denis-Courmont
+modules/access/satip.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright © 2016 VLC authors and VideoLAN | Copyright © 2016 jusst technologies GmbH | Copyright © 2016 Videolabs SAS | Copyright © 2016 Julian Scheel
+modules/access/sftp.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2009 VLC authors and VideoLAN
+modules/access/shm.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright © 2011 Rémi Denis-Courmont
+modules/access/smb2.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright © 2018  VLC authors, VideoLAN and VideoLabs
+modules/access/tcp.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2003-2004 VLC authors and VideoLAN
+modules/access/timecode.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright © 2013 Rémi Denis-Courmont
+modules/access/udp.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2001-2005 VLC authors and VideoLAN | Copyright (C) 2007 Remi Denis-Courmont
+modules/access/vdr.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2010 Tobias Güntner
+modules/access_output/file.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2001, 2002 VLC authors and VideoLAN
+modules/access_output/http.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2001-2009 VLC authors and VideoLAN
+modules/access_output/livehttp.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright © 2001, 2002, 2013 VLC authors and VideoLAN | Copyright © 2009-2010 by Keary Griffin
+modules/access_output/rist.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2023, SipRadius LLC
+modules/access_output/shout.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2005 VLC authors and VideoLAN
+modules/access_output/udp.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2001-2007 VLC authors and VideoLAN
+modules/arm_neon/volume.c	LGPL-2.1-or-later	armeabi-v7a	Copyright (C) 2012 Rémi Denis-Courmont
+modules/arm_neon/yuv_rgb.c	LGPL-2.1-or-later	armeabi-v7a	Copyright (C) 2011 Sébastien Toque
+modules/audio_filter/channel_mixer/headphone.c	GPL-2.0-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2002-2006 the VideoLAN team
+modules/audio_filter/channel_mixer/mono.c	GPL-2.0-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2006 M2X
+modules/audio_filter/channel_mixer/remap.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2011 VLC authors and VideoLAN
+modules/audio_filter/channel_mixer/simple.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2002, 2004, 2006-2009 VLC authors and VideoLAN
+modules/audio_filter/channel_mixer/spatialaudio.cpp	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright © 2017 VLC authors and VideoLAN
+modules/audio_filter/channel_mixer/trivial.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2002, 2006, 2014 VLC authors and VideoLAN
+modules/audio_filter/chorus_flanger.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2009-12 VLC authors and VideoLAN
+modules/audio_filter/compressor.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2010 Ronald Wright
+modules/audio_filter/converter/format.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2002-2005 VLC authors and VideoLAN | Copyright (C) 2010 Laurent Aimar
+modules/audio_filter/converter/tospdif.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2002, 2006-2016 VLC authors and VideoLAN
+modules/audio_filter/equalizer.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2004-2012 VLC authors and VideoLAN
+modules/audio_filter/gain.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright © 2012 VLC authors and VideoLAN
+modules/audio_filter/karaoke.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright © 2011 Rémi Denis-Courmont
+modules/audio_filter/resampler/soxr.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2015 VLC authors, VideoLAN and VideoLabs
+modules/audio_filter/scaletempo.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright © 2008 VLC authors and VideoLAN
+modules/audio_filter/spatializer/spatializer.cpp	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2004, 2006, 2007 VLC authors and VideoLAN
+modules/audio_filter/stereo_widen.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2012 VLC authors and VideoLAN
+modules/audio_output/amem.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2011 Rémi Denis-Courmont
+modules/audio_output/audiotrack.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright © 2012-2015 VLC authors and VideoLAN, VideoLabs
+modules/audio_output/file.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2002 VLC authors and VideoLAN
+modules/audio_output/opensles_android.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright © 2011-2012 VideoLAN
+modules/codec/adpcm.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2001, 2002 VLC authors and VideoLAN
+modules/codec/aes3.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2008 VLC authors and VideoLAN
+modules/codec/aom.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2016 VLC authors and VideoLAN
+modules/codec/araw.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2001, 2003 VLC authors and VideoLAN
+modules/codec/avcodec/audio.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 1999-2003 VLC authors and VideoLAN
+modules/codec/avcodec/avcodec.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 1999-2008 VLC authors and VideoLAN
+modules/codec/avcodec/avcommon.h	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2012 VLC authors and VideoLAN
+modules/codec/avcodec/encoder.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 1999-2004 VLC authors and VideoLAN | Part of the file Copyright (C) FFmpeg Project Developers
+modules/codec/avcodec/subtitle.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2009 Laurent Aimar
+modules/codec/avcodec/video.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 1999-2001 VLC authors and VideoLAN
+modules/codec/cc.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright © 2007-2011 Laurent Aimar, VLC authors and VideoLAN
+modules/codec/cc.h	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2007 Laurent Aimar
+modules/codec/cea708.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright © 2017 VideoLabs, VideoLAN and VLC authors
+modules/codec/cvdsub.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2003, 2004 VLC authors and VideoLAN
+modules/codec/dav1d.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2016 VLC authors and VideoLAN
+modules/codec/dvbsub.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2003 ANEVIA | Copyright (C) 2003-2009 VLC authors and VideoLAN
+modules/codec/flac.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 1999-2001 VLC authors and VideoLAN
+modules/codec/fluidsynth.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright © 2007 Rémi Denis-Courmont
+modules/codec/g711.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2001, 2003 VLC authors and VideoLAN
+modules/codec/hxxx_helper.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2017 VLC authors and VideoLAN
+modules/codec/jpeg.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2013-2014,2016 VLC authors and VideoLAN
+modules/codec/libass.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2008-2009 VLC authors and VideoLAN
+modules/codec/lpcm.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 1999-2008 VLC authors and VideoLAN
+modules/codec/mpg123.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2001-2016 VLC authors and VideoLAN
+modules/codec/oggspots.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2016 VLC authors and VideoLAN
+modules/codec/omxil/mediacodec.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2012 Martin Storsjo
+modules/codec/omxil/mediacodec_jni.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright © 2015 VLC authors and VideoLAN, VideoLabs
+modules/codec/omxil/mediacodec_ndk.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright © 2015 VLC authors and VideoLAN, VideoLabs
+modules/codec/omxil/omxil.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2010 VLC authors and VideoLAN
+modules/codec/omxil/omxil_core.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2010 VLC authors and VideoLAN
+modules/codec/omxil/utils.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2010 VLC authors and VideoLAN
+modules/codec/opus.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2003-2009, 2012 VLC authors and VideoLAN
+modules/codec/png.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 1999-2001 VLC authors and VideoLAN
+modules/codec/rawvideo.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2001, 2002 VLC authors and VideoLAN
+modules/codec/scte18.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2016 - VideoLAN Authors
+modules/codec/scte27.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) Laurent Aimar
+modules/codec/speex.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2003-2009 VLC authors and VideoLAN
+modules/codec/spudec/parse.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2000-2001, 2005, 2006 VLC authors and VideoLAN
+modules/codec/spudec/spudec.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2000-2001, 2006 VLC authors and VideoLAN
+modules/codec/stl.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2010 Laurent Aimar
+modules/codec/subsdec.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2000-2006 VLC authors and VideoLAN
+modules/codec/subsusf.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2000-2006 VLC authors and VideoLAN
+modules/codec/svcdsub.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2003, 2004 VLC authors and VideoLAN
+modules/codec/telx.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2007 Vincent Penne
+modules/codec/theora.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 1999-2012 VLC authors and VideoLAN
+modules/codec/ttml/substtml.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2015-2017 VLC authors and VideoLAN
+modules/codec/twolame.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2004-2005 VLC authors and VideoLAN
+modules/codec/vorbis.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2001-2012 VLC authors and VideoLAN | Copyright (C) 2007 Société des arts technologiques | Copyright (C) 2007 Savoir-faire Linux
+modules/codec/vpx.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2013 Rafaël Carré
+modules/codec/webvtt/subsvtt.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2017 VideoLabs, VLC authors and VideoLAN
+modules/codec/x264.c	GPL-2.0-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2004-2010 the VideoLAN team
+modules/codec/zvbi.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2007, M2X
+modules/control/dummy.c	GPL-2.0-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2000, 2001 the VideoLAN team
+modules/control/motionlib.c	GPL-2.0-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2006 - 2012 the VideoLAN team
+modules/demux/adaptive/PlaylistManager.cpp	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright © 2010 - 2011 Klagenfurt University
+modules/demux/adaptive/SegmentTracker.cpp	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2014 - VideoLAN and VLC authors
+modules/demux/adaptive/Streams.cpp	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2014 - VideoLAN and VLC authors
+modules/demux/adaptive/adaptive.cpp	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright © 2015 - VideoLAN and VLC Authors
+modules/demux/adaptive/encryption/Keyring.cpp	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2019 VideoLabs, VLC authors and VideoLAN
+modules/demux/adaptive/http/HTTPConnection.cpp	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2014-2015 - VideoLAN and VLC Authors
+modules/demux/adaptive/logic/BufferingLogic.cpp	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2014 - 2020 VideoLabs, VideoLAN and VLC authors
+modules/demux/adaptive/playlist/BaseAdaptationSet.cpp	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2010 - 2011 Klagenfurt University
+modules/demux/adaptive/playlist/BasePeriod.cpp	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2010 - 2011 Klagenfurt University
+modules/demux/adaptive/playlist/BaseRepresentation.cpp	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2010 - 2011 Klagenfurt University
+modules/demux/adaptive/playlist/Segment.cpp	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2010 - 2011 Klagenfurt University
+modules/demux/adaptive/playlist/SegmentInformation.cpp	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2014 - VideoLAN and VLC Authors
+modules/demux/adaptive/playlist/SegmentList.cpp	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2010 - 2012 Klagenfurt University
+modules/demux/adaptive/playlist/SegmentTimeline.cpp	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 1998-2007 VLC authors and VideoLAN
+modules/demux/adaptive/plumbing/FakeESOut.cpp	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright © 2014-2015 VideoLAN and VLC Authors
+modules/demux/adaptive/plumbing/SourceStream.cpp	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright © 2015 - VideoLAN and VLC Authors
+modules/demux/adaptive/xml/DOMParser.cpp	LGPL-2.1-or-later	armeabi-v7a,x86	Copyright (C) 2010 - 2011 Klagenfurt University
+modules/demux/aiff.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2004-2007 VLC authors and VideoLAN
+modules/demux/asf/asf.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright © 2002-2004, 2006-2008, 2010 VLC authors and VideoLAN
+modules/demux/asf/asfpacket.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright © 2001-2004, 2011, 2014 VLC authors and VideoLAN
+modules/demux/asf/libasf.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright © 2001-2004, 2006-2008 VLC authors and VideoLAN
+modules/demux/au.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2001-2007 VLC authors and VideoLAN
+modules/demux/avformat/demux.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2004-2009 VLC authors and VideoLAN
+modules/demux/avformat/mux.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2006 VLC authors and VideoLAN
+modules/demux/avi/avi.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2001-2009 VLC authors and VideoLAN
+modules/demux/avi/libavi.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2001 VLC authors and VideoLAN
+modules/demux/caf.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2013 VLC authors and VideoLAN
+modules/demux/cdg.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2007 Laurent Aimar
+modules/demux/dash/DASHManager.cpp	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright © 2010 - 2011 Klagenfurt University
+modules/demux/dash/mpd/MPD.cpp	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2010 - 2011 Klagenfurt University
+modules/demux/demuxdump.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2001-2004 VLC authors and VideoLAN
+modules/demux/dirac.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2002-2008 VLC authors and VideoLAN
+modules/demux/directory.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2014 VLC authors and VideoLAN
+modules/demux/dmxmus.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright © 2019 Rémi Denis-Courmont
+modules/demux/flac.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2001-2008 VLC authors and VideoLAN
+modules/demux/gme.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright © 2010 Rémi Denis-Courmont
+modules/demux/hls/playlist/HLSRepresentation.cpp	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright © 2015 - VideoLAN and VLC Authors
+modules/demux/image.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2010 Laurent Aimar
+modules/demux/mjpeg.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2004 VLC authors and VideoLAN
+modules/demux/mkv/Ebml_parser.cpp	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2003-2004 VLC authors and VideoLAN
+modules/demux/mkv/chapter_command.cpp	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2003-2004 VLC authors and VideoLAN
+modules/demux/mkv/demux.cpp	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2003-2004 VLC authors and VideoLAN
+modules/demux/mkv/matroska_segment.cpp	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2003-2010 VLC authors and VideoLAN
+modules/demux/mkv/matroska_segment_parse.cpp	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2003-2010 VLC authors and VideoLAN
+modules/demux/mkv/matroska_segment_seeker.cpp	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2016 VLC authors and VideoLAN
+modules/demux/mkv/mkv.cpp	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2003-2005, 2008, 2010 VLC authors and VideoLAN
+modules/demux/mkv/util.cpp	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2003-2004 VLC authors and VideoLAN
+modules/demux/mkv/virtual_segment.cpp	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright © 2003-2011 VideoLAN and VLC authors
+modules/demux/mod.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2004-2009 VLC authors and VideoLAN
+modules/demux/mp4/essetup.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2001-2004, 2010, 2014 VLC authors and VideoLAN
+modules/demux/mp4/fragments.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2001-2015 VLC authors and VideoLAN
+modules/demux/mp4/libmp4.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2001-2004, 2010 VLC authors and VideoLAN
+modules/demux/mp4/mp4.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2001-2004, 2010 VLC authors and VideoLAN
+modules/demux/mpeg/es.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2001-2008 VLC authors and VideoLAN
+modules/demux/mpeg/h26x.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2002-2004, 2014-2015 VLC authors and VideoLAN
+modules/demux/mpeg/mpgv.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2001-2004 VLC authors and VideoLAN
+modules/demux/mpeg/pes.h	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2004-2015 VLC authors and VideoLAN
+modules/demux/mpeg/ps.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2004-2009 VLC authors and VideoLAN
+modules/demux/mpeg/ps.h	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2004-2009 VLC authors and VideoLAN
+modules/demux/mpeg/ts.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2004-2016 VLC authors and VideoLAN
+modules/demux/mpeg/ts_hotfixes.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2014-2016 - VideoLAN Authors
+modules/demux/mpeg/ts_pes.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2004-2019 VLC authors and VideoLAN
+modules/demux/mpeg/ts_pid.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2004-2016 VLC authors and VideoLAN
+modules/demux/mpeg/ts_psi.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2004-2016 VLC authors and VideoLAN
+modules/demux/mpeg/ts_psip.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2016 - VideoLAN Authors
+modules/demux/mpeg/ts_scte.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2004-2016 VLC authors and VideoLAN
+modules/demux/mpeg/ts_si.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2014-2016 - VideoLAN Authors
+modules/demux/mpeg/ts_sl.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2014-2016 - VideoLAN Authors
+modules/demux/nsc.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2005 VLC authors and VideoLAN
+modules/demux/nsv.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2004-2007 VLC authors and VideoLAN
+modules/demux/nuv.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2005 VLC authors and VideoLAN
+modules/demux/ogg.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2001-2007 VLC authors and VideoLAN
+modules/demux/oggseek.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2008 - 2010 Gabriel Finch <salsaman@gmail.com>
+modules/demux/playlist/asx.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2005-2013 VLC authors and VideoLAN
+modules/demux/playlist/b4s.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2005-2009 VLC authors and VideoLAN
+modules/demux/playlist/dvb.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2005-2012 VLC authors and VideoLAN
+modules/demux/playlist/itml.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2007 VLC authors and VideoLAN
+modules/demux/playlist/m3u.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2004 VLC authors and VideoLAN
+modules/demux/playlist/pls.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2004 VLC authors and VideoLAN
+modules/demux/playlist/podcast.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2005-2009 VLC authors and VideoLAN
+modules/demux/playlist/qtl.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2006 VLC authors and VideoLAN
+modules/demux/playlist/ram.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2009 VLC authors and VideoLAN | Production"&author="RealNetworks, Inc."&copyright="&#169;2001, RealNetworks, Inc." | Here|album name=My Debut|genre=Rock|copyright=2001|year=2001|comments=This one really
+modules/demux/playlist/sgimb.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2004 VLC authors and VideoLAN
+modules/demux/playlist/shoutcast.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2006 VLC authors and VideoLAN
+modules/demux/playlist/wpl.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2015 VLC authors and VideoLAN
+modules/demux/playlist/xspf.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2006-2017 VLC authors and VideoLAN
+modules/demux/pva.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2004 VLC authors and VideoLAN
+modules/demux/rawaud.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2009 VLC authors and VideoLAN
+modules/demux/rawdv.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2001-2007 VLC authors and VideoLAN
+modules/demux/rawvid.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2007 VLC authors and VideoLAN
+modules/demux/smf.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright © 2007 Rémi Denis-Courmont
+modules/demux/smooth/SmoothManager.cpp	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright © 2015 - VideoLAN and VLC authors
+modules/demux/smooth/mp4/SmoothIndexReader.cpp	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2015 - VideoLAN and VLC authors
+modules/demux/stl.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2010 Laurent Aimar
+modules/demux/subtitle.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 1999-2007 VLC authors and VideoLAN | Copyright (C) 2023      Videolabs
+modules/demux/tta.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2006 VLC authors and VideoLAN
+modules/demux/ty.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2005 VLC authors and VideoLAN | Copyright (C) 2005 by Neal Symms (tivo@freakinzoo.com) - February 2005
+modules/demux/vc1.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2002-2004 VLC authors and VideoLAN
+modules/demux/vobsub.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 1999-2004 VLC authors and VideoLAN
+modules/demux/voc.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2005 Rémi Denis-Courmont
+modules/demux/wav.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2001-2008 VLC authors and VideoLAN
+modules/demux/webvtt.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2017 VideoLabs, VLC authors and VideoLAN
+modules/demux/xa.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2005 Rémi Denis-Courmont
+modules/demux/xiph.h	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2010 Laurent Aimar
+modules/demux/xiph_metadata.c	LGPL-2.1-or-later	armeabi-v7a,x86	Copyright © 2008-2013 VLC authors and VideoLAN
+modules/keystore/file.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright © 2015-2016 VLC authors, VideoLAN and VideoLabs
+modules/keystore/file_crypt_android.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright © 2016 VLC authors, VideoLAN and VideoLabs
+modules/logger/file.c	GPL-2.0-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2002-2008 the VideoLAN team | Copyright © 2007-2015 Rémi Denis-Courmont
+modules/logger/syslog.c	GPL-2.0-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2002-2008 the VideoLAN team | Copyright © 2007-2015 Rémi Denis-Courmont
+modules/lua/demux.c	GPL-2.0-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2007-2008 the VideoLAN team
+modules/lua/extension.c	GPL-2.0-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2009-2010 VideoLAN and authors
+modules/lua/extension_thread.c	GPL-2.0-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2009-2010 VideoLAN and authors
+modules/lua/intf.c	GPL-2.0-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2007-2008 the VideoLAN team
+modules/lua/libs/configuration.c	GPL-2.0-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2007-2008 the VideoLAN team
+modules/lua/libs/dialog.c	GPL-2.0-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2009-2010 VideoLAN and authors
+modules/lua/libs/httpd.c	GPL-2.0-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2007-2008 the VideoLAN team
+modules/lua/libs/input.c	GPL-2.0-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2007-2008 the VideoLAN team
+modules/lua/libs/io.c	GPL-2.0-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2007-2018 the VideoLAN team
+modules/lua/libs/messages.c	GPL-2.0-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2007-2008 the VideoLAN team
+modules/lua/libs/net.c	GPL-2.0-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2007-2008 the VideoLAN team
+modules/lua/libs/playlist.c	GPL-2.0-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2007-2011 the VideoLAN team
+modules/lua/libs/sd.c	GPL-2.0-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2007-2008 the VideoLAN team
+modules/lua/libs/stream.c	GPL-2.0-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2007-2008 the VideoLAN team
+modules/lua/libs/strings.c	GPL-2.0-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2007-2008 the VideoLAN team
+modules/lua/libs/variables.c	GPL-2.0-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2007-2010 the VideoLAN team
+modules/lua/libs/video.c	GPL-2.0-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2007-2008 the VideoLAN team
+modules/lua/meta.c	GPL-2.0-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2007-2008 the VideoLAN team
+modules/lua/services_discovery.c	GPL-2.0-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2010 VideoLAN and AUTHORS
+modules/lua/vlc.c	GPL-2.0-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2007-2008 the VideoLAN team
+modules/lua/vlc.h	GPL-2.0-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2007-2008 the VideoLAN team
+modules/meta_engine/taglib.cpp	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2003-2016 VLC authors and VideoLAN
+modules/misc/fingerprinter.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2012 VLC authors and VideoLAN
+modules/misc/gnutls.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2004-2017 Rémi Denis-Courmont
+modules/misc/rtsp.c	GPL-2.0-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2003-2006 the VideoLAN team
+modules/misc/webservices/acoustid.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2012 VLC authors and VideoLAN
+modules/misc/webservices/json_helper.h	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2012-2019 VLC authors, VideoLabs and VideoLAN
+modules/misc/xml/libxml.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2004 VLC authors and VideoLAN
+modules/mux/asf.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2003-2004, 2006 VLC authors and VideoLAN
+modules/mux/avi.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2001-2009 VLC authors and VideoLAN | #define CFG_COPYRIGHT_TEXT  N_("Copyright")
+modules/mux/dummy.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2001, 2002 VLC authors and VideoLAN
+modules/mux/mp4/libmp4mux.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2001, 2002, 2003, 2006, 20115 VLC authors and VideoLAN
+modules/mux/mp4/mp4.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2001, 2002, 2003, 2006 VLC authors and VideoLAN
+modules/mux/mpeg/csa.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2004-2005 Laurent Aimar | Copyright (C) the deCSA authors
+modules/mux/mpeg/dvbpsi_compat.h	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2013 VideoLAN Association
+modules/mux/mpeg/pes.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2001, 2002 VLC authors and VideoLAN
+modules/mux/mpeg/ps.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2001, 2002 VLC authors and VideoLAN
+modules/mux/mpeg/tables.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2001-2005, 2015 VLC authors and VideoLAN
+modules/mux/mpeg/ts.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2001-2005 VLC authors and VideoLAN
+modules/mux/mpjpeg.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2001, 2002, 2006 VLC authors and VideoLAN
+modules/mux/ogg.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2001, 2002, 2006 VLC authors and VideoLAN
+modules/mux/wav.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2004, 2006 VLC authors and VideoLAN
+modules/packetizer/a52.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2001-2016 VLC authors and VideoLAN
+modules/packetizer/av1.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2018 VideoLabs, VLC authors and VideoLAN
+modules/packetizer/avparser.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2015 VLC authors and VideoLAN
+modules/packetizer/copy.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2001, 2002, 2006 VLC authors and VideoLAN
+modules/packetizer/dirac.c	LGPL-2.0-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2008 VLC authors and VideoLAN
+modules/packetizer/dts.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2001-2016 VLC authors and VideoLAN
+modules/packetizer/dts_header.c	LGPL-2.1-or-later	armeabi-v7a,x86	Copyright (C) 2004-2009 VLC authors and VideoLAN
+modules/packetizer/flac.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 1999-2017 VLC authors and VideoLAN
+modules/packetizer/h264.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2001, 2002, 2006 VLC authors and VideoLAN
+modules/packetizer/hevc.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2014 VLC authors and VideoLAN
+modules/packetizer/hxxx_common.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2001-2015 VLC authors and VideoLAN
+modules/packetizer/mlp.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2008 Laurent Aimar
+modules/packetizer/mpeg4audio.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2001, 2002, 2006 VLC authors and VideoLAN
+modules/packetizer/mpeg4video.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2001-2006 VLC authors and VideoLAN
+modules/packetizer/mpegaudio.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2001-2016 VLC authors and VideoLAN
+modules/packetizer/mpegvideo.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2001-2006 VLC authors and VideoLAN
+modules/packetizer/vc1.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2001, 2002, 2006 VLC authors and VideoLAN
+modules/services_discovery/microdns.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright © 2016 VLC authors, VideoLAN and VideoLabs
+modules/services_discovery/upnp.cpp	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2004-2021 VLC authors and VideoLAN
+modules/spu/logo.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2003-2006 VLC authors and VideoLAN
+modules/spu/marq.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2003-2008 VLC authors and VideoLAN
+modules/spu/subsdelay.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright © 2011 VideoLAN
+modules/stream_extractor/archive.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2016 VLC authors and VideoLAN
+modules/stream_filter/cache_block.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 1999-2004 VLC authors and VideoLAN
+modules/stream_filter/cache_read.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 1999-2004 VLC authors and VideoLAN
+modules/stream_filter/decomp.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright © 2008-2009 Rémi Denis-Courmont
+modules/stream_filter/hds/hds.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	
+modules/stream_filter/inflate.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright © 2016 Rémi Denis-Courmont
+modules/stream_filter/prefetch.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright © 2015 Rémi Denis-Courmont
+modules/stream_filter/record.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2008 Laurent Aimar
+modules/stream_filter/skiptags.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright © 2005-2008 VLC authors and VideoLAN | Copyright © 2016-2017 Rémi Denis-Courmont
+modules/stream_out/autodel.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2006 VLC authors and VideoLAN
+modules/stream_out/bridge.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2005-2008 VLC authors and VideoLAN
+modules/stream_out/chromecast/cast.cpp	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright © 2014-2015 VideoLAN
+modules/stream_out/chromecast/chromecast_communication.cpp	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright © 2014-2017 VideoLAN
+modules/stream_out/chromecast/chromecast_ctrl.cpp	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright © 2014-2015 VideoLAN
+modules/stream_out/chromecast/chromecast_demux.cpp	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright © 2015-2016 VideoLAN
+modules/stream_out/cycle.c	GPL-2.0-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2015 Rémi Denis-Courmont
+modules/stream_out/delay.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright © 2009-2011 VLC authors and VideoLAN
+modules/stream_out/description.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2003-2004 VLC authors and VideoLAN
+modules/stream_out/display.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2001-2011 VLC authors and VideoLAN
+modules/stream_out/duplicate.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2003-2004 the VideoLAN team
+modules/stream_out/es.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2003-2004 VLC authors and VideoLAN
+modules/stream_out/gather.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2003-2004 VLC authors and VideoLAN
+modules/stream_out/mosaic_bridge.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2004-2007 VLC authors and VideoLAN
+modules/stream_out/record.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2008-2009 VLC authors and VideoLAN
+modules/stream_out/rtp.c	GPL-2.0-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2003-2004, 2010 the VideoLAN team | Copyright © 2007-2008 Rémi Denis-Courmont
+modules/stream_out/rtpfmt.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2003-2004 VLC authors and VideoLAN | Copyright © 2007 Rémi Denis-Courmont
+modules/stream_out/rtsp.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2003-2004, 2010 VLC authors and VideoLAN | Copyright © 2007 Rémi Denis-Courmont
+modules/stream_out/setid.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright © 2009-2011 VLC authors and VideoLAN
+modules/stream_out/smem.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2009 VLC authors and VideoLAN
+modules/stream_out/standard.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2003-2011 VLC authors and VideoLAN
+modules/stream_out/stats.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright © 2014 VLC authors and VideoLAN
+modules/stream_out/transcode/audio.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2003-2009 VLC authors and VideoLAN
+modules/stream_out/transcode/spu.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2003-2009 VLC authors and VideoLAN
+modules/stream_out/transcode/transcode.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2003-2009 VLC authors and VideoLAN
+modules/stream_out/transcode/video.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2003-2009 VLC authors and VideoLAN
+modules/stream_out/vod.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2003-2006, 2010 VLC authors and VideoLAN
+modules/text_renderer/freetype/fonts/fontconfig.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2002 - 2015 VLC authors and VideoLAN
+modules/text_renderer/freetype/freetype.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2002 - 2015 VLC authors and VideoLAN
+modules/text_renderer/freetype/platform_fonts.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2002 - 2015 VLC authors and VideoLAN
+modules/text_renderer/freetype/text_layout.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2015 VLC authors and VideoLAN
+modules/video_chroma/chain.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2007-2017 VLC authors and VideoLAN
+modules/video_chroma/copy.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2010 Laurent Aimar
+modules/video_chroma/i420_rgb.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2000, 2001, 2004, 2008 VLC authors and VideoLAN
+modules/video_chroma/i420_yuy2.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2000, 2001 VLC authors and VideoLAN
+modules/video_chroma/i422_yuy2.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2000, 2001 VLC authors and VideoLAN
+modules/video_chroma/swscale.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 1999-2008 VLC authors and VideoLAN
+modules/video_chroma/yuvp.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2008 VLC authors and VideoLAN
+modules/video_filter/adjust.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2000-2006 VLC authors and VideoLAN
+modules/video_filter/adjust_sat_hue.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2000-2011 VideoLAN
+modules/video_filter/anaglyph.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2000-2012 VLC authors and VideoLAN
+modules/video_filter/antiflicker.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2000-2011 VLC authors and VideoLAN
+modules/video_filter/blend.cpp	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2012 Laurent Aimar
+modules/video_filter/canvas.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2008 VLC authors and VideoLAN
+modules/video_filter/colorthres.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2000-2009 VLC authors and VideoLAN
+modules/video_filter/croppadd.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2008 VLC authors and VideoLAN
+modules/video_filter/deinterlace/algo_ivtc.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2010-2011 the VideoLAN team
+modules/video_filter/deinterlace/algo_phosphor.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2011 VLC authors and VideoLAN
+modules/video_filter/deinterlace/algo_yadif.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2000-2011 VLC authors and VideoLAN
+modules/video_filter/deinterlace/common.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2000-2017 VLC authors and VideoLAN
+modules/video_filter/deinterlace/deinterlace.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2000-2011 VLC authors and VideoLAN
+modules/video_filter/deinterlace/helpers.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2011 VLC authors and VideoLAN
+modules/video_filter/edgedetection.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2016 VLC authors and VideoLAN
+modules/video_filter/extract.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2000-2006 VLC authors and VideoLAN
+modules/video_filter/fps.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2014 VLC authors and VideoLAN
+modules/video_filter/freeze.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2013      Vianney Boyer
+modules/video_filter/gaussianblur.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2000-2007 VLC authors and VideoLAN
+modules/video_filter/gradfun.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2010 Laurent Aimar
+modules/video_filter/hqdn3d.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2011 VLC authors and VideoLAN
+modules/video_filter/invert.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2000-2006 VLC authors and VideoLAN
+modules/video_filter/oldmovie.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2013      Vianney Boyer
+modules/video_filter/postproc.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 1999-2009 VLC authors and VideoLAN
+modules/video_filter/rotate.c	GPL-2.0-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2000-2008 VLC authors and VideoLAN
+modules/video_filter/scale.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2003-2007 VLC authors and VideoLAN
+modules/video_filter/sepia.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2010 VLC authors and VideoLAN
+modules/video_filter/transform.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2000-2006 VLC authors and VideoLAN | Copyright (C) 2010 Laurent Aimar | Copyright (C) 2012 Rémi Denis-Courmont
+modules/video_filter/vhs.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2013      Vianney Boyer
+modules/video_output/android/display.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2014 VLC authors and VideoLAN
+modules/video_output/android/display.h	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2014 VLC authors and VideoLAN
+modules/video_output/android/utils.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2014-2015 VLC authors and VideoLAN
+modules/video_output/android/window.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright © 2013 VLC authors and VideoLAN
+modules/video_output/flaschen.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2000-2009 VLC authors and VideoLAN | Copyright (C) 2016 François Revol <revol@free.fr>
+modules/video_output/opengl/converter_android.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2016 VLC authors and VideoLAN
+modules/video_output/opengl/converter_sw.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2016,2017 VLC authors and VideoLAN
+modules/video_output/opengl/display.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright © 2010-2011 Rémi Denis-Courmont
+modules/video_output/opengl/egl.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright © 2010-2014 Rémi Denis-Courmont
+modules/video_output/opengl/fragment_shaders.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2016,2017 VLC authors and VideoLAN
+modules/video_output/opengl/vout_helper.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2004-2016 VLC authors and VideoLAN | Copyright (C) 2009, 2011 Laurent Aimar
+modules/video_output/vmem.c	LGPL-2.1-or-later	arm64-v8a,armeabi-v7a,x86,x86_64	Copyright (C) 2008 VLC authors and VideoLAN | Copyright (C) 2010 Rémi Denis-Courmont

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360">
+  <rect width="640" height="360" fill="#171632"/>
+  <g transform="translate(231 42) scale(.35)">
+  <path d="M103 228v56 M178 161v190 M253 99v314 M328 161v190 M403 228v56" stroke="#76F5CA" stroke-width="49" stroke-linecap="round"/>
+  <path d="M220 179Q220 157 240 169L361 242Q384 256 361 270L240 343Q220 355 220 333Z" fill="#171632" stroke="#171632" stroke-width="25"/>
+  <path d="M225 196Q225 177 242 187L340 246Q357 256 340 266L242 325Q225 335 225 316Z" fill="#FF997B"/>
+  </g>
+  <text x="320" y="286" text-anchor="middle" font-size="70" font-weight="700" letter-spacing="-2" font-family="Arial, sans-serif" fill="white">Seirama <tspan fill="#76F5CA">TV</tspan></text>
+</svg>

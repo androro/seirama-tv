@@ -1,0 +1,71 @@
+dav1d	dav1d.txt
+FFmpeg	ffmpeg.txt
+FLAC	flac.txt
+FluidLite	FluidLite.txt
+fontconfig	fontconfig.txt
+FreeType	freetype2.txt
+FriBidi	fribidi.txt
+Game Music Emu	gme.txt
+gettext	gettext.txt
+GMP	gmp.txt
+GnuTLS	gnutls.txt
+GSM	gsm.txt
+HarfBuzz	harfbuzz.txt
+IJG JPEG	jpeg.txt
+lame	lame.txt
+libaom	aom.txt
+libarchive	libarchive.txt
+libass	ass.txt
+libbluray	bluray.txt
+libcddb	cddb.txt
+libdsm	libdsm.txt
+libdvbpsi	dvbpsi.txt
+libdvdcss	dvdcss.txt
+libdvdnav	dvdnav.txt
+libdvdread	dvdread.txt
+libebml	ebml.txt
+Libgcrypt	gcrypt.txt
+libgpg-error	gpg-error.txt
+libiconv	iconv.txt
+libmatroska	matroska.txt
+libmysofa	mysofa.txt
+libnfs	nfs.txt
+libplacebo	libplacebo.txt
+libpng	png.txt
+libpostproc	libpostproc.txt
+librist	librist.txt
+libsmb2	smb2.txt
+libssh2	ssh2.txt
+libtasn1	libtasn1.txt
+LibVLC JNI	libvlcjni.txt
+libvpx	vpx.txt
+libxml2	libxml2.txt
+LIVE555	live555.txt
+LLVM libc++	libcxx.txt
+LLVM libc++abi	libcxxabi.txt
+LLVM libunwind	libunwind_llvm.txt
+Lua	lua.txt
+microdns	microdns.txt
+modplug	modplug.txt
+mpg123	mpg123.txt
+nettle	nettle.txt
+Ogg	ogg.txt
+OpenJPEG	openjpeg.txt
+Opus	opus.txt
+Protobuf	protobuf.txt
+pupnp	upnp.txt
+shout	shout.txt
+soxr	soxr.txt
+spatialaudio	spatialaudio.txt
+Speex	speex.txt
+SpeexDSP	speexdsp.txt
+TagLib	taglib.txt
+Theora	theora.txt
+twolame	twolame.txt
+utfcpp	utfcpp.txt
+VLC Android	vlc-android.txt
+VLC core	vlc.txt
+Vorbis	vorbis.txt
+x264	x264.txt
+zlib	zlib.txt
+ZVBI	zvbi.txt

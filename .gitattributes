@@ -1,0 +1,13 @@
+* text=auto eol=lf
+*.ttf binary
+*.woff2 binary
+*.bin binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+# Spaces are part of the trigram data. Preserve upstream notices verbatim.
+app/assets/lyric-lang/latin.tsv -whitespace
+app/assets/readings/*.md -whitespace
+licenses/libvlc/*.txt -text -whitespace
+# Preserve the last TSV field when no author appears in a header.
+licenses/libvlc/modules.tsv whitespace=-blank-at-eol

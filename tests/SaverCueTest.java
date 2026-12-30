@@ -1,0 +1,122 @@
+package app.seirama.tv;
+
+public final class SaverCueTest {
+    private static int checks;
+    private static void check(boolean condition){
+        checks++;
+        if(!condition)throw new AssertionError("case "+checks);
+    }
+    public static void main(String[] args) throws Exception {
+        for(long delay:new long[]{15000,30000,60000}){
+            long pause=3764;
+            check(!SaverCue.mini(pause+delay-1,pause,delay));
+            check(SaverCue.mini(pause+delay,pause,delay));
+            check(SaverCue.mini(pause+3600000,pause,delay));
+            check(!SaverCue.mini(pause+3600000,-1,delay));
+            check(SaverCue.shade(pause+delay,pause,delay)==255);
+            check(SaverCue.shade(pause+delay-500,pause,delay)==0);
+            check(SaverCue.shade(pause+delay+500,pause,delay)==0);
+        }
+        check(!SaverCue.mini(99999999,0,0));
+        check(SaverCue.shade(99999999,0,0)==0);
+        WidgetText.Song song=new WidgetText.Song("[00:01.100]A\n[00:03.05]B\n[00:04.00]\n[00:05]C","");
+        check(SaverCue.line(song,1099,6000,false)==null);
+        check("A".equals(SaverCue.line(song,1100,6000,false)));
+        check("B".equals(SaverCue.line(song,3050,6000,false)));
+        check(SaverCue.line(song,4001,6000,false)==null);
+        check("C".equals(SaverCue.line(song,5000,6000,false)));
+        check("A".equals(SaverCue.line(song,2000,6000,false)));
+        check(SaverCue.line(song,1234,6000,true)==null);
+        check(SaverCue.line(song,6000,6000,false)==null);
+        check(SaverCue.line(song,-1,6000,false)==null);
+        check(SaverCue.line(null,0,6000,false)==null);
+        check(SaverCue.line(new WidgetText.Song("","test"),2000,6000,false)==null);
+        WidgetText.Song plain=new WidgetText.Song("","untimed"),empty=new WidgetText.Song("[00:02]","");
+        check(SaverCue.timed(java.util.Arrays.asList(plain,empty,song))==song);
+        check(SaverCue.timed(java.util.Arrays.asList(plain,empty))==null);
+        check(SaverCue.timed(java.util.Collections.emptyList())==null);
+        check(!SaverCue.swapped(299999,300000) && SaverCue.swapped(300000,300000));
+        check(!SaverCue.swapped(600000,300000) && !SaverCue.swapped(999999,0));
+        check(SaverCue.remaining(213000,40000)==173);
+        check(SaverCue.remaining(213000,212999)==1 && SaverCue.remaining(213000,215001)==0);
+        check(new LyricApi.Status(307,"https://lrc.red/api/v1").toRed);
+        check(!new LyricApi.Status(307,"https://lrc.red.example/").toRed);
+        WidgetText.Song gaps=new WidgetText.Song("[00:01.00]A\n[00:03.00]\n[00:03.35]B\n[00:05.00]\n[00:05.30]\n[00:09.00]C","");
+        SaverCue.Frame f=new SaverCue.Frame();
+        f.update(gaps,800,12000,false);
+        check(f.previous==-1 && f.current==-1 && f.dots==0);
+        for(int ms:new int[]{3000,3050,3349,3350}){
+            f.update(gaps,ms,12000,false);
+            check(f.previous==0 && f.outgoing==1 && f.dots==0);
+        }
+        f.update(gaps,3460,12000,false);
+        check(f.previous==0 && f.current==2 && f.incoming==.5f && f.outgoing==.5f && f.dots==0);
+        f.update(gaps,3570,12000,false);
+        check(f.current==2 && f.incoming==1 && f.outgoing==0);
+        f.update(gaps,5110,12000,false);
+        check(f.previous==2 && f.dots==.5f && f.outgoing==.5f && f.untilNext==3890);
+        f.update(gaps,6000,12000,false);
+        check(f.dotRow==3 && f.resumeRow==5 && f.displayCount(6)==5);
+        check(f.sourceIndex(2)==2 && f.sourceIndex(3)==-1 && f.sourceIndex(4)==5);
+        check(f.dots==1 && f.previous==-1 && f.current==-1 && f.untilNext==3000);
+        check(f.dot(0)==1 && f.dot(1)==1 && f.dot(2)==1);
+        f.update(gaps,6890,12000,false);
+        check(f.dot(2)==.5f && f.dot(1)==1);
+        f.update(gaps,7000,12000,false);
+        check(f.dots==1 && f.dot(0)==1 && f.dot(1)==1 && f.dot(2)==0);
+        f.update(gaps,8000,12000,false);
+        check(f.dots==1 && f.dot(0)==1 && f.dot(1)==0 && f.dot(2)==0);
+        f.update(gaps,8890,12000,false);
+        check(f.dot(0)==.5f && f.dot(1)==0 && f.dot(2)==0);
+        f.update(gaps,9000,12000,false);
+        check(f.current==5 && f.dots==0 && f.untilNext==0);
+        f.update(gaps,9110,12000,false);
+        check(f.current==5 && f.dots==0 && f.incoming==.5f && f.previous==-1);
+        f.update(gaps,7500,12000,false);
+        check(f.dots==1 && f.untilNext==1500);
+        f.update(gaps,7500,12000,true);
+        check(f.current==-1 && f.previous==-1 && f.dots==0 && f.outgoing==0 && f.incoming==0 && f.untilNext==0);
+        f.update(gaps,2500,12000,false);
+        check(f.current==0 && f.incoming==1 && f.previous==-1 && f.dots==0);
+        f.update(gaps,12000,12000,false);
+        check(f.current==-1 && f.previous==-1 && f.dots==0);
+        WidgetText.Song exact=new WidgetText.Song("[00:08]A\n[00:09]\n[00:12]B\n[00:13]\n[00:16.10]C","");
+        f.update(exact,1000,0,false);
+        check(f.dotRow==0 && f.sourceIndex(0)==-1 && f.sourceIndex(1)==0);
+        check(f.dots==1 && f.untilNext==7000 && f.dot(2)==1);
+        f.update(exact,11999,20000,false);
+        check(f.dots==0 && f.previous==0 && f.outgoing==1);
+        f.update(exact,12110,20000,false);
+        check(f.dots==0 && f.previous==0 && f.outgoing==.5f && f.incoming==.5f);
+        f.update(exact,13500,20000,false);
+        check(f.dots==1 && f.untilNext==2600 && f.dot(2)==1);
+        f.update(exact,13500,15500,false);
+        check(f.dots==0 && f.untilNext==0);
+        WidgetText.Song timed=new WidgetText.Song(Karaoke.xml("<tt><p begin='1s' end='2s'>A</p><p begin='2.35s' end='4s'>B</p></tt>"));
+        f.update(timed,2300,8000,false);
+        check(f.current==-1 && f.previous==0 && f.dots==0);
+        f.update(timed,2460,8000,false);
+        check(f.current==1 && f.previous==0 && f.incoming==.5f && f.outgoing==.5f);
+        f.update(timed,7500,8000,false);
+        check(f.dots==0 && f.previous==-1 && f.untilNext==0);
+        WidgetText.Song rest=new WidgetText.Song(Karaoke.xml("<tt><p begin='1s' end='2s'>A</p><p begin='10s' end='12s'>B</p></tt>"));
+        f.update(rest,2500,15000,false);
+        check(f.displayCount(2)==3 && f.dotRow==1 && f.resumeRow==1);
+        check(f.sourceIndex(0)==0 && f.sourceIndex(1)==-1 && f.sourceIndex(2)==1);
+        LyricFlow gapFlow=new LyricFlow(f.displayCount(2),f.dotRow,i->i==f.dotRow?56:230);
+        check(gapFlow.center(0)+115*gapFlow.scale(0)<gapFlow.center(1)-49);
+        check(gapFlow.center(2)-115*gapFlow.scale(2)>gapFlow.center(1)+49);
+        f.update(rest,10250,15000,false);
+        check(f.dotRow<0 && f.sourceIndex(1)==1 && f.displayCount(2)==2);
+        f.update(rest,5000,15000,true);
+        check(f.dotRow<0 && f.displayCount(2)==2);
+        f.update(rest,2500,15000,false);
+        check(f.dots==1 && f.untilNext==7500 && f.dot(2)==1);
+        f.update(rest,9000,15000,false);
+        check(f.dots==1 && f.dot(0)==1 && f.dot(1)==0 && f.dot(2)==0);
+        check(Karaoke.sweep(900,1000,1500)==0 && Karaoke.sweep(1600,1000,1500)==1);
+        check(Karaoke.sweep(1250,1000,1500)==.5f);
+        for(int ms=1000;ms<1500;ms+=50)check(Karaoke.sweep(ms,1000,1500)<Karaoke.sweep(ms+50,1000,1500));
+        System.out.println("SaverCue: "+checks+" checks passed");
+    }
+}

@@ -1,0 +1,6 @@
+modplug
+libmodplug-0.8.9.0.tar.gz
+
+── COPYING ──
+
+ModPlug-XMMS and libmodplug are now in the public domain.
