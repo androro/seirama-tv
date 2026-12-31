@@ -1,6 +1,6 @@
 # Instal Seirama TV dengan bantuan AI
 
-[Kembali ke README](../README.md#instal-dengan-bantuan-ai)
+[Kembali ke README](../README.id.md#instal-dengan-bantuan-ai)
 
 Gunakan komputer yang terhubung ke jaringan rumah yang sama dengan TV. Buka folder Seirama TV di asisten AI, pilih bagian sesuai perangkat, lalu salin pesan dalam kotak pertama. Perintah di bawahnya bisa dipakai jika kamu perlu melanjutkan secara manual. Jalankan dari folder utama proyek. Di Windows, gunakan Git Bash dan ganti `python3` dengan `py -3` jika diperlukan.
 
@@ -8,7 +8,7 @@ Gunakan komputer yang terhubung ke jaringan rumah yang sama dengan TV. Buka fold
 
 Jika kamu menggunakan TV stick atau TV box, pilih sistem pada **stick atau box** tempat Seirama TV akan dipasang. Misalnya, untuk Google TV Stick yang terpasang di TV Samsung, ikuti bagian Android TV dan Google TV.
 
-Belum tahu sistemnya? Gunakan [pesan umum di README](../README.md#instal-dengan-bantuan-ai). Sebutkan merek, model, dan menu yang terlihat di layar. Alamat IP lokal biasanya ada di rincian jaringan yang sedang tersambung. Kamu bisa mencarinya bersama asisten sebelum melanjutkan.
+Belum tahu sistemnya? Gunakan [pesan umum di README](../README.id.md#instal-dengan-bantuan-ai). Sebutkan merek, model, dan menu yang terlihat di layar. Alamat IP lokal biasanya ada di rincian jaringan yang sedang tersambung. Kamu bisa mencarinya bersama asisten sebelum melanjutkan.
 
 ## Android TV dan Google TV
 
@@ -20,7 +20,7 @@ di latar belakang hanya pada perangkat yang saya konfirmasi.
 Jangan buka aplikasi, hapus data atau ubah tombol Home. Cek versi terpasang.
 ```
 
-1. **Di komputer**, minta asisten memeriksa [alat build Android](../README.md#android) dan Android SDK Platform-Tools untuk perintah `adb`. Pembuatan APK uji memakai `bash build.sh`. Simpan `out/debug.keystore` secara pribadi untuk pembaruan berikutnya.
+1. **Di komputer**, minta asisten memeriksa [alat build Android](../README.id.md#android) dan Android SDK Platform-Tools untuk perintah `adb`. Pembuatan APK uji memakai `bash build.sh`. Simpan `out/debug.keystore` secara pribadi untuk pembaruan berikutnya.
 2. **Di TV**, buka Setelan dan cari bagian Tentang. Jika Opsi developer belum muncul, pilih nomor build berulang kali sampai TV mengonfirmasi. Buka Opsi developer dan cari pilihan debugging yang tersedia. Nama menu bisa berbeda menurut perangkat.
 3. **Hubungkan perangkat.** Jika ada Debugging nirkabel dengan kode penyandingan, jalankan `adb pair IP_TV:PORT_PENYANDINGAN` di terminal lokal dan masukkan sendiri kode dari TV. Lalu jalankan `adb connect IP_TV:PORT_KONEKSI` memakai alamat di halaman utama Debugging nirkabel. Kedua port bisa berbeda. Jika perangkat hanya menyediakan ADB jaringan tanpa penyandingan, gunakan alamat dan port yang ditampilkan perangkat. Setujui permintaan di TV hanya untuk komputer yang kamu kenal.
 4. **Periksa tujuan.** Jalankan `adb devices -l`. Cocokkan perangkat dengan TV dan pastikan statusnya `device`. Ganti `SERIAL` di bawah dengan pengenal di kolom pertama. Bila ada beberapa perangkat dan kamu ragu, berhenti sampai tujuannya jelas.
@@ -30,7 +30,7 @@ adb -s SERIAL install -r SeiramaTV-debug.apk
 adb -s SERIAL shell "dumpsys package app.seirama.tv | grep versionName"
 ```
 
-Setelah muncul `Success` dan versi yang sesuai, buka **Seirama TV** dari daftar aplikasi dengan remote. Ikuti [panduan awal](../README.md#mulai-di-android-tv). Kamu bisa mencoba aplikasi sambil tetap memakai launcher lama. Matikan debugging setelah selesai jika tidak diperlukan lagi.
+Setelah muncul `Success` dan versi yang sesuai, buka **Seirama TV** dari daftar aplikasi dengan remote. Ikuti [panduan awal](../README.id.md#mulai-di-android-tv). Kamu bisa mencoba aplikasi sambil tetap memakai launcher lama. Matikan debugging setelah selesai jika tidak diperlukan lagi.
 
 ## LG webOS
 

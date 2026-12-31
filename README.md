@@ -1,115 +1,151 @@
 <p align="center">
+  <strong>English</strong> · <a href="README.id.md" lang="id">Bahasa Indonesia</a>
+</p>
+
+<p align="center">
   <img src="app/res/drawable-nodpi/icon.png" width="84" height="84" alt="">
 </p>
 <h1 align="center">Seirama TV</h1>
 <p align="center">
-  Sesuaikan Beranda Android TV dengan enam tema, widget, dan screensaver yang mengikuti musik.
+  An Android TV launcher with six themes, customizable widgets, and a screensaver that follows your music.
 </p>
 <p align="center">
-  <strong><a href="https://github.com/androro/seirama-tv/releases/latest/download/SeiramaTV.apk">Unduh APK Android TV</a></strong>
-  &nbsp; · &nbsp; <a href="https://github.com/androro/seirama-tv/releases/latest">Rilis dan kode sumber</a>
-  &nbsp; · &nbsp; <a href="CHANGELOG.md">Catatan perubahan</a>
+  <strong><a href="https://github.com/androro/seirama-tv/releases/latest/download/SeiramaTV.apk">Download the Android TV APK</a></strong>
+  &nbsp; · &nbsp; <a href="https://github.com/androro/seirama-tv/releases/latest">Release and source code</a>
+  &nbsp; · &nbsp; <a href="CHANGELOG.md">Changelog</a>
 </p>
 
 <p align="center">
-  <a href="web/preview.webp"><img src="web/preview.webp" width="960" alt="Screensaver Ambient menampilkan foto artis dan lirik, lalu beralih ke Beranda dengan pintasan aplikasi dan widget Sedang Diputar"></a>
+  <a href="web/preview.webp"><img src="web/preview.webp" width="960" alt="The Ambient screensaver shows an artist photo and synced lyrics, then switches to the home screen with app shortcuts and the Now Playing widget"></a>
   <br>
-  <sub>Seirama TV v0.6.0 di Android TV · Ambient dan Beranda · 20 detik tanpa suara</sub>
+  <sub>Seirama TV v0.6.0 on Android TV · Ambient and Home · 20 seconds, no sound</sub>
 </p>
 
-[Instalasi](#instal-apk-resmi-android-tv) · [Bantuan AI](#instal-dengan-bantuan-ai) · [Panduan fitur](docs/android-tv.md) · [Migrasi](#cadangan-dan-migrasi-android) · [Build](#membangun-aplikasi) · [Privasi](PRIVACY.md)
+[Install](#install-the-official-android-tv-apk) · [AI-assisted setup](#install-with-an-ai-assistant) · [Features](#android-tv-features) · [Migration](#android-backup-and-migration) · [Build](#build-from-source) · [Privacy](PRIVACY.md)
 
-## Dukungan perangkat
+<a name="dukungan-perangkat"></a>
 
-Pilih sistem yang menjalankan Seirama TV. Kalau kamu memakai TV stick, ikuti sistem pada stick tersebut.
+## Supported devices
 
-| Perangkat | Cara memasang | Fitur |
+If you use a TV stick or box, follow the instructions for its operating system, even if the TV itself runs a different one.
+
+| Device | Installation | Features |
 | --- | --- | --- |
-| Android TV dan Google TV (Android 8+) | [APK resmi](#instal-apk-resmi-android-tv) | Beranda, Eksplorasi, aplikasi, widget, lirik, CCTV, dan screensaver |
-| LG webOS | [Buat paket IPK](#lg-dan-samsung) | Pintasan, rekomendasi, cuaca, dan screensaver |
-| Samsung Tizen | [Buat paket WGT](#lg-dan-samsung) | Antarmuka web yang sama dengan LG, dengan integrasi Samsung |
+| Android TV and Google TV (Android 8+) | [Official APK](#install-the-official-android-tv-apk) | Home, Explore, apps, widgets, lyrics, security cameras, and screensavers |
+| LG webOS | [Build an IPK](#lg-and-samsung) | Shortcuts, recommendations, weather, and screensavers |
+| Samsung Tizen | [Build a WGT](#lg-and-samsung) | The same web interface as LG, with Samsung integrations |
 
-## Instal APK resmi Android TV
+<a name="instal-apk-resmi-android-tv"></a>
 
-1. Unduh [SeiramaTV.apk](https://github.com/androro/seirama-tv/releases/latest/download/SeiramaTV.apk) dan salin ke TV, misalnya lewat USB.
-2. Buka APK dengan pengelola berkas di TV. Jika Android meminta izin pemasangan dari aplikasi tersebut, berikan izin dan konfirmasi pemasangan.
-3. Buka **Seirama TV** dari daftar aplikasi. Kamu bisa mencoba Beranda sambil mempertahankan fungsi tombol **Home**.
+## Install the official Android TV APK
 
-**Sudah pakai APK resmi?** Buka **Setelan → Lanjutan → Pembaruan** untuk memeriksa versi terbaru. Pemeriksaan otomatis berjalan setiap minggu jika diaktifkan. Android tetap meminta konfirmasi sebelum memasang pembaruan.
+1. Download [SeiramaTV.apk](https://github.com/androro/seirama-tv/releases/latest/download/SeiramaTV.apk) and copy it to your TV using a USB drive or another transfer method.
+2. Open the APK in a file manager on the TV. If Android prompts you, allow installations from that file manager and confirm the installation.
+3. Open **Seirama TV** from your apps. You can try the launcher without changing what the **Home** button does.
+
+**Already using the official APK?** Go to **Settings → Advanced → Updates** to check for a new version. If enabled, automatic checks run weekly. Android asks for confirmation before installing an update.
 
 > [!IMPORTANT]
-> **Pindah dari APK debug?** Kunci tanda tangannya berbeda. [Cadangkan dan periksa setelan](#cadangan-dan-migrasi-android) sebelum mencopot aplikasi. Menghapus data juga menghapus setelan lokal.
+> **Switching from a debug build?** The official APK uses a different signing key. [Back up and verify your settings](#android-backup-and-migration) before uninstalling. Clearing app data also removes local settings.
 
-## Mulai di Android TV
+<a name="mulai-di-android-tv"></a>
 
-Instalasi baru memakai bahasa Inggris. Pilih **Bahasa Indonesia** di layar pertama atau buka **Settings → System → App language**. Di LG dan Samsung, buka **Home Settings → Language**.
+## Get started on Android TV
 
-- **Mulai cepat** memandu kamu melalui lima langkah. Pilih **Atur lengkap** untuk meninjau semua fitur, atau **Atur nanti** untuk langsung ke Beranda.
-- **Setelan → Sistem → Pusat Konfigurasi** menampilkan izin dan langkah yang belum selesai. Pilih **Ulangi konfigurasi awal** untuk membuka panduan lagi tanpa menghapus setelan.
-- Gunakan tombol arah dan **OK** untuk memilih. Tahan **OK** pada ikon aplikasi untuk membuka menu tindakan.
+New installations start in English. Choose **Bahasa Indonesia** on the welcome screen or go to **Settings → System → App language**. On LG and Samsung, use **Home Settings → Language**.
 
-## Panduan fitur Android TV
+- Choose **Quick start** for a five-step setup, **Full setup** to review every feature, or **Set up later** to go straight to Home.
+- Open **Settings → System → Setup center** to review permissions and finish skipped steps. Select **Restart setup** to run the wizard again without clearing your settings.
+- Use the arrow keys and **OK** to navigate. Hold **OK** on an app icon to see available actions.
 
-| Ingin melakukan apa? | Mulai dari sini |
+<a name="panduan-fitur-android-tv"></a>
+
+## Android TV features
+
+| What you want to do | Where to start |
 | --- | --- |
-| Mengubah tampilan Beranda | [Pilih tema](docs/android-tv.md#beranda-dan-tema) Material You Expressive, Material You, Neobrutalism, Nothing, Gallery, atau Anime. |
-| Menampilkan foto dan lirik seperti di pratinjau | [Atur musik dan Ambient](docs/android-tv.md#musik-lirik-dan-screensaver). Pilih sumber lirik dan foto artis secara terpisah. |
-| Memakai foto pribadi atau ilustrasi | Atur [Gallery](docs/android-tv.md#gallery-dan-wallpaper) atau [Anime](docs/android-tv.md#anime) secara terpisah dari screensaver. |
-| Melihat prakiraan cuaca dan kamera | [Pilih lokasi dan hubungkan CCTV](docs/android-tv.md#cuaca-dan-kamera-cctv). Kartu kamera muncul setelah kamera ditambahkan. |
-| Mengecek RAM di TV stick | Buka [Monitor performa](docs/android-tv.md#performa-dan-penyimpanan). Mode bawaan adalah **Seimbang**. |
+| Change the look of Home | Open **Settings → Personalization → Theme**. Choose Material You Expressive, Material You, Neobrutalism, Nothing, Gallery, or Anime. |
+| Show artist photos and lyrics as in the preview | Grant **Media access** under **Music & lyrics** and choose a lyrics provider. Under **Screensaver**, select **Ambient**, enable lyrics, and set **Music background** to **Artist photos**. |
+| Use your own photos or illustrations | Set up Gallery or Anime under **Personalization**. Choose a separate **Image collection** for the Ambient screensaver. |
+| See the forecast or view a security camera | Select your location in the weather settings. The camera widget appears once you add a camera. |
+| Check memory usage on a TV stick | Open **Settings → Performance & storage → Performance monitor**. The default mode is **Balanced**. |
 
-Ketersediaan fitur bergantung pada perangkat, izin, dan data dari aplikasi lain. Setiap TV menyimpan pengaturannya sendiri. [Baca panduan lengkap Android TV](docs/android-tv.md).
+Each TV stores its own settings. Features depend on your hardware, permissions, and the data other apps share. The [detailed Android TV guide](docs/android-tv.md) and [installation troubleshooting guide](docs/instal-dengan-ai.md) are in Indonesian.
 
-## Instal dengan bantuan AI
+<a name="instal-dengan-bantuan-ai"></a>
 
-Hubungkan komputer dan TV ke jaringan yang sama. [Unduh kode sumber](https://github.com/androro/seirama-tv/archive/refs/heads/main.zip), ekstrak ZIP, lalu buka folder berisi `build.sh` di asisten yang bisa menjalankan perintah, seperti Codex.
+## Install with an AI assistant
+
+Connect the computer and TV to the same network. [Download the source code](https://github.com/androro/seirama-tv/archive/refs/heads/main.zip), extract the ZIP, and open the folder containing `build.sh` in an assistant that can run commands, such as Codex.
 
 <details>
-<summary><strong>Salin pesan untuk asisten AI</strong></summary>
+<summary><strong>Copy this prompt into your AI assistant</strong></summary>
 
 ```text
-Bantu saya memasang Seirama TV dari folder ini. Baca AGENTS.md, README.md,
-CONTRIBUTING.md dan docs/instal-dengan-ai.md terlebih dahulu.
-Tanyakan jenis TV saya dan pandu saya menemukan alamat IP di TV.
-Jelaskan langkahnya dengan bahasa sederhana. Minta izin sebelum mengubah
-komputer atau TV. Pastikan perangkat tujuan benar sebelum memasang.
-Pertahankan data, launcher lama dan fungsi tombol Home.
-Biarkan saya memasukkan kode dan kata sandi sendiri di perangkat.
-Setelah selesai, cek hasil pemasangan dan jelaskan cara membuka aplikasinya.
+Help me install Seirama TV from this folder. Read AGENTS.md, README.md,
+CONTRIBUTING.md, and docs/instal-dengan-ai.md first.
+Ask which TV or streaming device I use and help me find its IP address.
+Explain each step in plain English. Ask before changing my computer or TV.
+Verify the target device before installing. Keep my data, current launcher,
+and Home button behavior intact. Let me enter codes and passwords myself
+on the device. When finished, verify the installation and show me how
+to open Seirama TV.
 ```
 
 </details>
 
-Panduan ini membuat APK uji di Android. Untuk pembaruan langsung dari aplikasi, pilih [APK resmi](#instal-apk-resmi-android-tv). Di LG dan Samsung, skrip instalasi membuka aplikasi setelah terpasang. Masukkan kode penyandingan, kata sandi, dan kunci sertifikat sendiri di perangkat.
+On Android, these instructions build a debug APK. For in-app updates, use the [official APK](#install-the-official-android-tv-apk). On LG and Samsung, the installation scripts open the app once installed. Enter pairing codes, passwords, and certificate credentials on your own device. Keep them out of chat.
 
-[Petunjuk per platform dan solusi jika pemasangan gagal](docs/instal-dengan-ai.md)
+<a name="cadangan-dan-migrasi-android"></a>
 
-## Cadangan dan migrasi Android
+## Android backup and migration
 
-Ekspor JSON mencakup setelan yang didukung seperti tema, urutan aplikasi, widget, dan lokasi. **Akun CCTV, kata sandi, token, kunci layanan, foto lokal, pemetaan remote, dan izin sistem perlu disiapkan terpisah.**
+The JSON export includes supported settings such as your theme, app order, widgets, and location. **You need to set up camera accounts, passwords, tokens, service keys, local photos, remote mappings, and system permissions separately.**
 
-1. Di aplikasi yang saat ini terpasang, pilih **Setelan → Lanjutan → Cadangkan & pulihkan → Ekspor setelan**.
-2. [Salin dan verifikasi cadangan](docs/android-tv.md#memindahkan-setelan) di komputer sebelum mencopot aplikasi. Jika Seirama TV menjadi Beranda utama, pastikan launcher lain berfungsi.
-3. Di TV tujuan, pilih **Impor setelan**. Panduan awal juga menerima setelan yang kompatibel dari Free My TV.
+1. In the current installation, select **Settings → Advanced → Backup & restore → Export settings**.
+2. Copy the backup to your computer and verify it before uninstalling. If Seirama TV is your default launcher, make sure another launcher works first.
+3. On the destination TV, select **Import settings**. The setup wizard also accepts compatible settings from Free My TV.
 
-## Membangun aplikasi
+<details>
+<summary>Copy and verify a backup with ADB</summary>
 
-Jalankan perintah dari folder proyek. Semua platform menggunakan konfigurasi umum. Perintah build tidak memasang aplikasi di TV.
+Use an authorized computer with Python 3 and ADB. From the project folder, replace `SOURCE_IP` and `DESTINATION_IP` with the TV addresses. Keep the JSON file outside the repository because it may contain your location and app list.
+
+```sh
+python3 tools/settings.py SOURCE_IP pull ../tv-settings.json
+python3 tools/settings.py verify ../tv-settings.json
+```
+
+Compare the SHA-256 values and check that the export contains the settings you need. Stop if verification fails or important data is missing.
+
+After installing the destination app, copy the backup to the TV and select **Import settings**. This replaces the export file on the destination TV.
+
+```sh
+python3 tools/settings.py DESTINATION_IP push ../tv-settings.json
+```
+
+</details>
+
+<a name="membangun-aplikasi"></a>
+
+## Build from source
+
+Run these commands from the project folder. All three platforms use a generic configuration. Building a package leaves your TV unchanged.
 
 ### Android
 
 <details>
-<summary>APK uji untuk Android TV dan Google TV</summary>
+<summary>Debug APK for Android TV and Google TV</summary>
 
-Siapkan Bash, JDK 17, Android SDK Platform 34, Build Tools 34, dan curl. Atur `JAVA_HOME` dan `ANDROID_HOME`. Di Windows, gunakan Git Bash.
+Install Bash, JDK 17, Android SDK Platform 34, Build Tools 34, and curl. Set `JAVA_HOME` and `ANDROID_HOME`. On Windows, use Git Bash.
 
 ```sh
 bash build.sh
 ```
 
-Build pertama mengunduh LibVLC dari Maven Central dan memeriksa SHA-256. Hasilnya `SeiramaTV-debug.apk` dengan ID `app.seirama.tv` untuk ARMv7, ARM64, x86, dan x86_64. Simpan `out/debug.keystore` secara pribadi untuk memperbarui instalasi uji berikutnya.
+The first build downloads LibVLC from Maven Central and verifies its SHA-256 checksum. The output is `SeiramaTV-debug.apk` with application ID `app.seirama.tv` for ARMv7, ARM64, x86, and x86_64. Keep `out/debug.keystore` private and retain it for future updates to the same debug installation.
 
-Untuk memasang lewat ADB, ganti `SERIAL` dengan perangkat yang sudah diotorisasi. Pertahankan launcher bawaan selama pengujian.
+To install via ADB, replace `SERIAL` with the identifier of your authorized device. Keep the stock launcher available while testing.
 
 ```sh
 adb -s SERIAL install -r SeiramaTV-debug.apk
@@ -117,33 +153,39 @@ adb -s SERIAL install -r SeiramaTV-debug.apk
 
 </details>
 
-### LG dan Samsung
+<a name="lg-dan-samsung"></a>
+
+### LG and Samsung
 
 <details>
-<summary>Paket webOS dan Tizen dengan Python 3.10+</summary>
+<summary>webOS and Tizen packages with Python 3.10+</summary>
 
-| Platform | Perintah | Hasil |
+| Platform | Command | Output |
 | --- | --- | --- |
 | LG webOS · `app.seirama.tv` | `python3 webos/build.py` | `SeiramaTV-webos.ipk` |
-| Samsung Tizen · `SeiramaTV1.SeiramaTV` | `python3 tizen/build.py` | `SeiramaTV-tizen.wgt` tanpa tanda tangan |
+| Samsung Tizen · `SeiramaTV1.SeiramaTV` | `python3 tizen/build.py` | Unsigned `SeiramaTV-tizen.wgt` |
 
-Di LG, aktifkan **Developer Mode** sebelum memasang. Di Samsung, siapkan profil sertifikat Tizen lalu jalankan `python3 tizen/build.py --sign NAMA_PROFIL`. Simpan profil dan kunci di komputer masing-masing. Pembaruan aplikasi web dilakukan secara manual.
+On LG, enable **Developer Mode** before installing. On Samsung, configure a Tizen certificate profile, then run `python3 tizen/build.py --sign PROFILE_NAME`. Keep profiles and keys on your computer. Update web apps manually.
 
 </details>
 
-Lihat [panduan kontribusi, pengujian, dan rilis](CONTRIBUTING.md) serta [sumber LibVLC](SOURCES.md).
+See the [contribution, testing, and release guide](CONTRIBUTING.md) and [LibVLC sources](SOURCES.md).
 
-## Dukung pengembang
+<a name="dukung-pengembang"></a>
 
-Semua fitur gratis. Untuk dukungan sukarela, buka **Setelan → Lanjutan → Tentang Seirama TV → androro → Dukung pengembang**.
+## Support the developer
 
-- **Indonesia** · Pindai QRIS di TV. Periksa nominal dan nama penerima **LuminVer** (di poster tertulis **LuminVer - Art**) sebelum mengonfirmasi.
-- **Internasional** · [SociaBuzz](https://sociabuzz.com/androro/tribe)
+All features are free. To make a voluntary contribution, open **Settings → Advanced → About Seirama TV → androro → Support the developer**.
 
-## Lisensi
+- **Indonesia** · Scan the QRIS code on the TV. Check the amount and the recipient **LuminVer** before confirming. The poster shows **LuminVer - Art**.
+- **Worldwide** · [SociaBuzz](https://sociabuzz.com/androro/tribe)
 
-Seirama TV dikembangkan secara independen dari [Free My TV](https://github.com/simbasjungles/free-my-tv). Proyek ini beserta perubahan asli Seirama TV didistribusikan dengan [GPL-3.0-only](LICENSE), tanpa jaminan. Kode asli Free My TV tetap tersedia dengan [lisensi MIT](LICENSE-UPSTREAM), © 2026 Free My TV contributors.
+<a name="lisensi"></a>
 
-Pustaka, data, font, ikon, dan foto mengikuti lisensi masing-masing. Jika membagikan paket, sertakan lisensi, atribusi, catatan perubahan bertanggal, dan sumber lengkap yang sesuai.
+## License
 
-[Kredit](NOTICE.md) · [Pemberitahuan pihak ketiga](THIRD_PARTY_NOTICES.md) · [Panduan rilis](CONTRIBUTING.md)
+Seirama TV is an independent project based on [Free My TV](https://github.com/simbasjungles/free-my-tv). Seirama TV as a whole and its original changes are distributed under [GPL-3.0-only](LICENSE), without warranty. The original Free My TV code remains available under the [MIT license](LICENSE-UPSTREAM), © 2026 Free My TV contributors.
+
+Libraries, data, fonts, icons, and photos retain their respective licenses. When distributing a package, include the licenses, attribution, dated changelog, and complete corresponding source code.
+
+[Credits](NOTICE.md) · [Third-party notices](THIRD_PARTY_NOTICES.md) · [Release guide](CONTRIBUTING.md)

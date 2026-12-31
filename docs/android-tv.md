@@ -1,6 +1,6 @@
 # Panduan Android TV dan Google TV
 
-[Kembali ke README](../README.md) · [Instalasi](../README.md#instal-apk-resmi-android-tv) · [Privasi](../PRIVACY.md)
+[Kembali ke README](../README.id.md) · [Instalasi](../README.id.md#instal-apk-resmi-android-tv) · [Privasi](../PRIVACY.md)
 
 [Beranda](#beranda-dan-tema) · [Gallery](#gallery-dan-wallpaper) · [Anime](#anime) · [Musik](#musik-lirik-dan-screensaver) · [Foto artis](#foto-artis) · [Cuaca dan CCTV](#cuaca-dan-kamera-cctv) · [Performa](#performa-dan-penyimpanan) · [Migrasi](#memindahkan-setelan)
 
@@ -58,7 +58,7 @@ Wallpaper diunduh bertahap. Pilih **Sembunyikan wallpaper ini** untuk melewati g
 
 ## Musik, lirik, dan screensaver
 
-Untuk mencoba tampilan di [pratinjau](../README.md), ikuti langkah berikut.
+Untuk mencoba tampilan di [pratinjau](../README.id.md), ikuti langkah berikut.
 
 1. Buka **Setelan → Musik & Lirik → Akses media** dan izinkan akses notifikasi di TV.
 2. Di **Musik & Lirik**, pilih penyedia lirik. Gunakan lagu yang memiliki lirik sinkron.
