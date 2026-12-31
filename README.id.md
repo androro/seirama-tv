@@ -16,7 +16,7 @@
 </p>
 
 <p align="center">
-  <a href="web/preview.webp"><img src="web/preview.webp" width="960" alt="Screensaver Ambient menampilkan foto artis dan lirik, lalu beralih ke Beranda dengan pintasan aplikasi dan widget Sedang Diputar"></a>
+  <a href="docs/assets/preview.webp"><img src="docs/assets/preview.webp" width="960" alt="Screensaver Ambient menampilkan foto artis dan lirik, lalu beralih ke Beranda dengan pintasan aplikasi dan widget Sedang Diputar"></a>
   <br>
   <sub>Seirama TV v0.6.0 di Android TV · Ambient dan Beranda · 20 detik tanpa suara</sub>
 </p>

@@ -16,7 +16,7 @@
 </p>
 
 <p align="center">
-  <a href="web/preview.webp"><img src="web/preview.webp" width="960" alt="The Ambient screensaver shows an artist photo and synced lyrics, then switches to the home screen with app shortcuts and the Now Playing widget"></a>
+  <a href="docs/assets/preview.webp"><img src="docs/assets/preview.webp" width="960" alt="The Ambient screensaver shows an artist photo and synced lyrics, then switches to the home screen with app shortcuts and the Now Playing widget"></a>
   <br>
   <sub>Seirama TV v0.6.0 on Android TV · Ambient and Home · 20 seconds, no sound</sub>
 </p>
