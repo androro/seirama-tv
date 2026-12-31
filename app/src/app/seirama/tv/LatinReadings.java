@@ -20,6 +20,11 @@ final class LatinReadings {
     private LetterTable letters;
 
     LatinReadings(Assets assets){this.assets=assets;}
+    // Called on the same serial worker as lines(). The rendered readings are independent.
+    void trim(){
+        dictionary.clear();
+        letters=null;
+    }
     private JapaneseReader dictionary()throws IOException{
         JapaneseReader reader=dictionary.get();
         if(reader==null){

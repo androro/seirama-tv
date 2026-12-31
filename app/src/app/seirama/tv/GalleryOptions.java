@@ -9,20 +9,39 @@ import java.util.*;
 import static app.seirama.tv.GalleryMode.*;
 
 final class GalleryOptions {
-    static final int PICK=5821;
-    static boolean search(){return Prefs.store().getBoolean(SEARCH,false);}
+    static final int PICK=5821,PICK_SAVER=5822;
+    static boolean search(boolean anime){
+        return Prefs.store().getBoolean(anime?AnimeMode.key(SEARCH):SEARCH,false);
+    }
+    static boolean followMusic(boolean anime,int source,int rotation){
+        return Prefs.store().getBoolean(anime?AnimeMode.key(FOLLOW_MUSIC):FOLLOW_MUSIC,
+                GalleryMode.legacyFollow(anime,source,rotation));
+    }
+    static int pauseMode(boolean anime){
+        return GalleryMode.valid(PAUSE,Prefs.store().getInt(anime?AnimeMode.key(PAUSE):PAUSE,2),3);
+    }
     static boolean on(String key){return Prefs.store().getBoolean(key,true);}
     static int index(String key,int size){return valid(key,Prefs.store().getInt(key,-1),size);}
-    static float type(){return TYPE_SCALE[index(TYPE,TYPE_SCALE.length)];}
+    static String key(String k){return MaterialStyle.anime()?AnimeMode.key(k):k;}
+    static float type(){return TYPE_SCALE[index(key(TYPE),TYPE_SCALE.length)];}
     static List<String> selected(){
-        List<String> keys=new ArrayList<>(Prefs.store().getStringSet(FILES,Collections.emptySet()));
+        return selected(MaterialStyle.anime());
+    }
+    static List<String> selected(boolean anime){
+        List<String> keys=new ArrayList<>(Prefs.store().getStringSet(anime?AnimeMode.FILES:FILES,Collections.emptySet()));
         Collections.sort(keys);return keys;
     }
     private final Activity a;
     private final NeoSettings panel;
-    GalleryOptions(Activity activity,NeoSettings panel){a=activity;this.panel=panel;}
+    final boolean saver;
+    private String artKey(String k){return AnimeMode.artKey(saver,k);}
+    private List<String> files(){
+        return saver?new ArrayList<>(Prefs.store().getStringSet(artKey(AnimeMode.FILES),Collections.emptySet())):selected();
+    }
+    GalleryOptions(Activity activity,NeoSettings panel){this(activity,panel,false);}
+    GalleryOptions(Activity activity,NeoSettings panel,boolean saver){a=activity;this.panel=panel;this.saver=saver;}
     private void row(String name,String value,Runnable action){
-        String help=name.equals(Ui.tr("Online artist search"))?Ui.tr("Gallery checks the Ambient cache first. Manage sources in Screensaver → Artist photos. If no match is found, a landscape appears."):
+        String help=name.equals(Ui.tr("Online artist search"))?Ui.tr("The TV checks the shared cache first. Set sources in Screensaver → Artist photos. If no photo matches, the selected collection stays visible."):
             name.equals(Ui.tr("Change photo each song"))?Ui.tr("Keep the same photo if no other photo is available for this artist."):
             name.equals(Ui.tr("Manage local photos"))?Ui.tr("Choose files on TV or USB"):
             name.equals(Ui.tr("Theme preview"))?Ui.tr("Preview Home without starting cameras or music."):
@@ -37,7 +56,8 @@ final class GalleryOptions {
     }
     private void option(String key,String title,String... values){
         int n=index(key,values.length);
-        String help=key.equals(SOURCE)?Ui.tr("Choose the collection used for the Home wallpaper."):
+        String help=key.equals(key(CAPTION))?Ui.tr("Text in the bottom left, including Panorama and Cinema. The timer starts with each new wallpaper."):
+            key.equals(SOURCE)?Ui.tr("Choose the collection used for the Home wallpaper."):
             key.equals(ROTATION)?Ui.tr("Follow playback or show saved artists even without music."):
             key.equals(EXPLORE)?Ui.tr("Choose the wallpaper or artwork from the highlighted title."):
             key.equals(IDLE)?Ui.tr("Hide Home controls after inactivity. Press a direction to bring them back."):
@@ -51,7 +71,7 @@ final class GalleryOptions {
             title+"  ·  "+values[n];
         java.util.function.IntConsumer set=i->{
             Prefs.store().edit().putInt(key,i).apply();Prefs.changed();
-            if(key.equals(SOURCE) && (i==FIXED || i==LOCAL && selected().isEmpty()))library();
+            if(key.equals(SOURCE) && (i==FIXED || i==LOCAL && files().isEmpty()))library();
             else if(key.equals(ROTATION) && i==FAVORITE && favorites().isEmpty())chooseFavorites();
         };
         if(key.equals(SOURCE) || key.equals(ROTATION))panel.add(title,values[n],help,()->
@@ -64,6 +84,7 @@ final class GalleryOptions {
     }
     private void show(){if(!a.isFinishing() && !a.isDestroyed())panel.refresh();}
     void populate(){
+        if(saver || MaterialStyle.anime()){animeOptions();return;}
         int mode=index(SOURCE,SOURCES);
         option(SOURCE,Ui.tr("Wallpaper source"),Ui.tr("Ambient landscape cache"),Ui.tr("Local photos"),
                 Ui.tr("Mix"),Ui.tr("Single photo"),"Wikimedia Commons · "+Ui.tr("Online"),Ui.tr("launcher|Artist photos"));
@@ -71,18 +92,10 @@ final class GalleryOptions {
         if(mode==ARTISTS){
             option(ROTATION,Ui.tr("Artist wallpaper"),Ui.tr("Follow music"),Ui.tr("Shuffle collection"),Ui.tr("Favorite artists"));
             if(rotation==FAVORITE)row(Ui.tr("Choose favorite artists"),String.valueOf(favorites().size()),this::chooseFavorites);
-            if(rotation==FOLLOW){
-                row(Ui.tr("Online artist search"),search()?Ui.tr("On"):Ui.tr("Off"),this::toggleSearch);
-                if(search())row(Ui.tr("Photo source"),Ui.tr("Follow Ambient"),this::sourceInfo);
-                toggle(CHANGE,Ui.tr("Change photo each song"));
-                option(TRANSITION,Ui.tr("Artist photo transition"),Ui.tr("1 sec"),Ui.tr("0.5 sec"),Ui.tr("2 sec"),Ui.tr("Off"));
-                if(on(COLOR))toggle(MUSIC_COLOR,Ui.tr("Use album colors"));
-                option(PAUSE,Ui.tr("When paused"),Ui.tr("Keep current photo"),Ui.tr("Landscapes"));
-                option(STOP,Ui.tr("When music is off"),Ui.tr("Landscapes"),Ui.tr("Shuffle collection"));
-            }
         }
-        if(artists(mode)){
-            if(!follows(mode,rotation) || !search())
+        musicPhotos(false,mode,rotation);
+        if(artists(mode) || followMusic(false,mode,rotation)){
+            if(!followMusic(false,mode,rotation) || !search(false))
                 row(Ui.tr("Ambient cache only"),"ⓘ",()->info(Ui.tr("Gallery uses artist photos already saved by Ambient. If no photo matches, a landscape appears. No new artist searches.")));
             AmbientSource.Photo photo=GalleryWall.displayedArtist;
             Set<String> hidden=ArtistChoices.blocked();
@@ -91,7 +104,7 @@ final class GalleryOptions {
         }
         int hiddenCount=ArtistChoices.blocked().size();
         if(hiddenCount>0)row(Ui.tr("Restore hidden artist photos"),String.valueOf(hiddenCount),()->hide(null));
-        row(Ui.tr("Manage local photos"),String.valueOf(selected().size()),this::library);
+        row(Ui.tr("Manage local photos"),String.valueOf(files().size()),this::library);
         if(mode!=FIXED){
             option(INTERVAL,Ui.tr("Photo interval"),"10 min","1 min","5 min","15 min","30 min","60 min");
             if(mode!=ONLINE && !(mode==ARTISTS && rotation==RANDOM))toggle(SHUFFLE,Ui.tr("Shuffle photos"));
@@ -104,15 +117,181 @@ final class GalleryOptions {
         option(TYPE,Ui.tr("Text size"),Ui.tr("Small"),Ui.tr("Medium"),Ui.tr("Large"));
         option(FIT,Ui.tr("Adaptive photo style"),Ui.tr("Blended"),Ui.tr("Classic blur"),Ui.tr("Fill screen"));
         toggle(COLOR,Ui.tr("Use photo colors"));
-        toggle(CREDIT,Ui.tr("Location beside photo credit"));
+        captionOptions(local(mode));
         row(Ui.tr("Photo credits and sources"),"›",()->NeoSettings.photoCredits(a,!artists(mode)));
         row(Ui.tr("Theme preview"),"›",()->ThemePreview.show(a));
     }
+    private void musicPhotos(boolean anime,int mode,int rotation){
+        boolean enabled=followMusic(anime,mode,rotation);
+        panel.add(Ui.tr("Artist photos during music"),enabled?Ui.tr("On"):Ui.tr("Off"),
+            Ui.tr("Show a matching artist while music plays. Otherwise keep this collection."),
+            ()->AmbientPrefs.set(key(FOLLOW_MUSIC),!enabled));
+        if(!enabled)return;
+        row(Ui.tr("Online artist search"),search(anime)?Ui.tr("On"):Ui.tr("Off"),this::toggleSearch);
+        if(search(anime))row(Ui.tr("Photo source"),Ui.tr("Follow Ambient"),this::sourceInfo);
+        toggle(key(CHANGE),Ui.tr("Change photo each song"));
+        option(key(TRANSITION),Ui.tr("Artist photo transition"),Ui.tr("1 sec"),Ui.tr("0.5 sec"),Ui.tr("2 sec"),Ui.tr("Off"));
+        if(anime || on(COLOR))toggle(key(MUSIC_COLOR),Ui.tr("Use album colors"));
+        String[] names={Ui.tr("Keep current photo"),Ui.tr("Return immediately"),Ui.tr("After 30 seconds")};
+        int pause=pauseMode(anime);
+        panel.choice(Ui.tr("When paused"),names[pause],Ui.tr("Return to the selected collection after pausing."),
+            names,pause,i->{Prefs.store().edit().putInt(key(PAUSE),i).apply();Prefs.changed();});
+        if(!anime && mode==ARTISTS && rotation==FOLLOW)
+            option(STOP,Ui.tr("When music is off"),Ui.tr("Landscapes"),Ui.tr("Shuffle collection"));
+        if(anime)row(Ui.tr("Artist photo credits"),"›",()->NeoSettings.photoCredits(a,false));
+    }
+    private void animeFlag(String key,String name,String help,boolean fallback){
+        boolean enabled=Prefs.store().getBoolean(key,fallback);
+        panel.add(name,enabled?Ui.tr("On"):Ui.tr("Off"),help,()->AmbientPrefs.set(key,!enabled));
+    }
+    private void captionOptions(boolean local){
+        option(key(CAPTION),Ui.tr("Wallpaper credit"),Ui.tr("Always show"),Ui.tr("Show for 10 seconds"),Ui.tr("Hide"));
+        if(index(key(CAPTION),3)==HIDDEN)return;
+        if(!MaterialStyle.anime())toggle(CREDIT,Ui.tr("Location beside photo credit"));
+        if(local){
+            String pref=key(FILENAME);
+            boolean enabled=Prefs.store().getBoolean(pref,false);
+            panel.add(Ui.tr("Show local file name"),enabled?Ui.tr("On"):Ui.tr("Off"),
+                    Ui.tr("Show just the file name for a photo from the TV or USB."),()->AmbientPrefs.set(pref,!enabled));
+        }
+    }
+    private void providers(int selected){
+        String title=Ui.tr("Online providers");
+        boolean[] checked={(selected&AnimeMode.PEPPER)!=0,(selected&AnimeMode.WALL)!=0};
+        SettingsPage.builder(a).setTitle(title)
+            .setMultiChoiceItems(new String[]{"Pepper&Carrot","Wallhaven"},checked,(d,i,on)->checked[i]=on)
+            .setPositiveButton(Ui.tr("Save"),(d,i)->{
+                int mask=(checked[0]?AnimeMode.PEPPER:0)|(checked[1]?AnimeMode.WALL:0);
+                if(mask==0){
+                    Toast.makeText(a,Ui.tr("Select a provider or choose an offline source."),Toast.LENGTH_SHORT).show();
+                    providers(selected);return;
+                }
+                String domains=mask==AnimeMode.BOTH?"www.peppercarrot.com + w.wallhaven.cc":
+                        mask==AnimeMode.PEPPER?"www.peppercarrot.com":"w.wallhaven.cc";
+                SettingsPage.builder(a).setTitle(title)
+                    .setMessage(domains+"\n\n"+Ui.tr("Download reviewed illustrations from these sites? The shared cache holds up to 50 MB for 30 days."))
+                    .setPositiveButton(Ui.tr("OK"),(dialog,which)->{
+                        Prefs.store().edit().putInt(artKey(AnimeMode.SOURCE),AnimeMode.ONLINE).putInt(artKey(AnimeMode.PROVIDERS),mask).apply();
+                        Prefs.changed();show();
+                    }).setNegativeButton(Ui.tr("Cancel"),null).show();
+            }).setNegativeButton(Ui.tr("Cancel"),null).show();
+    }
+    private void animeOptions(){
+        if(!saver)option(AnimeMode.PALETTE,Ui.tr("Anime palette"),Ui.tr("Dynamic"),"Sakura","Midnight","Sunset","Winter","Slice of Life");
+        String[] sources={Ui.tr("Built-in art"),Ui.tr("Online collection"),Ui.tr("Cached art"),Ui.tr("TV or USB")};
+        int stored=index(artKey(AnimeMode.SOURCE),AnimeMode.SOURCES);
+        int source=AnimeMode.source(stored);
+        int selected=AnimeMode.selection(stored,Prefs.store().getInt(artKey(AnimeMode.PROVIDERS),0));
+        panel.add(Ui.tr("Wallpaper source"),sources[source],Ui.tr("Mix both online providers, use saved art offline or choose your own files."),
+            ()->SettingsPage.builder(a).setTitle(Ui.tr("Wallpaper source")).setSingleChoiceItems(sources,source,(d,i)->{
+                if(i==AnimeMode.ONLINE)providers(selected);
+                else if(i==AnimeMode.LOCAL){
+                    SettingsPage.builder(a).setTitle(sources[i])
+                        .setMessage(Ui.tr("Only pictures you select will be used. The family filter does not check your own files."))
+                        .setPositiveButton(Ui.tr("OK"),(dialog,which)->animeSource(i))
+                        .setNegativeButton(Ui.tr("Cancel"),null).show();
+                }else animeSource(i);
+            }).setNegativeButton(Ui.tr("Back"),null).show());
+        if(source==AnimeMode.LOCAL)row(Ui.tr("Manage local photos"),String.valueOf(files().size()),this::library);
+        else{
+            boolean online=source==AnimeMode.ONLINE,cache=source==AnimeMode.CACHED;
+            if(online)panel.add(Ui.tr("Online providers"),selected==AnimeMode.BOTH?"Pepper&Carrot + Wallhaven":
+                    selected==AnimeMode.PEPPER?"Pepper&Carrot":"Wallhaven",
+                    Ui.tr("Select one or both providers. Each collection has its own filter."),()->providers(selected));
+            if(!online || (selected&AnimeMode.PEPPER)!=0){
+                option(artKey(AnimeMode.GROUP),"Pepper&Carrot",Ui.tr("All illustrations"),"Pepper & Carrot","Shichimi & Yuzu",Ui.tr("Landscapes"));
+                if(cache || online){
+                    File dir=new File(a.getCacheDir(),"anime-art");
+                    int count=0;
+                    for(int j=0;j<AnimeLibrary.REMOTE.length;j++)if(AnimeLibrary.fresh(dir,j,System.currentTimeMillis()))count++;
+                    panel.add(Ui.tr("Pepper&Carrot cache"),count+" / 4",Ui.tr("Built-in artwork is used when a download is unavailable."),this::credits);
+                }
+            }
+            if(cache || online && (selected&AnimeMode.WALL)!=0)wallOptions();
+            animeFlag(artKey(AnimeMode.TIME),Ui.tr("Match time of day"),Ui.tr("Prefer morning, daytime, sunset or night artwork using the TV clock."),true);
+        }
+        if(saver){
+            row(Ui.tr("Photo credits and sources"),"›",this::credits);
+            return;
+        }
+        musicPhotos(true,LOCAL,FOLLOW);
+        captionOptions(source==AnimeMode.LOCAL);
+        option(key(INTERVAL),Ui.tr("Photo interval"),"10 min","1 min","5 min","15 min","30 min","60 min");
+        option(key(IDLE),Ui.tr("Panorama after inactivity"),Ui.tr("15 sec"),Ui.tr("30 sec"),Ui.tr("1 min"),Ui.tr("Off"));
+        animeFlag(AnimeMode.CINEMA,Ui.tr("Cinema mode"),Ui.tr("Hide the clock and weather in Panorama. Press a direction to return."),false);
+        animeFlag(AnimeMode.SMART,Ui.tr("Smart crop"),Ui.tr("Keep more of the upper portion of portraits in view."),true);
+        animeFlag(AnimeMode.PETALS,Ui.tr("Sakura petals"),Ui.tr("Light petals on Home. Paused in power saver and reduced motion."),false);
+        option(key(BRIGHT),Ui.tr("Wallpaper brightness"),"85%","100%","70%","55%");
+        option(key(SHADE),Ui.tr("Edge shading"),Ui.tr("Medium"),Ui.tr("Strong"),Ui.tr("Soft"));
+        option(key(GLASS),Ui.tr("Widget transparency"),"25%","13%","36%");
+        option(key(TYPE),Ui.tr("Text size"),Ui.tr("Small"),Ui.tr("Medium"),Ui.tr("Large"));
+        row(Ui.tr("Photo credits and sources"),"›",this::credits);
+        row(Ui.tr("Theme preview"),"›",()->ThemePreview.show(a));
+    }
+    private void wallOptions(){
+        option(artKey(Wallhaven.CATEGORY),Ui.tr("Wallhaven category"),Ui.tr("Random selection"),"Sakura",
+                Ui.tr("Anime city"),Ui.tr("Anime night"),Ui.tr("Anime scenery"),Ui.tr("Slice of life"),Ui.tr("Anime characters"));
+        Set<String> hidden=new HashSet<>(Prefs.store().getStringSet(Wallhaven.HIDDEN,Collections.emptySet()));
+        int category=index(artKey(Wallhaven.CATEGORY),Wallhaven.CATEGORIES);
+        int available=0,cached=0;
+        File dir=new File(a.getCacheDir(),"anime-wallhaven");
+        long now=System.currentTimeMillis();
+        for(Wallhaven.Art art:Wallhaven.ART)if(art.matches(category,hidden)){
+            available++;
+            if(art.fresh(dir,now))cached++;
+        }
+        panel.add(Ui.tr("Wallhaven cache"),cached+" / "+available,available==0?
+            Ui.tr("All wallpapers here are hidden. Restore one or choose another category."):
+            Ui.tr("Up to 50 MB for 30 days. If offline, Home uses cached or built-in art."),this::credits);
+        Wallhaven.Art shown=saver?null:GalleryWall.displayedWall();
+        if(shown!=null && shown.matches(category,hidden)){
+            String title=Ui.tr("Hide this wallpaper");
+            panel.add(title,shown.title,shown.label(),()->SettingsPage.builder(a).setTitle(title)
+                .setMessage(shown.label()).setPositiveButton(Ui.tr("Hide"),(d,i)->{
+                    hidden.add(shown.id);saveHidden(hidden);
+                }).setNegativeButton(Ui.tr("Cancel"),null).show());
+        }
+        panel.add(Ui.tr("Hidden wallpapers"),String.valueOf(hidden.size()),
+            Ui.tr("Checked wallpapers are hidden. Uncheck to restore them on this TV."),()->{
+                int size=Wallhaven.ART.length;
+                boolean[] checked=new boolean[size];
+                String[] labels=new String[size];
+                for(int i=0;i<size;i++){
+                    labels[i]=Wallhaven.ART[i].label();
+                    checked[i]=hidden.contains(Wallhaven.ART[i].id);
+                }
+                SettingsPage.builder(a).setTitle(Ui.tr("Hidden wallpapers"))
+                    .setMultiChoiceItems(labels,checked,(d,i,on)->checked[i]=on)
+                    .setPositiveButton(Ui.tr("Save"),(d,index)->{
+                        Set<String> saved=new HashSet<>();
+                        for(int i=0;i<size;i++)if(checked[i])saved.add(Wallhaven.ART[i].id);
+                        saveHidden(saved);
+                    }).setNegativeButton(Ui.tr("Cancel"),null).show();
+            });
+    }
+    private void saveHidden(Set<String> hidden){
+        Prefs.store().edit().putStringSet(Wallhaven.HIDDEN,new HashSet<>(hidden)).apply();
+        Prefs.changed();show();
+    }
+    private void credits(){
+        SettingsPage.builder(a).setTitle(Ui.tr("Photo credits and sources")).article(
+            Wallhaven.credits()+"\n\n"+AnimeLibrary.CREDITS+"\n\n"+
+            String.join("\n",AnimeMode.NAMES)).setPositiveButton(Ui.tr("Close"),null).show();
+    }
+    private void animeSource(int index){
+        SharedPreferences.Editor edit=Prefs.store().edit().putInt(artKey(AnimeMode.SOURCE),index);
+        int old=index(artKey(AnimeMode.SOURCE),AnimeMode.SOURCES);
+        if(old==AnimeMode.WALLHAVEN || old==AnimeMode.ONLINE)
+            edit.putInt(artKey(AnimeMode.PROVIDERS),AnimeMode.selection(old,Prefs.store().getInt(artKey(AnimeMode.PROVIDERS),0)));
+        edit.apply();
+        Prefs.changed();show();
+        if(index==AnimeMode.LOCAL && files().isEmpty())library();
+    }
     private void toggleSearch(){
-        if(search()){AmbientPrefs.set(SEARCH,false);show();return;}
+        if(search(MaterialStyle.anime())){AmbientPrefs.set(key(SEARCH),false);show();return;}
         ThemeDialogs.builder(a).setTitle(Ui.tr("Online artist search"))
-            .setMessage(Ui.tr("When Gallery is visible and a photo is missing, send the artist name or public artist and album IDs to enabled Ambient sources? Song titles, lyrics and Spotify IDs stay on the TV."))
-            .setPositiveButton(Ui.tr("Enable"),(d,i)->{AmbientPrefs.set(SEARCH,true);show();})
+            .setMessage(Ui.tr("Allow this theme to request missing artist photos using the artist name or public artist and album IDs? Lyrics and Spotify IDs stay on the TV."))
+            .setPositiveButton(Ui.tr("Enable"),(d,i)->{AmbientPrefs.set(key(SEARCH),true);show();})
             .setNegativeButton(Ui.tr("Cancel"),(d,i)->show()).show();
     }
     private void sourceInfo(){
@@ -122,7 +301,7 @@ final class GalleryOptions {
         if(src.use(ArtistSources.FAN))active.add("Fanart.tv"+(ArtistKey.configured()?"":" • "+Ui.tr("Key required")));
         if(src.use(ArtistSources.WIKI))active.add("Wikimedia Commons");
         info((active.isEmpty()?Ui.tr("No active sources"):String.join(" → ",active))+"\n\n"+
-            Ui.tr("Gallery checks the Ambient cache first. Manage sources in Screensaver → Artist photos. If no match is found, a landscape appears."));
+            Ui.tr("The TV checks the shared cache first. Set sources in Screensaver → Artist photos. If no photo matches, the selected collection stays visible."));
     }
     static Set<String> favorites(){
         return new HashSet<>(Prefs.store().getStringSet(FAVORITES,Collections.emptySet()));
@@ -169,17 +348,17 @@ final class GalleryOptions {
         },"GalleryFavorites").start();
     }
     private void library(){
-        List<String> keys=selected();
+        List<String> keys=files();
         for(File f:Photos.files(a)){
             String key="f:"+f.getName();
             if(!keys.contains(key))keys.add(key);
         }
-        boolean single=index(SOURCE,SOURCES)==FIXED;
+        boolean anime=saver || MaterialStyle.anime(),single=!anime && index(SOURCE,SOURCES)==FIXED;
         String active=Prefs.store().getString(SINGLE,"");
         List<String> labels=new ArrayList<>();
         labels.add(Ui.tr("Choose files on TV or USB"));
         labels.add(Ui.tr("Open My Photos"));
-        Set<String> enabled=Prefs.store().getStringSet(FILES,Collections.emptySet());
+        Set<String> enabled=Prefs.store().getStringSet(anime?AnimeMode.artKey(saver,AnimeMode.FILES):FILES,Collections.emptySet());
         for(String key:keys){
             String name=key.startsWith("f:")?key.substring(2):Uri.parse(key).getLastPathSegment();
             labels.add((single?key.equals(active):enabled.contains(key))?"✓  "+name:"    "+name);
@@ -194,13 +373,14 @@ final class GalleryOptions {
                 if(single){saved.add(key);e.putString(SINGLE,key);}
                 else if(!saved.add(key)){
                     saved.remove(key);
-                    if(active.equals(key))e.remove(SINGLE);
-                    if(key.startsWith("content://"))try{
+                    if(!anime && active.equals(key))e.remove(SINGLE);
+                    if(key.startsWith("content://") && !selected(!anime).contains(key) &&
+                            !(saver?selected(true):Prefs.store().getStringSet(AnimeMode.artKey(true,AnimeMode.FILES),Collections.emptySet())).contains(key))try{
                         a.getContentResolver().releasePersistableUriPermission(Uri.parse(key),Intent.FLAG_GRANT_READ_URI_PERMISSION);
                     }catch(RuntimeException ignored){}
                 }
-                if(!local(index(SOURCE,SOURCES)) && !saved.isEmpty())e.putInt(SOURCE,LOCAL);
-                e.putStringSet(FILES,saved).apply();Prefs.changed();
+                if(!anime && !local(index(SOURCE,SOURCES)) && !saved.isEmpty())e.putInt(SOURCE,LOCAL);
+                e.putStringSet(anime?AnimeMode.artKey(saver,AnimeMode.FILES):FILES,saved).apply();Prefs.changed();
                 if(single)show();else library();
             }).setNegativeButton(Ui.tr("Back"),(d,i)->show()).show();
     }
@@ -208,15 +388,15 @@ final class GalleryOptions {
         try{
             a.startActivityForResult(new Intent(Intent.ACTION_OPEN_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE)
                 .setType("image/*").putExtra(Intent.EXTRA_ALLOW_MULTIPLE,!single)
-                .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION|Intent.FLAG_GRANT_PERSISTABLE_URI_PERMISSION),PICK);
+                .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION|Intent.FLAG_GRANT_PERSISTABLE_URI_PERMISSION),saver?PICK_SAVER:PICK);
         }catch(ActivityNotFoundException | SecurityException missing){
             Toast.makeText(a,Ui.tr("No file picker available on this TV."),Toast.LENGTH_LONG).show();
             a.startActivity(new Intent(a,PhotosActivity.class));
         }
     }
-    static void receive(Activity a,Intent data){
-        boolean single=index(SOURCE,SOURCES)==FIXED;
-        Set<String> saved=new HashSet<>(selected());
+    static void receive(Activity a,Intent data,boolean saver){
+        boolean anime=saver || MaterialStyle.anime(),single=!anime && index(SOURCE,SOURCES)==FIXED;
+        Set<String> saved=new HashSet<>(Prefs.store().getStringSet(anime?AnimeMode.artKey(saver,AnimeMode.FILES):FILES,Collections.emptySet()));
         ClipData clip=data.getClipData();
         int count=clip==null?1:Math.min(100,clip.getItemCount());
         String first=null;
@@ -230,9 +410,9 @@ final class GalleryOptions {
         }
         if(first==null)Toast.makeText(a,Ui.tr("Could not keep access. Try My Photos."),Toast.LENGTH_LONG).show();
         else{
-            SharedPreferences.Editor e=Prefs.store().edit().putStringSet(FILES,saved);
+            SharedPreferences.Editor e=Prefs.store().edit().putStringSet(anime?AnimeMode.artKey(saver,AnimeMode.FILES):FILES,saved);
             if(single)e.putString(SINGLE,first);
-            else if(!local(index(SOURCE,SOURCES)))e.putInt(SOURCE,LOCAL);
+            else if(!anime && !local(index(SOURCE,SOURCES)))e.putInt(SOURCE,LOCAL);
             e.apply();Prefs.changed();
         }
         if(a instanceof SettingsActivity && ((SettingsActivity)a).pageRoot()!=null)((SettingsActivity)a).pageRoot().refresh();

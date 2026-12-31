@@ -1,5 +1,9 @@
 # Data dan izin Seirama TV
 
+**Koleksi Ambient dan Beranda** memiliki pilihan gambar serta izin unduh terpisah. Keduanya memakai cache ilustrasi dan daftar Wallhaven tersembunyi yang sama. Gallery dan Anime di Beranda meminta persetujuan pencarian foto daring masing-masing, terpisah dari Ambient. Foto artis tersimpan, daftar sumber, verifikasi identitas dan koreksi tetap dipakai bersama. Foto artis dapat memakai nama artis atau ID publik artis dan album sesuai pilihan sumber. Izin daring dan akses ke berkas lokal tidak diaktifkan lewat impor.
+
+**Anime** menggunakan ilustrasi bawaan secara offline. Di Koleksi online, pengguna memilih dan mengonfirmasi Pepper&Carrot (www.peppercarrot.com), Wallhaven (w.wallhaven.cc) atau keduanya. Pilihan sebelumnya tetap berlaku. Aplikasi hanya meminta ilustrasi terkurasi lewat HTTPS dari penyedia yang dipilih. Server melihat IP, identitas aplikasi dan berkas yang diminta. Tidak ada unggahan foto, lokasi TV atau informasi musik. Aplikasi menolak berkas yang berubah. Cache kedua penyedia dibatasi total 50 MB selama 30 hari dan diperiksa saat digunakan. Mode cache dapat memakai kedua koleksi tanpa jaringan. Daftar tersembunyi, pilihan penyedia dan izin berkas tetap di TV. Nama berkas lokal hanya ditampilkan di Beranda jika diaktifkan pada masing-masing tema. Berkas pribadi tidak diperiksa.
+
 Konfigurasi umum tidak menyertakan akun, alamat TV, kamera, kota pribadi, kunci layanan atau daftar aplikasi dari TV pengembang. Pengguna memilih sendiri layanan tambahan. Permintaan jaringan memperlihatkan alamat IP koneksi kepada layanan tujuan.
 
 | Fitur | Data yang dipakai |

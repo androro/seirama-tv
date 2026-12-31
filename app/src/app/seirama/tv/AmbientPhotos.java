@@ -24,7 +24,7 @@ final class AmbientPhotos {
     private String lastAlbum;
     private final ArtistSources sources=AmbientPrefs.sources();
     private final boolean artistOnline=sources.resolve() || sources.use(ArtistSources.WIKI);
-    private final boolean coverFallback=index(FALLBACK,2)==1,showCredit=flag(CREDIT);
+    private final boolean coverFallback=index(FALLBACK,2)==1,showCredit=AmbientPrefs.caption()!=GalleryMode.HIDDEN;
     private boolean useCover,hasArtwork;
     private final boolean hold=flag(HOLD);
     private final int style=index(STYLE,3);
@@ -36,7 +36,8 @@ final class AmbientPhotos {
     private final Paint paint=new Paint(Paint.FILTER_BITMAP_FLAG|Paint.DITHER_FLAG);
     private final RectF dest=new RectF();
     private final Random random=new Random();
-    private final boolean online=flag(ONLINE),personal=flag(PERSONAL),artists=artists(),byTime=flag(TIME),
+    private final boolean anime=AmbientPrefs.anime();
+    private final boolean online=!anime && flag(ONLINE),personal=!anime && flag(PERSONAL),artists=artists(),byTime=flag(TIME),
         byWeather=flag(WEATHER),zoom=flag(ZOOM),fade=flag(FADE);
     private final int collection=index(COLLECTION,AmbientSource.CATEGORIES.length),mode=index(PICTURE,4),
         seconds=AmbientSource.SECONDS[index(ROTATE,4)],minutes=AmbientSource.MINUTES[index(INTERVAL,4)],
@@ -52,16 +53,23 @@ final class AmbientPhotos {
     private AmbientCommons.Result prepared;
     private AmbientCommons.Lookup preparedInfo,shownInfo;
     private String requested,track,performer="",countedTitle,countedArtist;
+    private final AnimePictures<Frame> illustrations;
+    private volatile int artSession;
+    private boolean downloading;
+    private volatile String lastIllustration="";
+    private long downloadAfter;
+    private final int creditMode=AmbientPrefs.caption();
     private Frame visible,coming;
     private static final class Frame {
         final Bitmap image;
         final boolean musician,fitted;
         final String credit,owner;
-        String identity="";
+        AmbientSource.Photo photo;
         final int darkness;
         final long id;
         // This follows the image through fades. Artist searches never write it.
-        long landscapeDue;
+        long landscapeDue,creditAt;
+        String illustration="";
         Frame(Bitmap image,String credit){this(image,"",credit,-1);}
         Frame(Bitmap image,String owner,String credit,long id){this(image,owner,credit,id,false);}
         Frame(Bitmap image,String owner,String credit,long id,boolean fitted){
@@ -78,12 +86,19 @@ final class AmbientPhotos {
     }
     AmbientPhotos(Context c){
         ctx=c.getApplicationContext();
+        illustrations=anime?new AnimePictures<>(ctx,true,false,pick->{
+            Bitmap bitmap=GalleryWall.decodeBitmap(ctx,pick,width);
+            Frame picture=new Frame(bitmap,"",pick.credit,-2);
+            picture.illustration=pick.key;
+            return picture;
+        }):null;
         File dir=folder(ctx);
         commons=new AmbientCommons(dir,sources,AmbientPrefs.cache(),null,AmbientPrefs.queue(ctx));
         artistWorker=commons;
         DISK.execute(()->commons.cache.trim(dir,System.currentTimeMillis(),-1));
     }
     void stop(){
+        artSession++;downloading=false;lastIllustration="";downloadAfter=0;
         pending.change("",0,false);
         wait.finish();upgradeId=-1;gapUntil=0;useCover=false;shownInfo=null;
         generation++;prepared=null;preparedInfo=null;prepareAt=Long.MAX_VALUE;busy=false;visible=coming=null;requested=track=null;due=0;blur.clear();
@@ -105,6 +120,14 @@ final class AmbientPhotos {
             return new Frame(b,AmbientSource.selfoss());
         }
     }
+    static void limitPixels(BitmapFactory.Options options,int width){
+        if(!App.compact)return;
+        int density=NeoLoad.imageDensity(options.outWidth,options.outHeight,options.inSampleSize,width);
+        if(density==0)return;
+        options.inScaled=true;
+        options.inDensity=10000;
+        options.inTargetDensity=density;
+    }
     private Bitmap decode(File f)throws IOException{
         BitmapFactory.Options options=new BitmapFactory.Options();
         options.inJustDecodeBounds=true;
@@ -114,6 +137,7 @@ final class AmbientPhotos {
         options.inSampleSize=1;
         while(options.outWidth/options.inSampleSize>width*1.5 || options.outHeight/options.inSampleSize>width*1.2)
             options.inSampleSize*=2;
+        limitPixels(options,width);
         Bitmap b=BitmapFactory.decodeFile(f.getPath(),options);
         if(b==null)throw new IOException();
         return b;
@@ -174,13 +198,37 @@ final class AmbientPhotos {
             boolean fitted=!choice.photo.performer.isEmpty() && ArtistBlend.needsFrame(style,b.getWidth(),b.getHeight());
             if(fitted)b=artistFrame(b);
             Frame frame=new Frame(b,choice.photo.performer,showCredit || choice.photo.source==ArtistSources.WIKI?choice.photo.credit():choice.photo.source==ArtistSources.AUDIO?choice.photo.author:"",choice.photo.id,fitted);
-            frame.identity=choice.photo.identity;
+            frame.photo=choice.photo;
             return frame;
         }
         catch(IOException corrupt){choice.file.delete();return null;}
     }
+    // Prefetch compressed data only. Song changes do not restart the slideshow or its network job.
+    private void preloadIllustration(long now){
+        if(!anime || illustrations.downloads==0 || downloading || now<downloadAfter)return;
+        downloading=true;downloadAfter=now+30000;
+        int job=artSession;
+        String previous=AnimePictures.wallId(lastIllustration);
+        AnimePictures.NETWORK.execute(()->{
+            boolean hit=false;
+            try{hit=illustrations.download(previous,()->job==artSession);}
+            finally{
+                boolean loaded=hit;
+                main.post(()->{
+                    if(job!=artSession)return;
+                    downloading=false;
+                    if(loaded && !illustrations.pepper && visible!=null && visible.illustration.startsWith("a:"))
+                        visible.landscapeDue=SystemClock.uptimeMillis();
+                });
+            }
+        });
+    }
     private Frame scenery(long skip){
         try{
+            if(anime){
+                int job=artSession;
+                return illustrations.load(()->job==artSession,skip==-2?lastIllustration:"");
+            }
             if(personal)return local(true);
             if(online){
                 Frame photo=decode(commons.cached("",collection,skip,new AmbientCommons.Lookup()));
@@ -194,11 +242,20 @@ final class AmbientPhotos {
     private void present(Frame frame,long now){
         if(frame==null)return;
         if(coming!=null){visible=coming;coming=null;began=now;}
+        if(visible!=null && frame.musician && frame.id==visible.id){
+            // The same image can have fresh, independently verified track metadata.
+            frame.creditAt=visible.creditAt;visible=frame;return;
+        }
         if(visible!=null && (frame.id>0 && frame.id==visible.id ||
                 frame.credit.equals(AmbientSource.selfoss()) && visible.credit.equals(frame.credit))){
             frame.image.recycle();return;
         }
+        frame.creditAt=now;
         if(!frame.musician){
+            if(anime){
+                lastIllustration=frame.illustration;
+                preloadIllustration(now);
+            }
             boolean placeholder=visible==null && frame.id==-1 && online && !personal;
             frame.landscapeDue=AmbientSource.landscapeDeadline(now,minutes,placeholder);
         }
@@ -210,9 +267,7 @@ final class AmbientPhotos {
     }
     private static void discard(Frame frame){if(frame!=null)frame.image.recycle();}
     private boolean sameArtist(Frame frame){
-        ArtistMatch song=artistWorker.song;
-        return frame!=null && ArtistTransition.same(frame.owner,performer) &&
-            (song==null || !song.stopped() && song.cacheKey().equals(frame.identity) && !song.hidden.contains(Long.toString(frame.id)));
+        return frame!=null && artistWorker.handoff(frame.photo,false)==ArtistTransition.Handoff.KEEP;
     }
     private void start(boolean music,boolean hasCover,int code){
         int token=++generation;
@@ -232,44 +287,52 @@ final class AmbientPhotos {
         // A track change can go straight to the new artist even in mixed mode.
         boolean eligible=music && artistMode;
         String wanted=eligible && !paused?performer:"";
-        if(eligible && showing && hold && (performer.isEmpty() || paused)){
+        if(eligible && showing && (hold || ArtistTransition.same(visible.owner,performer)) && (performer.isEmpty() || paused)){
             // Some players publish the new title before the artist or briefly report pause.
             if(paused && same){wait.finish();busy=false;due=Long.MAX_VALUE;}
             else wait.begin(performer,SystemClock.uptimeMillis());
             return;
         }
         if(wanted.isEmpty())wait.finish();else wait.begin(wanted,SystemClock.uptimeMillis());
-        boolean keep=showing && !wanted.isEmpty() && (hold || same);
+        AmbientSource.Photo outgoing=showing?visible.photo:null;
+        boolean keep=showing && !wanted.isEmpty() && artistWorker.handoff(outgoing,hold)!=ArtistTransition.Handoff.DROP;
         boolean needScenery=AmbientSource.needsScenery(visible!=null,showing,keep);
 
         if(!needScenery && wanted.isEmpty()){
             busy=false;return;
         }
         long skip=visible==null?-1:visible.id;
-        boolean alternate=same && !wanted.isEmpty();
         AmbientCommons worker=artistWorker;
-        AmbientCommons.Lookup info=alternate && prior!=null?prior:new AmbientCommons.Lookup();
+        AmbientCommons.Lookup info=same && prior!=null?prior:new AmbientCommons.Lookup();
         DISK.execute(()->{
             if(token!=generation)return;
             Frame match=null;
+            ArtistTransition.Handoff state=wanted.isEmpty()?ArtistTransition.Handoff.DROP:
+                    worker.restoreForTransition(outgoing,hold);
+            boolean alternate=state==ArtistTransition.Handoff.KEEP && !wanted.isEmpty();
+            boolean retain=alternate && !same && !perSong;
+            long exclude=keep && !alternate?-1:skip;
             try{
-                if(!wanted.isEmpty()){
+                if(!wanted.isEmpty() && !retain){
                     if(alternate && ready!=null && ready.photo.id!=skip && wanted.equals(ready.photo.performer) && (worker.song==null || worker.song.accepts(ready.photo))){
                         match=decode(ready);
                         info.fromDisk=true;info.source=ready.photo.source;
                     }
-                    if(match==null)match=decode(worker.cached(wanted,0,skip,info));
+                    if(match==null)match=decode(worker.cached(wanted,0,exclude,info));
                     if(match==null && !alternate && token==generation)worker.skipEmpty(info);
                 }
             }catch(RuntimeException | OutOfMemoryError ignored){}
             if(token!=generation){discard(match);return;}
-            Frame first=match!=null?match:needScenery?scenery(skip):null;
+            boolean conflict=keep && state==ArtistTransition.Handoff.DROP;
+            Frame first=match!=null?match:(needScenery || conflict)?scenery(skip):null;
             main.post(()->{
                 if(token!=generation){discard(first);return;}
                 long at=SystemClock.uptimeMillis();
                 if(expire(at)){discard(first);return;}
+                if(conflict)visible=null;
                 present(first,at);
                 busy=false;
+                if(retain){missed(at,info);return;}
                 if(first!=null && first.musician){
                     artistShown(at,info);
                     if(!alternate && sources.resolve() && info.source==ArtistSources.WIKI){
@@ -281,17 +344,17 @@ final class AmbientPhotos {
                     // Cache hits display immediately. Debounce only network work and
                     // begin the normal photo timeout after the song has settled.
                     if(info.emptyHit){
-                        missed(at,info,false);
+                        missed(at,info);
                     }else if(worker.song!=null && worker.needsLookup() && at<pending.stable &&
                             pending.schedule(worker.song.key,pending.stable)){
-                        wait.finish();
+                        if(!keep)wait.finish();
                         sceneryOnly=true;
                         AmbientReport.save(wanted,info,Ui.tr("Waiting for the current song"));
                     }else if(alternate && prior!=null && ready==null){
-                        missed(at,info,true);
+                        missed(at,info);
                     }else{
                         AmbientReport.save(wanted,info,Ui.tr("Looking for photos…"));
-                        fetchNext(wanted,code,skip,info,alternate);
+                        fetchNext(wanted,code,exclude,info);
                     }
                 }else{
                     if(music && artists && (mode==0 || mode==3)){
@@ -355,12 +418,14 @@ final class AmbientPhotos {
         busy=false;
         AmbientCommons.Lookup info=new AmbientCommons.Lookup();
         info.reason=performer.isEmpty()?Ui.tr("Artist not available yet"):Ui.tr("Search timed out");
-        missed(now,info,visible!=null && sameArtist(visible));
+        missed(now,info);
         return true;
     }
-    private void missed(long at,AmbientCommons.Lookup info,boolean alternate){
+    private void missed(long at,AmbientCommons.Lookup info){
         wait.finish();
-        if(alternate && visible!=null && sameArtist(visible)){
+        pending.after=0;
+        if(sameArtist(visible)){
+            ArtistChoices.current(artistWorker.song,visible.id);
             due=AmbientSource.next(at,true,true,seconds,minutes);
             sceneryOnly=false;
             if(info.reason.isEmpty())info.reason=Ui.tr("No other photo yet");
@@ -369,7 +434,7 @@ final class AmbientPhotos {
         }
         sceneryOnly=true;
         useCover=coverFallback && allowBlur && hasArtwork && (artistWorker.song==null || !artistWorker.song.stopped() && ArtistMatch.validId(artistWorker.song.selected) && !artistWorker.song.doubtful);
-        AmbientReport.save(performer,info,useCover?Ui.tr("Blurred cover"):personal?Ui.tr("Personal photos"):Ui.tr("Landscapes"));
+        AmbientReport.save(performer,info,useCover?Ui.tr("Blurred cover"):anime?"Anime":personal?Ui.tr("Personal photos"):Ui.tr("Landscapes"));
         if(visible!=null && !visible.musician)return;
         if(useCover){visible=coming=null;return;}
         // Only decode a landscape after an actual miss. Never keep a third bitmap while waiting.
@@ -418,7 +483,7 @@ final class AmbientPhotos {
             });
         });
     }
-    private void fetchNext(String artist,int code,long showing,AmbientCommons.Lookup info,boolean alternate){
+    private void fetchNext(String artist,int code,long showing,AmbientCommons.Lookup info){
         busy=true;
         int token=++generation;
         int topic=AmbientSource.topic(collection,byTime,byWeather,Calendar.getInstance().get(Calendar.HOUR_OF_DAY),code,random.nextInt(1000));
@@ -446,10 +511,12 @@ final class AmbientPhotos {
                 busy=false;
                 long at=SystemClock.uptimeMillis();
                 if(expire(at)){discard(frame);return;}
+                if(!artist.isEmpty() && visible!=null && visible.musician &&
+                        worker.handoff(visible.photo,hold)==ArtistTransition.Handoff.DROP)visible=null;
                 present(frame,at);
                 if(!artist.isEmpty()){
                     if(frame!=null)artistShown(at,info);
-                    else missed(at,info,alternate);
+                    else missed(at,info);
                 }else if(coming==null && (frame==null || frame!=visible)){
                     // A scheduled refresh can return the same image or no result.
                     // Back off a full interval instead of retrying on every draw.
@@ -469,13 +536,31 @@ final class AmbientPhotos {
     }
     private Frame shown(long up){return useCover && hasArtwork?null:coming!=null && ArtistTransition.incoming(up-fadeAt,fadeMs)?coming:visible;}
     int light(long up){Frame f=shown(up);return f==null?0:f.darkness;}
-    String credit(long up){Frame f=shown(up);return f==null?blurCredit:f.credit;}
+    String credit(long up){
+        Frame f=shown(up);
+        if(f==null){
+            if(blurCredit.isEmpty()){coverCreditAt=0;return "";}
+            if(coverCreditAt==0)coverCreditAt=up;
+            return GalleryMode.showCredit(creditMode,up-coverCreditAt)?blurCredit:"";
+        }
+        coverCreditAt=0;
+        boolean required=f.credit.equals(AmbientSource.selfoss()) || f.photo!=null &&
+                (f.photo.source==ArtistSources.WIKI || f.photo.source==ArtistSources.AUDIO);
+        return required || GalleryMode.showCredit(creditMode,up-f.creditAt)?f.credit:"";
+    }
     private String blurCredit="";
+    private long coverCreditAt;
     boolean transitioning(){return coming!=null;}
+    boolean still(long now,boolean calm){
+        if(coming!=null || visible==null || busy || downloading)return false;
+        if(creditMode==GalleryMode.BRIEF && now-visible.creditAt<GalleryMode.CREDIT_MS+500)return false;
+        return !zoom || calm || visible.fitted || now-began>=60000;
+    }
     void draw(Canvas c,long up,NowPlaying.Watch session,boolean music,boolean calm,int code){
         String key=music?session.trackArtist:null;
         if(key==null)key="";
         String title=music?session.mediaTitle:"";
+        if(anime && visible!=null && !visible.musician && visible.landscapeDue-up<=20000)preloadIllustration(up);
         // A player may drop its entire media session briefly between tracks. Preserve only
         // the dominant image during this gap, without looking up any artist in the background.
         if(!music && playingMusic && !paused && hold && shown(up)!=null && shown(up).musician){
@@ -529,9 +614,8 @@ final class AmbientPhotos {
                     ArtistChoices.current(song,sameArtist(visible)?visible.id:-1);
                 }
             }
-            if(visible!=null && visible.musician && (!music || !sameArtist(visible) &&
-                    (!hold || ArtistTransition.same(visible.owner,performer) ||
-                        artistWorker.song!=null && artistWorker.song.stopped())))visible=null;
+            if(visible!=null && visible.musician && (!music || (performer.isEmpty()?!hold:
+                    artistWorker.handoff(visible.photo,hold)==ArtistTransition.Handoff.DROP)))visible=null;
             playingMusic=music;requested=key;
             blur.clear();
             if(metadata && !perSong && !paused && sameArtist(visible)){
@@ -565,7 +649,7 @@ final class AmbientPhotos {
             }else if(up>=(visible!=null && !photo?visible.landscapeDue:due)){
                 if(!sceneryOnly && AmbientSource.wantsArtist(mode,music,artistOnline,artists,performer,photo))
                     start(music,hasCover,code);
-                else fetchNext("",code,visible==null?-1:visible.id,new AmbientCommons.Lookup(),false);
+                else fetchNext("",code,visible==null?-1:visible.id,new AmbientCommons.Lookup());
             }else if(photo && up>=prepareAt)prepare(visible.id);
         }
         c.drawColor(0xff101720);

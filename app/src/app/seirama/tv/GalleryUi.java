@@ -13,14 +13,34 @@ final class GalleryUi {
     private final Paint tiny=Ui.text(Ui.regular,23*type,Color.WHITE);
     private final Paint label=Ui.text(Ui.medium,22*type,Color.WHITE);
     private final Paint face=new Paint(Paint.ANTI_ALIAS_FLAG);
-    private final int opacity=OPACITY[GalleryOptions.index(GLASS,OPACITY.length)];
+    private final int opacity=OPACITY[GalleryOptions.index(GalleryOptions.key(GLASS),OPACITY.length)];
+    private final boolean anime=MaterialStyle.anime();
+    private final Path star=new Path();
     GalleryUi(Context ctx){
         this.ctx=ctx;
+        if(anime){
+            star.moveTo(0,-12);star.quadTo(2,-2,10,0);star.quadTo(2,2,0,12);
+            star.quadTo(-2,2,-10,0);star.quadTo(-2,-2,0,-12);star.close();
+            time.setTypeface(Ui.displayMedium);
+        }
         for(Paint p:new Paint[]{time,tiny,label})p.setShadowLayer(6,0,2,0xAD000000);
+    }
+    private void sparkle(Canvas c,float x,float y,float size,int color){
+        c.save();c.translate(x,y);c.scale(size,size);
+        face.setColor(color);c.drawPath(star,face);c.restore();
     }
     void header(Canvas c,float k,String clock,String date,HomeData.Weather wx,float visibility){
         c.save();c.scale(k,k);
         Frames.line(c,clock,98,125,440,time);
+        if(anime){
+            int tint=MaterialStyle.accent();
+            float end=98+Math.min(440,time.measureText(clock));
+            sparkle(c,end+25,88,1.05f,tint);
+            sparkle(c,end+42,108,.52f,0xEFFFFFFF);
+            face.setColor(tint);
+            c.drawRoundRect(100,193,163,196,2,2,face);
+            face.setColor(0x60FFFFFF);c.drawRoundRect(171,193,265,196,2,2,face);
+        }
         float x=100;
         if(visibility>0){
             tiny.setAlpha(Math.round(235*visibility));
@@ -51,7 +71,17 @@ final class GalleryUi {
         c.save();c.scale(k,k);
         float cx=r.centerX()/k,cy=r.centerY()/k,l=r.left/k,b=r.bottom/k;
         boolean wide=r.width()>100*k;
-        if(focus){
+        if(anime){
+            int tint=MaterialStyle.accent();
+            float t=r.top/k,right=r.right/k;
+            face.setColor(focus?tint:selected?0xBE221F39:0x790F1022);
+            c.drawRoundRect(l,t,right,b,25,25,face);
+            face.setStyle(Paint.Style.STROKE);face.setStrokeWidth(selected?2.5f:1.5f);
+            face.setColor(focus?0xCCFFFFFF:selected?tint:0x55FFFFFF);
+            c.drawRoundRect(l,t,right,b,25,25,face);
+            face.setStyle(Paint.Style.FILL);
+            if(selected || focus)sparkle(c,cx,b+10,.64f,tint);
+        }else if(focus){
             face.setColor(0xF5FFFFFF);c.drawRoundRect(l,r.top/k,r.right/k,b,32,32,face);
         }else if(selected){
             face.setColor(GalleryWall.accent);c.drawRoundRect(cx-18,b-3,cx+18,b+1,2,2,face);
@@ -76,15 +106,25 @@ final class GalleryUi {
     void card(Canvas c,float l,float t,float r,float b,boolean focus,int tint){
         face.setStyle(focus?Paint.Style.STROKE:Paint.Style.FILL);
         face.setStrokeWidth(5);
-        face.setColor(focus?Color.WHITE:MaterialPalette.mix(0xFFFAFAFA,tint,.08f));
+        face.setColor(focus?(anime?MaterialStyle.accent():Color.WHITE):MaterialPalette.mix(0xFFFAFAFA,tint,anime?.19f:.08f));
         if(!focus)face.setAlpha(opacity);
         c.drawRoundRect(l,t,r,b,focus?38:28,focus?38:28,face);
+        if(anime && !focus){
+            face.setStyle(Paint.Style.STROKE);face.setStrokeWidth(2.5f);
+            face.setColor(0xA0FFFFFF);c.drawRoundRect(l,t,r,b,28,28,face);
+        }
         face.setStyle(Paint.Style.FILL);
     }
     void caption(Canvas c,float k,RectF r,String text){
         c.save();c.scale(k,k);
         label.setColor(Color.WHITE);
         float width=Math.min(240,label.measureText(text));
+        if(anime){
+            float cx=r.centerX()/k,y=r.bottom/k+42;
+            face.setColor(0xA6151427);c.drawRoundRect(cx-width/2-39,y-21,cx+width/2+39,y+21,21,21,face);
+            sparkle(c,cx-width/2-20,y,.58f,MaterialStyle.accent());
+            sparkle(c,cx+width/2+20,y,.58f,MaterialStyle.accent());
+        }
         Frames.line(c,text,r.centerX()/k-width/2,r.bottom/k+50,width,label);
         c.restore();
     }

@@ -14,6 +14,7 @@ final class NeoSettings {
             "Screensaver",Labels.key("Explore"),Labels.key("Apps"),Labels.key("Performance & storage"),Labels.key("System"),Labels.key("Advanced")});
     private static final String[] ICONS={"sparkles","apps","cloud","live_tv","speaker","bedtime","play","store","bolt","settings","toggle"};
     private static final int[] TINT={0xFFB19AFF,0xFF67EBA6,0xFF97DCFF,0xFF7EDAFF,0xFFFF88B3,SUN,0xFFFF8668,0xFF9FAAFF,0xFF87DBEB,0xFF74E0CC,0xFFFFBE7D};
+    static int performanceTint(){return TINT[PERFORMANCE];}
     private static final int LIMIT=7;
     private final SettingsActivity.SettingsView host;
     private final Paint fill=new Paint(Paint.ANTI_ALIAS_FLAG);
@@ -49,7 +50,7 @@ final class NeoSettings {
         this.context=context;host=null;category=section;inside=true;
     }
     private String heading(){
-        return gallery!=null?"Gallery":cachePage?Ui.tr("Ambient photo cache"):artistPage?Ui.tr("launcher|Artist photos"):
+        return gallery!=null?(gallery.saver?Ui.tr("Ambient illustrations"):MaterialStyle.anime()?"Anime":"Gallery"):cachePage?Ui.tr("Ambient photo cache"):artistPage?Ui.tr("launcher|Artist photos"):
             providers?Ui.tr("Lyrics providers"):TITLES[category];
     }
     String path(){
@@ -238,7 +239,7 @@ final class NeoSettings {
                 names,mode,i->{Prefs.setTheme(keys[i]);SleepOverlay.update(context);});
         host.scheduleOptions(this);
         if(MaterialStyle.gallery()){
-            add("Gallery","›",Ui.tr("Choose wallpapers and Panorama timing. A navigation key brings the controls back."),()->{
+            add(MaterialStyle.anime()?"Anime":"Gallery","›",Ui.tr("Choose wallpapers and Panorama timing. A navigation key brings the controls back."),()->{
                     galleryReturn=index;galleryStart=start;gallery=new GalleryOptions((android.app.Activity)context,this);index=start=0;
                 });
         }else if(MaterialStyle.nothing()){
@@ -263,7 +264,7 @@ final class NeoSettings {
     }
     static SettingsRules rules(){
         return new SettingsRules(AmbientPrefs.enabled(),NeoPrefs.on(NeoPrefs.MUSIC_SAVER),NeoPrefs.on(NeoPrefs.SLIDES),
-                AmbientPrefs.flag(AmbientPrefs.PERSONAL),NeoPrefs.PAUSE_SECONDS[NeoPrefs.pauseDelay()]>0,AmbientPrefs.artists(),
+                !AmbientPrefs.anime() && AmbientPrefs.flag(AmbientPrefs.PERSONAL),NeoPrefs.PAUSE_SECONDS[NeoPrefs.pauseDelay()]>0,AmbientPrefs.artists(),
                 AmbientPrefs.index(AmbientPrefs.PICTURE,4),AmbientPrefs.index(AmbientPrefs.FALLBACK,2)==1,
                 NeoPrefs.on(AlbumBlur.ENABLE),NeoPrefs.on(NeoPrefs.LYRICS));
     }
@@ -371,13 +372,14 @@ final class NeoSettings {
                         profile==NeoPerformance.BALANCED?Ui.tr("Light effects and covers up to 486p. Press OK to change modes."):
                         Ui.tr("Full effects and covers up to 960p when available. Press OK to change modes."),
                         NeoPerformance.KEY,modes,profile.ordinal());
-                add(Ui.tr("Performance monitor"),Ui.tr("Open"),Ui.tr("See Home animation FPS, TV RAM, app CPU and music cache size."),
+                add(Ui.tr("Performance monitor"),Ui.tr("Open"),Ui.tr("See Seirama RAM, graphics memory, available TV RAM, Home CPU, FPS and music cache."),
                         ()->NeoRuntime.monitor(host.getContext()));
-                toggle(Ui.tr("Adaptive performance"),NeoPrefs.ADAPT,Ui.tr("Pause cover animation and reduce effects when memory runs low."));
+                toggle(Ui.tr("Adaptive performance"),NeoPrefs.ADAPT,Ui.tr("When RAM runs low, free unused images sooner and temporarily reduce motion."));
+                toggle(Ui.tr("Idle power saving"),NeoPrefs.IDLE,Ui.tr("Refresh Home and still Ambient photos less often. Keep music and lyrics in sync."));
                 toggle(Ui.tr("Fast Home"),NeoPrefs.FAST,Ui.tr("Show shortcuts first. Load widgets after Home appears."));
                 toggle(Ui.tr("Load on demand"),NeoPrefs.LAZY,Ui.tr("Prepare apps and Explore sources when needed."));
                 toggle(Ui.tr("Smart music cache"),NeoPrefs.SMART,Ui.tr("Favor frequent tracks. Limits are 8 MB for lyrics, 4 MB for translations and 24 MB for covers."));
-                toggle(Ui.tr("Light transitions"),NeoPrefs.SMOOTH,Ui.tr("Switch quickly between Home, Explore and Apps without zooming."));
+                toggle(Ui.tr("Light transitions"),NeoPrefs.SMOOTH,Ui.tr("Skip full-screen fades on low-memory TVs. Keep focus animations."));
                 toggle(Ui.tr("Storage warning"),NeoPrefs.LOW_SPACE,Ui.tr("Show on Home when less than 500 MB is free."));
                 cacheLink();
                 break;
@@ -611,19 +613,6 @@ final class NeoSettings {
     }
     private void artistOptions(){
         ArtistSources src=AmbientPrefs.sources();
-        add(Ui.tr("Show artist photos"),state(AmbientPrefs.artists()),Ui.tr("Enable search when Ambient shows music."),()->{
-            if(AmbientPrefs.artists())AmbientPrefs.set(AmbientPrefs.ARTIST,false);
-            else ThemeDialogs.builder(host.getContext()).setTitle(Ui.tr("Show artist photos?"))
-                .setMessage(Ui.tr("Send artist names to enabled photo sources? MusicBrainz is used only when you choose it for a correction."))
-                .setPositiveButton(Ui.tr("Enable"),(d,i)->{
-                    AmbientPrefs.set(AmbientPrefs.ARTIST,true);
-                    int mode=AmbientPrefs.index(AmbientPrefs.PICTURE,4);
-                    if(mode==1 || mode==2)AmbientPrefs.setPicture(0);
-                    refresh();
-                }).setNegativeButton(Ui.tr("Cancel"),null).show();
-        });
-        ambientChoice(Ui.tr("Music background"),AmbientPrefs.PICTURE,AmbientSource.MUSIC,Ui.tr("Artist photos and Mix use search. Other modes skip it."));
-        if(!rules().artists)return;
         ambientChoice(Ui.tr("Photo source"),AmbientPrefs.SOURCE,ArtistSources.LABEL,Ui.tr("Automatic checks the TV cache, TheAudioDB, Fanart.tv and Wikimedia in order."));
         add("Fanart.tv",!src.fan?Ui.tr("Off"):!ArtistKey.configured()?Ui.tr("Key required"):Ui.tr("On"),
             Ui.tr("Uses your key and the matched artist ID."),()->{
@@ -655,6 +644,7 @@ final class NeoSettings {
         });
         if(src.use(ArtistSources.WIKI))ambientToggle(Ui.tr("Local artist matching"),AmbientPrefs.LOCAL,
             Ui.tr("Check music captions and Indonesian government photos tagged PD-IDGov on Commons."));
+        if(!rules().artists)return;
         ambientChoice(Ui.tr("Adaptive photo style"),AmbientPrefs.STYLE,
             new String[]{Ui.tr("Blended"),Ui.tr("Classic blur"),Ui.tr("Fill screen")},
             Ui.tr("Blended softens the edges with mirrored colors. Classic blur keeps sharp edges. Fill screen crops the photo."));
@@ -670,9 +660,8 @@ final class NeoSettings {
             ambientToggle(Ui.tr("Change with song"),AmbientPrefs.SONG,Ui.tr("Only artist photos change with the song. Landscapes keep their own interval."));
         ambientToggle(Ui.tr("Search local spellings"),AmbientPrefs.NATIVE,Ui.tr("Try alternate artist names such as BTS and 방탄소년단."));
         if(AmbientPrefs.index(AmbientPrefs.PICTURE,4)==0)ambientToggle(Ui.tr("Prepare next photo"),AmbientPrefs.PREFETCH,Ui.tr("Cache one extra image in Artist photos mode."));
-        ambientChoice(Ui.tr("If search fails"),AmbientPrefs.FALLBACK,new String[]{Ui.tr("Landscapes"),Ui.tr("Blurred cover")},
+        ambientChoice(Ui.tr("If search fails"),AmbientPrefs.FALLBACK,new String[]{Ui.tr("Selected collection"),Ui.tr("Blurred cover")},
             Ui.tr("Fallback for missing photos and timeouts. Blur requires cover art and the blur effect."));
-        ambientToggle(Ui.tr("Show credits"),AmbientPrefs.CREDIT,Ui.tr("Hide optional credits when off. TheAudioDB and Wikimedia credits stay visible."));
         add(Ui.tr("Correct artist photo"),"›",Ui.tr("Choose an artist via MusicBrainz, hide this photo or use landscapes for the last song."),this::correctPhoto);
         add(Ui.tr("Artist photo status"),"›",Ui.tr("Results by source, current photo and cache size."),()->artistTask(0));
         add(Ui.tr("Search again"),artistBusy?Ui.tr("Processing…"):"›",Ui.tr("Skip the empty result cache for this song. Service limits still apply."),()->artistTask(1));
@@ -708,7 +697,7 @@ final class NeoSettings {
         artistBusy=true;
         new Thread(()->{
             java.util.List<ArtistMatch.Candidate> options=song.defaults();
-            String reason=online?Ui.tr("No exact artist match. Try again later."):Ui.tr("Enable Show artist photos first.");
+            String reason=online?Ui.tr("No exact artist match. Try again later."):Ui.tr("Select Artist photos under Music background first.");
             if(online)try{
                 options=AmbientCommons.candidates(song,()->!a.isFinishing() && !a.isDestroyed(),AmbientPrefs.queue(a));
             }catch(Exception failure){reason=AmbientCommons.Lookup.message(failure);}
@@ -822,7 +811,7 @@ final class NeoSettings {
             try{
                 ArtistMatch lastSong=ArtistChoices.last();
                 String artist=lastSong.artist.isEmpty()?AmbientReport.artist():lastSong.artist;
-                if(action==1 && !AmbientPrefs.artists())message=Ui.tr("Enable Show artist photos first.");
+                if(action==1 && !AmbientPrefs.artists())message=Ui.tr("Select Artist photos under Music background first.");
                 else if(action==1 && lastSong.artist.isEmpty())message=Ui.tr("No artist name yet. Play music in Ambient first.");
                 else{
                     if(action==1){
@@ -930,28 +919,60 @@ final class NeoSettings {
                 "neoSaverSize",NeoPrefs.SIZE_NAMES,NeoPrefs.saverSize());
         if(!rules.ambient)toggle(Ui.tr("Immersive karaoke"),NeoPrefs.IMMERSIVE,Ui.tr("Enlarge lyrics and shrink the cover during active lines."));
     }
+    private void ambientMusicBackground(){
+        android.app.Activity a=(android.app.Activity)host.getContext();
+        int stored=AmbientPrefs.index(AmbientPrefs.PICTURE,4);
+        int selected=!AmbientPrefs.artists() && (stored==0 || stored==3)?1:stored;
+        String title=Ui.tr("Music background");
+        String[] labels={Ui.tr("Artist photos"),Ui.tr("Keep selected collection"),Ui.tr("Blurred cover"),Ui.tr("Mix")};
+        add(title,labels[selected],Ui.tr("Only Ambient changes. Artist photos use shared sources and return to your collection if unavailable."),()->
+            SettingsPage.builder(a).setTitle(title).setSingleChoiceItems(labels,selected,(d,i)->{
+                boolean artist=i==0 || i==3;
+                Runnable save=()->{
+                    Prefs.store().edit().putInt(AmbientPrefs.PICTURE,i).putBoolean(AmbientPrefs.ARTIST,artist).apply();
+                    Prefs.changed();refresh();
+                };
+                if(!artist || AmbientPrefs.artists())save.run();
+                else SettingsPage.builder(a).setTitle(Ui.tr("Show artist photos?"))
+                    .setMessage(Ui.tr("Send artist names to enabled photo sources? MusicBrainz is used only when you choose it for a correction."))
+                    .setPositiveButton(Ui.tr("Enable"),(dialog,which)->save.run())
+                    .setNegativeButton(Ui.tr("Cancel"),null).show();
+            }).setNegativeButton(Ui.tr("Back"),null).show());
+    }
     private void ambientOptions(){
+        boolean anime=AmbientPrefs.anime();
+        ambientChoice(Ui.tr("Image collection"),AmbientPrefs.BACKDROP,new String[]{"Gallery","Anime"},
+            Ui.tr("Select landscapes and personal photos or illustrations. Home stays unchanged."));
+        if(anime)add(Ui.tr("Ambient illustrations"),"›",Ui.tr("Choose Anime sources, categories and local files for Ambient only."),()->{
+            galleryReturn=index;galleryStart=start;gallery=new GalleryOptions((android.app.Activity)host.getContext(),this,true);index=start=0;
+        });
         toggle(Ui.tr("Music in Ambient"),NeoPrefs.MUSIC_SAVER,Ui.tr("Show artwork, title and artist. Requires media access in Music & lyrics."));
-        if(!AmbientPrefs.flag(AmbientPrefs.PERSONAL))ambientToggle(Ui.tr("Wikimedia landscapes"),AmbientPrefs.ONLINE,Ui.tr("Download landscapes. The Selfoss photo is available offline."));
+        if(!anime && !AmbientPrefs.flag(AmbientPrefs.PERSONAL))ambientToggle(Ui.tr("Wikimedia landscapes"),AmbientPrefs.ONLINE,Ui.tr("Download landscapes. The Selfoss photo is available offline."));
         boolean online=AmbientPrefs.flag(AmbientPrefs.ONLINE);
         if(NeoPrefs.on(NeoPrefs.MUSIC_SAVER)){
-            add(Ui.tr("launcher|Artist photos"),"›",Ui.tr("Manage music backgrounds, sources, credits and search status."),()->{
+            ambientMusicBackground();
+            add(Ui.tr("launcher|Artist photos"),"›",Ui.tr("Photo sources are shared across Gallery, Anime and Ambient. Playback choices are separate."),()->{
                 artistReturn=index;artistStart=start;artistPage=true;index=start=0;
             });
-            indexed(Ui.tr("When paused"),NeoPrefs.PAUSE_NAMES[NeoPrefs.pauseDelay()],Ui.tr("Hide the player and return to landscapes."),"neoPauseDelay",NeoPrefs.PAUSE_NAMES,NeoPrefs.pauseDelay());
+            indexed(Ui.tr("When paused"),NeoPrefs.PAUSE_NAMES[NeoPrefs.pauseDelay()],Ui.tr("Hide the player and return to your selected collection."),"neoPauseDelay",NeoPrefs.PAUSE_NAMES,NeoPrefs.pauseDelay());
             saverMusicOptions(rules());
         }
-        ambientToggle(Ui.tr("Personal photos"),AmbientPrefs.PERSONAL,Ui.tr("Use selections from My Photos in place of landscapes."));
-        if(online && !AmbientPrefs.flag(AmbientPrefs.PERSONAL)){
+        if(!anime)ambientToggle(Ui.tr("Personal photos"),AmbientPrefs.PERSONAL,Ui.tr("Use selections from My Photos in place of landscapes."));
+        if(!anime && online && !AmbientPrefs.flag(AmbientPrefs.PERSONAL)){
             ambientChoice(Ui.tr("Photo collection"),AmbientPrefs.COLLECTION,AmbientSource.CATEGORIES,Ui.tr("Choose a Wikimedia Commons collection. Mix can follow the time and weather."));
             if(AmbientPrefs.index(AmbientPrefs.COLLECTION,AmbientSource.CATEGORIES.length)==0){
                 ambientToggle(Ui.tr("Follow time"),AmbientPrefs.TIME,Ui.tr("Select mountains, sunsets or night skies based on TV time."));
                 ambientToggle(Ui.tr("Follow weather"),AmbientPrefs.WEATHER,Ui.tr("Favor forests during rain. Selection happens on the TV."));
             }
         }
-        ambientChoice(Ui.tr("Photo interval"),AmbientPrefs.INTERVAL,new String[]{Ui.tr("1 min"),Ui.tr("5 min"),Ui.tr("10 min"),Ui.tr("15 min")},Ui.tr("How long to show landscapes and personal photos."));
+        String[] captions={Ui.tr("Always show"),Ui.tr("Show for 10 seconds"),Ui.tr("Hide")};
+        int credit=AmbientPrefs.caption();
+        choice(Ui.tr("Wallpaper credit"),captions[credit],Ui.tr("Required photo credits remain visible."),captions,credit,i->{
+            Prefs.store().edit().putInt(AmbientPrefs.CAPTION,i).apply();Prefs.changed();
+        });
+        ambientChoice(Ui.tr("Photo interval"),AmbientPrefs.INTERVAL,new String[]{Ui.tr("1 min"),Ui.tr("5 min"),Ui.tr("10 min"),Ui.tr("15 min")},Ui.tr("How long to display each image in the selected collection."));
         ambientChoice(Ui.tr("Photo brightness"),AmbientPrefs.BRIGHT,new String[]{"56%","75%","100%"},Ui.tr("Keep text bright over photos."));
-        ambientToggle(Ui.tr("Smooth transitions"),AmbientPrefs.FADE,Ui.tr("Landscapes fade over two seconds. Adjust the artist fade in Artist photos."));
+        ambientToggle(Ui.tr("Smooth transitions"),AmbientPrefs.FADE,Ui.tr("Collection images fade over two seconds. Adjust music transitions in Artist photos."));
         ambientToggle(Ui.tr("Slow zoom"),AmbientPrefs.ZOOM,Ui.tr("Subtle motion. Stops when performance is limited."));
         ambientChoice(Ui.tr("Chromecast and Wi-Fi"),AmbientPrefs.INFO_MODE,AmbientBanner.MODES,
             Ui.tr("Device and network names at the top right. The timer starts when Ambient opens and continues across songs."));

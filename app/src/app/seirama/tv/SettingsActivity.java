@@ -85,8 +85,8 @@ public class SettingsActivity extends Activity {
     }
     @Override protected void onActivityResult(int request,int result,Intent data){
         super.onActivityResult(request,result,data);
-        if(request==GalleryOptions.PICK){
-            if(result==RESULT_OK && data!=null)GalleryOptions.receive(this,data);
+        if(request==GalleryOptions.PICK || request==GalleryOptions.PICK_SAVER){
+            if(result==RESULT_OK && data!=null)GalleryOptions.receive(this,data,request==GalleryOptions.PICK_SAVER);
             return;
         }
         if(request!=PICK_LYRIC || result!=RESULT_OK || data==null || lyricTarget==null)return;
@@ -154,7 +154,8 @@ public class SettingsActivity extends Activity {
         if(view.neo!=null && getIntent().hasExtra("neoSection")){
             int section=getIntent().getIntExtra("neoSection",-1);
             getIntent().removeExtra("neoSection");
-            if(section==NeoSettings.MUSIC || section==NeoSettings.SAVER || section==NeoSettings.CAMERA){
+            if(section==NeoSettings.MUSIC || section==NeoSettings.SAVER || section==NeoSettings.CAMERA
+                    || section==NeoSettings.PERFORMANCE){
                 view.screen=SettingsView.MAIN;
                 view.neo.section(section);
             }

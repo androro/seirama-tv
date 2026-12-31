@@ -2,6 +2,9 @@ package app.seirama.tv;
 
 /** Artist lookup is a separate local consent, never inherited from backups. */
 final class AmbientPrefs {
+    static final String BACKDROP="ambientBackdrop",CAPTION="ambientCaption";
+    static int caption(){return Prefs.store().contains(CAPTION)?index(CAPTION,3):flag(CREDIT)?0:2;}
+    static boolean anime(){return index(BACKDROP,2)==1;}
     static final String MODE="ambientMode",ARTIST="ambientArtist",PICTURE="ambientPicture",COLLECTION="ambientCollection",
         DEVICE="ambientDevice",TIME="ambientTime",WEATHER="ambientWeather",INTERVAL="ambientInterval",
         ROTATE="ambientRotate",PERSONAL="ambientPersonal",ZOOM="ambientZoom",BRIGHT="ambientBrightness",

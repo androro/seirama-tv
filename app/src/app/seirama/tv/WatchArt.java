@@ -49,6 +49,8 @@ final class WatchArt {
     /** The pictures that come from the network wait on their own thread. */
     private static final ExecutorService NET = Executors.newSingleThreadExecutor();
     private volatile boolean closed;
+    private volatile int generation;
+    private boolean hidden,feed;
     private volatile int pw = W, ph = H;   // the pictures' size in pixels
     private static final long RETRY_MS = 10 * 60_000L, NET_RETRY_MS = 2 * 60_000L;
     private final Set<String> pending = new HashSet<>();
@@ -86,11 +88,14 @@ final class WatchArt {
 
     /** The UI's scale (width / 1920): pictures already made at another size are made again. */
     void setScale(float k) {
-        int width = Math.max(1, Math.round(W * k)), height = Math.max(1, Math.round(H * k));
+        int width=NeoLoad.cardWidth(Math.max(1,Math.round(W*k)),App.compact);
+        int height=Math.max(1,Math.round(width*(float)H/W));
         if (width == pw && height == ph) return;
         pw = width;
         ph = height;
         synchronized (cache) {
+            generation++;
+            pending.clear();
             cache.clear();
             shaders.clear();
         }
@@ -117,13 +122,25 @@ final class WatchArt {
 
     /** Keep only the latest cards while another activity is in front. */
     void trimHidden(){
-        limit(NeoPrefs.performance().photoCount);
+        limit(App.compact?1:NeoPrefs.performance().photoCount,true,false);
     }
-    void visible(boolean low){
-        limit(low?8:16);
-    }
-    private void limit(int count){
+    void releaseHidden(){
         synchronized(cache){
+            if(hidden){cache.clear();shaders.clear();}
+        }
+    }
+    void visible(boolean low,boolean exploring){
+        limit(NeoLoad.watchLimit(App.compact,exploring,low),false,exploring);
+    }
+    private void limit(int count,boolean hide,boolean exploring){
+        synchronized(cache){
+            if(hide || (feed && !exploring)){
+                // Don't let queued feed downloads refill the cache after leaving Explore.
+                generation++;
+                pending.clear();
+            }
+            hidden=hide;
+            feed=exploring;
             imageLimit=count;
             java.util.Iterator<Bitmap> entries=cache.values().iterator();
             while(cache.size()>count && entries.hasNext()){
@@ -137,6 +154,8 @@ final class WatchArt {
     void close() {
         closed = true;
         synchronized (cache) {
+            generation++;
+            pending.clear();
             cache.clear();
             shaders.clear();
             colors.clear();
@@ -172,7 +191,10 @@ final class WatchArt {
 
     private Bitmap fetch(String key, Uri uri, String pkg) {
         if (closed) return null;
+        final int token;
         synchronized (cache) {
+            if(hidden)return null;
+            token=generation;
             Bitmap b = cache.get(key);
             if (b != null || pending.contains(key)) return b;
             Long at = failed.get(key);
@@ -180,7 +202,7 @@ final class WatchArt {
             pending.add(key);
         }
         (fromNetwork(key) ? NET : IO).execute(() -> {
-            if (closed) return;
+            if (closed || generation!=token) return;
             Bitmap b = null;
             try {
                 b = uri != null ? load(read(uri)) : key.startsWith(Plex.PICTURE)
@@ -204,6 +226,7 @@ final class WatchArt {
             BitmapShader bannerShader = banner == null ? null
                     : new BitmapShader(banner, Shader.TileMode.CLAMP, Shader.TileMode.CLAMP);
             synchronized (cache) {
+                if (generation!=token) return;
                 pending.remove(key);
                 if (closed) return;
                 if (b != null) {
@@ -219,7 +242,7 @@ final class WatchArt {
                     colors.put(bannerKey, bannerColor);
                 }
             }
-            main.post(() -> { if (!closed) onLoaded.run(); });   // the picture, or the banner in its place
+            main.post(() -> { if (!closed && token==generation) onLoaded.run(); });
         });
         return null;
     }

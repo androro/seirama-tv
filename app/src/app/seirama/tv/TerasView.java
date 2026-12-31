@@ -45,6 +45,11 @@ final class TerasView extends TextureView implements TextureView.SurfaceTextureL
     private long lastFrame;
     private int failures;
     private boolean queued;
+    boolean limited;
+    private android.view.ViewGroup previewHost;
+    private final Runnable detachIdle=()->{
+        if(!selected && previewHost!=null && getParent()==previewHost)previewHost.removeView(this);
+    };
     private final Runnable openFeed=()->{queued=false;connect();};
     private final Runnable retry=this::retryNow;
     private void retryNow(){
@@ -72,8 +77,19 @@ final class TerasView extends TextureView implements TextureView.SurfaceTextureL
         failed = false;
         if (!value) {
             stop();
+            if(App.compact && mode==PREVIEW && getParent() instanceof android.view.ViewGroup){
+                previewHost=(android.view.ViewGroup)getParent();
+                ui.removeCallbacks(detachIdle);
+                ui.postDelayed(detachIdle,1500);
+            }
             failures=0;
             return;
+        }
+        ui.removeCallbacks(detachIdle);
+        if(previewHost!=null && getParent()==null){
+            ui.post(()->{
+                if(selected && getParent()==null && previewHost.isAttachedToWindow())previewHost.addView(this);
+            });
         }
         failures=0;
         begin();
@@ -104,7 +120,7 @@ final class TerasView extends TextureView implements TextureView.SurfaceTextureL
     private void queueConnect(){
         ui.removeCallbacks(openFeed);
         // A remote press can pass several carousel cards before coming to rest.
-        if(mode==PREVIEW)queued=ui.postDelayed(openFeed,220);
+        if(mode==PREVIEW)queued=ui.postDelayed(openFeed,NeoLoad.previewDelay(App.compact,limited));
         else connect();
     }
     private void connect() {
@@ -186,7 +202,9 @@ final class TerasView extends TextureView implements TextureView.SurfaceTextureL
 
     boolean failed() { return failed; }
 
-    @Override public void onSurfaceTextureAvailable(SurfaceTexture st, int w, int h) { queueConnect(); }
+    @Override public void onSurfaceTextureAvailable(SurfaceTexture st, int w, int h) {
+        if(selected && !failed)queueConnect();
+    }
     @Override public void onSurfaceTextureSizeChanged(SurfaceTexture st, int w, int h) {
         if (engine != null) engine.resize(w, h);
     }

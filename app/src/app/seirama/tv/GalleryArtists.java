@@ -7,7 +7,10 @@ import java.util.*;
 final class GalleryArtists {
     private GalleryArtists(){}
     static boolean maySearch(int source,int mode,boolean optedIn,boolean preview,boolean focused,boolean paused){
-        return GalleryMode.follows(source,mode) && optedIn && !preview && focused && !paused;
+        return maySearch(GalleryMode.follows(source,mode),optedIn,preview,focused,paused);
+    }
+    static boolean maySearch(boolean follow,boolean optedIn,boolean preview,boolean focused,boolean paused){
+        return follow && optedIn && !preview && focused && !paused;
     }
     static boolean rotate(boolean perSong,boolean playing,boolean changed,boolean hasPhoto){
         return perSong && playing && changed && hasPhoto;

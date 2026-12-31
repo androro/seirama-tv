@@ -11,7 +11,7 @@ final class NeoPrefs {
     static final String DUET="neoDuet", BACKING="neoBacking", GRADIENT="neoGradient", VINYL="neoVinyl",
             NIGHT="neoNightMode", LOW_SPACE="neoLowSpace", QUICK="neoQuickPanel";
     static final String ADAPT="neoAdaptive",FAST="neoFastHome",LAZY="neoLazyLoad",
-            SMART="neoSmartCache",SMOOTH="neoSmoothPages";
+            SMART="neoSmartCache",SMOOTH="neoSmoothPages",IDLE="neoIdleSaver";
     static final String TAP_SEEK="neoTapSeek";
     static final String BACKING_SYNC="neoBackingSync";
     static final String BIG_ART="neoBigArtwork";

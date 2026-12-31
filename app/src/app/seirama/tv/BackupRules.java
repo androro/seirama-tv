@@ -25,10 +25,11 @@ final class BackupRules {
             "neoBackingSync","neoTapSeek","wxForecast","wxNowcast","wxSaver","wxColor","wxMotion",
             "wxBmkgFirst","wxAqi","neoAlbumBlur","neoBlurMove","neoBlurSaver",
             "nothingDots","nothingClock","nothingLed","nothingCctv",
-            "neoAdaptive","neoFastHome","neoLazyLoad","neoSmartCache","neoSmoothPages",
+            "neoAdaptive","neoFastHome","neoLazyLoad","neoSmartCache","neoSmoothPages","neoIdleSaver",
             "ambientMode","ambientDevice","ambientTime","ambientWeather","ambientTemperature","ambientSong",
             "ambientZoom","ambientHoldArtist","ambientPrefetch","ambientFade","ambientArtistCredit","ambientSmartCache",
             "galleryShuffle","galleryColor","galleryCredit","galleryMusicColor","galleryPerSong","neoBigArtwork",
+            "saverAnimeTime","animeMusicColor","animePerSong","animeTime","animeCinema","animePetals","animeSmart",
             "neoCard0","neoCard1","neoCard2","neoCard3","neoCard4","neoCard5","neoCard6","neoCard7","neoCard8"));
     /** Comma lists (shelf, top buttons, inputs, services): not set in Home Settings until the person changes them. */
     static final List<String> LISTS = Collections.unmodifiableList(Arrays.asList("servicesOff", "servicesOn", "shelf",
@@ -39,6 +40,8 @@ final class BackupRules {
             "ambientPicture","ambientCollection","ambientInterval","ambientRotate","ambientBrightness","ambientArtistWait",
             "ambientArtistFade","ambientArtistFallback","ambientArtistStyle","ambientCacheMb","ambientCacheDays","ambientInfoMode",
             "gallerySource","galleryInterval","galleryBrightness","galleryGlass","galleryText","galleryGradient","galleryFit",
+            "ambientBackdrop","ambientCaption","saverAnimeGroup","saverAnimeWallCategory","animeArtistPause","animeArtistFade",
+            "galleryCaption","animeCaption","animePalette","animeGroup","animeWallCategory","animeInterval","animeIdle","animeBrightness","animeGlass","animeText","animeGradient",
             "galleryIdle","galleryExplore","galleryArtistRotation","galleryArtistFade","galleryArtistPause","galleryArtistStop",
             "locationCountry","locationProvince","locationCounty","locationDistrict","locationZone",
             "neoBlurStrength","neoBlurLight","neoBlurSpeed","neoBlurFade",
@@ -79,7 +82,7 @@ final class BackupRules {
             case "ambientCollection": return index(value,10);
             case "ambientInfoMode": return index(value,5);
             case "gallerySource": case "galleryInterval": return index(value,6);
-            case "ambientArtistFallback": case "galleryExplore": case "galleryArtistPause": case "galleryArtistStop":
+            case "ambientArtistFallback": case "ambientBackdrop": case "galleryExplore": case "galleryArtistStop":
                 return index(value,2);
             case "ambientPicture": case "ambientInterval": case "ambientRotate": case "ambientArtistWait":
             case "ambientArtistFade": case "ambientCacheMb": case "ambientCacheDays": case "galleryBrightness":
@@ -100,7 +103,10 @@ final class BackupRules {
             case "neoBlurStrength": case "neoBlurLight": case "neoBlurSpeed": case "neoBlurFade":
             case "wxInterval": return value instanceof Integer && (Integer)value>=0 && (Integer)value<3;
             case "matSource": return value instanceof Integer && (Integer)value>=0 && (Integer)value<5;
-            case "matStyle": return value instanceof Integer && (Integer)value>=0 && (Integer)value<=4;
+            case "matStyle": case "animePalette": case "animeInterval": return index(value,6);
+            case "saverAnimeWallCategory": case "animeWallCategory": return index(value,7);
+            case "saverAnimeGroup": case "animeArtistFade": case "animeGroup": case "animeIdle": case "animeBrightness": return index(value,4);
+            case "ambientCaption": case "galleryArtistPause": case "animeArtistPause": case "galleryCaption": case "animeCaption": case "animeGlass": case "animeText": case "animeGradient": return index(value,3);
             case "matStrength": case "matShape": case "matMotion": case "matWall":
             case "neoSaverForecast":
             case "neoMusicSwap":

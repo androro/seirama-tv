@@ -179,7 +179,7 @@ final class HomeView extends ViewGroup implements Choreographer.FrameCallback, H
     private final WidgetData extras;
     private final NeoRuntime runtime=new NeoRuntime(this::performanceChanged);
     private final boolean fastHome=NeoPrefs.on(NeoPrefs.FAST),lazy=NeoPrefs.on(NeoPrefs.LAZY),
-            smoothPages=NeoPrefs.on(NeoPrefs.SMOOTH);
+            smoothPages=NeoPrefs.on(NeoPrefs.SMOOTH),idleSaver=NeoPrefs.on(NeoPrefs.IDLE);
     private boolean warming,gridPending=true,gridLoading;
     private final Runnable warmUp=this::startExtras;
     private final NeoPages pagesByCard;
@@ -395,10 +395,11 @@ final class HomeView extends ViewGroup implements Choreographer.FrameCallback, H
         if (neo.tint == target && neo.dark == nightTarget) return false;
         if (now-materialFrame < 34 && materialFrame!=0) return true;
         materialFrame = now;
-        float f = runtime.calm()?1:MaterialPalette.fraction(now-materialStart, MaterialStyle.motion());
+        float f = runtime.calm() || (App.compact && smoothPages && sheetOpen)?1:
+                MaterialPalette.fraction(now-materialStart, MaterialStyle.motion());
         neo.tint = MaterialPalette.mix(materialFrom,target,f);
         neo.dark = nightTarget;
-        sky.invalidate();
+        if(!sheetOpen || !sheet.settled())sky.invalidate();
         tilesDirty = statusDirty = heroDirty = gridDirty = true;
         return f<1;
     }
@@ -760,7 +761,7 @@ final class HomeView extends ViewGroup implements Choreographer.FrameCallback, H
         extras = new WidgetData(a, playing, this::refreshWidget,runtime);
         click = new Click(a);
         gallery=neo.gallery==null?null:new GalleryWall(a,this::wallpaperChanged,false);
-        panoramaDelay=gallery==null?0:1000*GalleryMode.SECONDS[GalleryOptions.index(GalleryMode.IDLE,4)];
+        panoramaDelay=gallery==null?0:1000*GalleryMode.SECONDS[GalleryOptions.index(GalleryOptions.key(GalleryMode.IDLE),4)];
         shelfVisible = gallery==null?HomeApps.shelfVisible(a):7;
         if(gallery!=null){feedHeading.setTextSize(30);feedTitle.setTextSize(23);}
         ui = a.getSharedPreferences("home-ui", Context.MODE_PRIVATE);
@@ -782,7 +783,7 @@ final class HomeView extends ViewGroup implements Choreographer.FrameCallback, H
         tiles = new Layer(a, TILES);
         drawerLayer = new Layer(a, DRAWER);
         sheetLayer = new Layer(a, SHEET);
-        poster=gallery!=null && GalleryOptions.index(GalleryMode.EXPLORE,2)==GalleryMode.POSTER
+        poster=gallery!=null && !MaterialStyle.anime() && GalleryOptions.index(GalleryMode.EXPLORE,2)==GalleryMode.POSTER
                 ?new GalleryPoster(sheetLayer):null;
         toastLayer = new Layer(a, TOAST);
         menuLayer = new Layer(a, MENU);
@@ -849,7 +850,8 @@ final class HomeView extends ViewGroup implements Choreographer.FrameCallback, H
 
     private void performanceChanged(){
         if(!running)return;
-        watchArt.visible(runtime.low());
+        watchArt.visible(runtime.low(),sheetOpen && explore!=null);
+        if(runtime.low())trimImages();
         extras.performanceChanged();
         syncTeras();
         motionDirty=true;
@@ -858,8 +860,53 @@ final class HomeView extends ViewGroup implements Choreographer.FrameCallback, H
     void trimImages(){
         if(gallery!=null)gallery.trim();
         if(!running)watchArt.trimHidden();
-        else watchArt.visible(true);
+        else watchArt.visible(true,sheetOpen && explore!=null);
         if(extras.active!=WidgetData.NEWS)extras.photos.clear();
+        if(App.compact){
+            handler.removeCallbacks(releaseGrid);
+            releaseUnusedGrid();
+            if(!running)dropHiddenImages();
+        }
+    }
+    private final Runnable releaseGrid=this::releaseUnusedGrid;
+    private void deferGridTrim(){
+        if(!App.compact && !runtime.low())return;
+        handler.removeCallbacks(releaseGrid);
+        handler.postDelayed(releaseGrid,NeoLoad.gridDelay(running,runtime.low()));
+    }
+    private void dropHiddenImages(){
+        if(running || getWindowVisibility()==VISIBLE)return;
+        crispLogos.clear();
+        sampledCover=null;
+        weatherSnapshot.clear();
+        quotesSnapshot.clear();
+        if(gallery!=null)gallery.trim();
+        watchArt.releaseHidden();
+        heroPulse.cancel();
+    }
+    private void releaseUnusedGrid(){
+        if(!running)dropHiddenImages();
+        // Resume closes the sheet before the first frame. A temporarily covered
+        // screen can still be visible during an Android permission dialog.
+        if((sheetOpen && (running || getWindowVisibility()==VISIBLE)) || gridOrigin!=null
+                || reordering || appMenu!=null || (running && openFolder!=null))return;
+        if(gridLoading || (running && !sheet.settled())){
+            deferGridTrim();
+            return;
+        }
+        explore=null;
+        if(!lazy)return;
+        if(!rootOthers.isEmpty()){
+            gridPending=true;
+            setOthers(new ArrayList<>());
+        }
+        java.util.Set<String> keep=new java.util.HashSet<>();
+        for(HomeApps.Item item:shelf){
+            keep.add(item.key);
+            keep.add(item.pkg);
+            keep.add(item.key+"-dark");
+        }
+        LOADER.execute(()->HomeApps.trimTiles(keep));
     }
     @Override protected void dispatchDraw(Canvas canvas){
         super.dispatchDraw(canvas);
@@ -880,10 +927,11 @@ final class HomeView extends ViewGroup implements Choreographer.FrameCallback, H
     }
     void resume() {
         if (running) return;
+        handler.removeCallbacks(releaseGrid);
         running = true;
         if(gallery!=null){gallery.music(playing);gallery.focus(hasWindowFocus() && getWindowVisibility()==VISIBLE);gallery.start();resetPanorama();}
         runtime.start(activity.getWindow());
-        watchArt.visible(runtime.low());
+        watchArt.visible(runtime.low(),sheetOpen && explore!=null);
         extras.performanceChanged();
         warming=fastHome && continueMode();
         if (zone == Z_WEATHER && !Prefs.weather()) zone = Z_SHELF;
@@ -956,6 +1004,7 @@ final class HomeView extends ViewGroup implements Choreographer.FrameCallback, H
         extras.select(-1);
         homeArtwork.stop();
         watchArt.trimHidden();
+        deferGridTrim();
         if (teras != null) teras.select(false);
         Plex.setListener(null);
         handler.removeCallbacks(bgFollow);
@@ -983,6 +1032,7 @@ final class HomeView extends ViewGroup implements Choreographer.FrameCallback, H
 
     void destroy() {
         pause();
+        handler.removeCallbacks(releaseGrid);
         try {
             if (launcherApps != null) launcherApps.unregisterCallback(packages);
         } catch (RuntimeException ignored) {
@@ -1007,6 +1057,8 @@ final class HomeView extends ViewGroup implements Choreographer.FrameCallback, H
         shelfIndex = 0;
         cardIndex = 0;
         sheetOpen = false;
+        if(running)watchArt.visible(runtime.low(),false);
+        deferGridTrim();
         if(poster!=null)poster.clear();
         if(gallery!=null)resetPanorama();
         drawerOpen = false;
@@ -1267,7 +1319,7 @@ final class HomeView extends ViewGroup implements Choreographer.FrameCallback, H
         boolean gridMoving = step(gridFocus, dt) | scroll.step(dt);
         if (sheetOpen && explore != null) gridMoving |= explore.step(dt);
         boolean drawerMoving = drawer.step(dt);
-        if(continueMode() && (runtime.low() || !android.animation.ValueAnimator.areAnimatorsEnabled())
+        if(continueMode() && NeoLoad.directTabs(runtime.low(),App.compact,smoothPages,android.animation.ValueAnimator.areAnimatorsEnabled())
                 && !sheet.settled()){sheet.snap(sheet.target);motionDirty=true;}
         boolean sheetMoving = sheet.step(dt);
         boolean toastFading = tickToast(up);
@@ -1322,7 +1374,12 @@ final class HomeView extends ViewGroup implements Choreographer.FrameCallback, H
                 || toast != null || !toasts.isEmpty();
         idle = !busy;
         if (busy) Choreographer.getInstance().postFrameCallback(this);
-        else Choreographer.getInstance().postFrameCallbackDelayed(this, 1000);
+        else {
+            boolean progress=musicOn() && !playing.paused && !panorama && !sheetOpen
+                    && (!continueMode() || pageZone(currentPage())==Z_TOP);
+            Choreographer.getInstance().postFrameCallbackDelayed(this,
+                    NeoLoad.homeDelay(idleSaver && continueMode(),progress,System.currentTimeMillis()));
+        }
     }
 
     private final int[] underState = new int[8];
@@ -1373,6 +1430,8 @@ final class HomeView extends ViewGroup implements Choreographer.FrameCallback, H
         drawerLayer.setAlpha(da);
         drawerLayer.setVisibility(da > 0.002f ? VISIBLE : INVISIBLE);
         sheetLayer.setVisibility(s > 0.001f || sheetOpen ? VISIBLE : INVISIBLE);
+        // The modern tabs draw their own opaque background. Skip the wallpaper behind them.
+        if(continueMode() && !underHidden)sky.setVisibility(sheetOpen && s>=1f && sheet.settled()?INVISIBLE:VISIBLE);
         sheetLayer.setAlpha(s);
         float scale = smoothPages || runtime.calm()?1:1.04f - 0.04f * s;
         sheetLayer.setScaleX(scale);
@@ -1622,7 +1681,12 @@ final class HomeView extends ViewGroup implements Choreographer.FrameCallback, H
     // MARK: - Background
 
     private void drawSky(Canvas c) {
-        if(gallery!=null){gallery.draw(c,k,false);return;}
+        if(gallery!=null){
+            gallery.draw(c,k,false);
+            if(gallery.petals(c,k,running && hasWindowFocus() && !sheetOpen && !runtime.calm() && !panorama))
+                sky.postInvalidateDelayed(NeoPrefs.performance()==NeoPerformance.MAX?50:100);
+            return;
+        }
         if (continueMode()) neo.background(c, k, Ui.clamp(drawer.value), tone(NeoPalette.LIGHT.background, 0xFF1A191E));
         else drawLightSky(c);
     }
@@ -2518,6 +2582,7 @@ final class HomeView extends ViewGroup implements Choreographer.FrameCallback, H
     private static final class Snapshot {
         private Bitmap bitmap;
         private String key = "";
+        void clear(){bitmap=null;key="";}
 
         void draw(Canvas c, RectF r, String key, Consumer<Canvas> content) {
             int left = Math.round(r.left), top = Math.round(r.top);
@@ -2605,6 +2670,7 @@ final class HomeView extends ViewGroup implements Choreographer.FrameCallback, H
                 && (recents == null || !recents.visible()) && hasWindowFocus()
                 && pageZone(currentPage()) == Z_WIDGET ? widgetAt(currentPage()) : -1);
         if (teras == null) return;
+        teras.limited=runtime.low();
         teras.select(cameraOnScreen());
     }
 
@@ -2774,6 +2840,8 @@ final class HomeView extends ViewGroup implements Choreographer.FrameCallback, H
     }
     private void openSheet(boolean feed) {
         wake();
+        handler.removeCallbacks(releaseGrid);
+        watchArt.visible(runtime.low(),feed);
         loadGrid();
         boolean changing=continueMode() && sheet.value>.95f && (explore!=null)!=feed;
         if (openFolder != null) {
@@ -2817,6 +2885,8 @@ final class HomeView extends ViewGroup implements Choreographer.FrameCallback, H
             showOthers(rootOthers);
         }
         sheetOpen = false;
+        if(running)watchArt.visible(runtime.low(),false);
+        deferGridTrim();
         if(poster!=null)poster.clear();
         if(gallery!=null)resetPanorama();
         sheet.target = 0;
@@ -2961,7 +3031,8 @@ final class HomeView extends ViewGroup implements Choreographer.FrameCallback, H
                 float radius = mat ? MaterialStyle.radius() : GRID_RADIUS;
                 if (mat) MaterialStyle.focus(c,fill,cell,radius,1,f,neo.primary(),thickFocus);
                 else frames.media(c, cell, 1, f, thickFocus, neo.dark?Frames.EDGE:INK, 1);
-                Bitmap art = it.pictureUri == null ? null : watchArt.get(it.pictureUri, it.pictureKey, it.bannerKey, it.pkg);
+                Bitmap art = it.pictureUri == null ? null : !sheetOpen ? watchArt.cachedPoster(it.pictureKey)
+                        : watchArt.get(it.pictureUri, it.pictureKey, it.bannerKey, it.pkg);
                 if (art != null) roundImage(c, art, watchArt.shader(art), cell, radius);
                 else if (app.tile != null) roundImage(c, app.tile, app.tileShader, cell, radius);
                 if(!mat)frames.outline(c, cell, 1, selected || !neo.dark ? INK : Frames.EDGE);
@@ -5428,7 +5499,7 @@ final class HomeView extends ViewGroup implements Choreographer.FrameCallback, H
     private void drawNeoHome(Canvas c) {
         titleRight = 460 * k;
         if(gallery!=null){
-            galleryHeader(c,controls);
+            if(!gallery.cinema || controls>0)galleryHeader(c,gallery.cinema?1:controls);
             if(controls<=0)return;
             if(extras.spaceWarning!=null)neo.warning(c,k,extras.spaceWarning);
             int mark=c.save();

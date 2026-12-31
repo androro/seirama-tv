@@ -53,6 +53,28 @@ public final class GallerySearchTest {
             live=true;cancelOnPhoto=false;
             AmbientCommons.Result first=GalleryArtists.find(worker(folder,enabled),"방탄소년단",1280,true,()->live);
             assert first!=null && first.file.isFile() && first.photo.identity.equals(MB);
+            // Next: the title changes before the disk worker restores the same recording ID.
+            BrainzQueue ids=new BrainzQueue(folder,true);
+            ArtistMatch track=new ArtistMatch("BTS","Next","Album","",Collections.emptySet());
+            AmbientCommons follow=new AmbientCommons(folder,enabled,new AmbientCache(true,50,30),track,ids);
+            ids.remember(track.key,MB,System.currentTimeMillis());
+            assert follow.handoff(first.photo,false)==ArtistTransition.Handoff.WAIT;
+            assert !track.accepts(first.photo);
+            assert follow.restoreForTransition(first.photo,false)==ArtistTransition.Handoff.KEEP;
+            assert follow.cached("BTS",0,first.photo.id,new AmbientCommons.Lookup())==null;
+            assert follow.handoff(first.photo,true)==ArtistTransition.Handoff.KEEP;
+            track.blocked=Collections.singleton(Long.toString(first.photo.id));
+            assert follow.handoff(first.photo,true)==ArtistTransition.Handoff.DROP;
+            assert stopped.handoff(first.photo,true)==ArtistTransition.Handoff.DROP;
+            ArtistMatch otherArtist=new ArtistMatch("Other","Next","", "",Collections.emptySet());
+            assert ArtistTransition.handoff(first.photo,otherArtist,true)==ArtistTransition.Handoff.WAIT;
+            assert ArtistTransition.handoff(first.photo,otherArtist,false)==ArtistTransition.Handoff.DROP;
+            ArtistMatch namesake=new ArtistMatch("BTS","New","",ArtistMatch.TULUS,Collections.emptySet());
+            assert ArtistTransition.handoff(first.photo,namesake,true)==ArtistTransition.Handoff.DROP;
+            namesake.selected=ArtistMatch.UNKNOWN;
+            assert ArtistTransition.handoff(first.photo,namesake,true)==ArtistTransition.Handoff.DROP;
+            ArtistMatch hidden=new ArtistMatch("BTS","Next","", "",Collections.singleton(Long.toString(first.photo.id)));
+            assert ArtistTransition.handoff(first.photo,hidden,true)==ArtistTransition.Handoff.DROP;
             int requests=dbCalls;
             assert requests>0 && photos==2;
             assert GalleryArtists.find(worker(folder,enabled),"BTS",1280,false,()->live).photo.id==first.photo.id;
@@ -60,6 +82,8 @@ public final class GallerySearchTest {
             AmbientSource.Photo other=new AmbientSource.Photo(ArtistSources.AUDIO,"BTS",A.replace("artist.jpg","second.jpg"));
             other.identity=MB;other.rules=ArtistEvidence.RULES;
             AmbientCache.store(folder,other,0,new byte[2000]);
+            track.blocked=Collections.emptySet();
+            assert follow.cached("BTS",0,first.photo.id,new AmbientCommons.Lookup()).photo.id==other.id;
             AmbientCommons w=worker(folder,enabled);
             assert w.cached("BTS",0,first.photo.id,new AmbientCommons.Lookup()).photo.id==other.id;
             assert w.cached("BTS",0,-1,new AmbientCommons.Lookup(),first.photo.id).photo.id==first.photo.id;

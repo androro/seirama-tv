@@ -63,6 +63,15 @@ public final class ThemeDesignTest {
             }
             for(int seed:PALETTE)for(int strength=0;strength<3;strength++){
                 int a=tone(seed,strength);
+                int monitorSeed=design==ThemeDesign.NOTHING?MONO:a;
+                readable(design.monitorBadge(monitorSeed,0xFF87DBEB),0xFF101013);
+                for(boolean dark:new boolean[]{true,false}){
+                    int tile=design.monitorTile(monitorSeed,dark);
+                    int label=design.material?text(monitorSeed,dark):0xFF101013;
+                    readable(tile,label);
+                    readable(tile,mix(label,tile,.18f));
+                    readable(tile,design.material?primary(monitorSeed,dark):label);
+                }
                 if(!design.material){
                     check(design.panel(0xFFFFD633,a)==0xFFFFD633,"Neo yellow");
                     check(design.panel(0xFF302D39,a)==0xFF302D39,"Neo lyrics");

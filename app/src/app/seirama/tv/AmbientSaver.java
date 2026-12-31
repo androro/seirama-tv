@@ -184,6 +184,9 @@ final class AmbientSaver {
         c.restore();
     }
     boolean moving(){return photos.transitioning();}
+    boolean still(long now,long age,boolean calm){
+        return !hadMusic && age>12000 && now-changed>700 && photos.still(now,calm);
+    }
     void stop(){
         session++;worker=null;ui.removeCallbacks(refresh);
         deviceName=null;networkName="";

@@ -6,7 +6,8 @@ enum ThemeDesign {
     YOU(true,  29, 23,  .25f, .95f, .16f, .065f),
     EXPRESSIVE(true,38,38,.29f,.79f,.29f,.13f),
     NOTHING(true,22,16,.19f,.98f,0,0),
-    GALLERY(true,18,14,.21f,.96f,.08f,.05f);
+    GALLERY(true,18,14,.21f,.96f,.08f,.05f),
+    ANIME(true,25,22,.245f,.88f,.20f,.085f);
 
     final boolean material;
     final float card, control, response, damping, containerTint, emphasis;
@@ -25,6 +26,7 @@ enum ThemeDesign {
             case MaterialPalette.YOU:return YOU;
             case MaterialPalette.NOTHING:return NOTHING;
             case MaterialPalette.GALLERY:return GALLERY;
+            case MaterialPalette.ANIME:return ANIME;
             default:return EXPRESSIVE;
         }
     }
@@ -34,8 +36,19 @@ enum ThemeDesign {
         return this==NOTHING?foreground:primary;
     }
     float radius(int shape){
-        if(!material || this==NOTHING || this==GALLERY)return card;
+        if(!material || this==NOTHING || this==GALLERY || this==ANIME)return card;
         return shape==1?card+15:shape==2?card*.53f:card;
+    }
+    int monitorBadge(int accent,int neoTint){
+        if(this==NEO)return neoTint;
+        if(this==NOTHING)return MaterialPalette.SIGNAL;
+        return MaterialPalette.mix(accent,0xFFFFFFFF,this==EXPRESSIVE?.06f:.23f);
+    }
+    int monitorTile(int accent,boolean dark){
+        if(this==NEO)return NeoPalette.forNight(dark).card;
+        if(this==NOTHING)return dark?0xFF090909:0xFFEFEFEF;
+        return MaterialPalette.mix(MaterialPalette.surface(accent,dark),MaterialPalette.base(accent,dark),
+                this==EXPRESSIVE?.74f:this==GALLERY?.55f:.62f);
     }
     // Light containers pair with dark foregrounds, including inside the dim player.
     int container(int accent){

@@ -26,7 +26,24 @@ final class AmbientCommons {
     private boolean restored;
     private Match audioMatch;
     private String audioStatus="";
-    private boolean catalogConflict;
+    private volatile boolean catalogConflict;
+    private volatile long rejectedPhoto=-1;
+    // Disk worker only. Restore the identity before deciding whether the displayed
+    // frame is an alternate to skip or a candidate that must be verified again.
+    ArtistTransition.Handoff restoreForTransition(AmbientSource.Photo outgoing,boolean holdOther){
+        restoreRecording();
+        if(outgoing!=null && outgoing.source==AUDIO && song!=null && ArtistMatch.validId(song.selected)
+                && song.selected.equals(outgoing.identity) && sources.use(AUDIO)){
+            ArtistIdentity facts=queue.profile(song.selected,sources.aliases,System.currentTimeMillis());
+            if(facts!=null && !facts.consistent(outgoing.country,outgoing.members))rejectedPhoto=outgoing.id;
+        }
+        return handoff(outgoing,holdOther);
+    }
+    ArtistTransition.Handoff handoff(AmbientSource.Photo photo,boolean holdOther){
+        if(catalogConflict || photo==null || photo.id==rejectedPhoto || !sources.use(photo.source) || photo.regional && !sources.local)
+            return ArtistTransition.Handoff.DROP;
+        return ArtistTransition.handoff(photo,song,holdOther);
+    }
     private boolean incomplete,hadCandidates,answered;
     private String missScope;
     private String emptyKey(){

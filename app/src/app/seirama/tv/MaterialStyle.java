@@ -33,7 +33,8 @@ final class MaterialStyle {
     }
     static boolean enabled(){return design().material;}
     static boolean expressive(){return design()==ThemeDesign.EXPRESSIVE;}
-    static boolean gallery(){return design()==ThemeDesign.GALLERY;}
+    static boolean anime(){return design()==ThemeDesign.ANIME;}
+    static boolean gallery(){return design()==ThemeDesign.GALLERY || anime();}
     static boolean nothing(){return design()==ThemeDesign.NOTHING;}
     static Spring focusSpring(float value){return design().spring(enabled()?motion():0,value);}
     static Typeface heading(){return enabled()?(expressive()?Ui.displaySemibold:Ui.semibold):Ui.bold;}
@@ -61,6 +62,7 @@ final class MaterialStyle {
         }catch(RuntimeException unavailable){systemColor=0;}
     }
     static int resolve(int app,int music,boolean playing){
+        if(anime())return AnimeMode.accent(GalleryOptions.index(AnimeMode.PALETTE,6),GalleryWall.accent);
         if(gallery())return playing && music!=0?tone(music,1):GalleryWall.accent;
         if(nothing())return MONO;
         return tone(seed(choice(1),wall(),app,music,playing,choice(2)),choice(3));
@@ -146,6 +148,14 @@ final class MaterialStyle {
         if(gallery()){
             if(f<=.01f)return;
             float d=(thick?8:5)*k*f;
+            if(anime()){
+                int glow=accent();
+                for(int i=3;i>=1;i--){
+                    float edge=d+i*4*k*f;
+                    p.setColor(Ui.alpha(glow,(i==1?.42f:i==2?.20f:.09f)*f));
+                    c.drawRoundRect(r.left-edge,r.top-edge,r.right+edge,r.bottom+edge,radius+edge,radius+edge,p);
+                }
+            }
             p.setColor(Ui.alpha(0xFFFFFFFF,f));
             c.drawRoundRect(r.left-d,r.top-d,r.right+d,r.bottom+d,radius+d,radius+d,p);
             return;

@@ -8,7 +8,7 @@ public final class NothingFaceTest {
     private static void check(boolean ok){if(!ok)throw new AssertionError();}
     public static void main(String[] args){
         check(valid(0,3)==NOTHING && OPTIONS[0][NOTHING].equals("Nothing"));
-        check(ThemeDesign.from(3)==ThemeDesign.NOTHING && ThemeDesign.from(4)==ThemeDesign.GALLERY && ThemeDesign.from(5)==ThemeDesign.EXPRESSIVE);
+        check(ThemeDesign.from(3)==ThemeDesign.NOTHING && ThemeDesign.from(4)==ThemeDesign.GALLERY && ThemeDesign.from(5)==ThemeDesign.ANIME && ThemeDesign.from(6)==ThemeDesign.EXPRESSIVE);
         for(boolean night:new boolean[]{true,false}){
             int bg=base(MONO,night),fg=text(MONO,night);
             check(Math.abs((bg&255)-(fg&255))>195);

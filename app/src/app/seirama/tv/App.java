@@ -6,8 +6,19 @@ import android.content.pm.PackageManager;
 
 /** Gives Prefs a context in every process. */
 public class App extends Application {
+    static boolean compact;
+    static int tileWidth=384;
+
     @Override public void onCreate() {
         super.onCreate();
+        android.app.ActivityManager am=getSystemService(android.app.ActivityManager.class);
+        if(am!=null){
+            android.app.ActivityManager.MemoryInfo info=new android.app.ActivityManager.MemoryInfo();
+            try{am.getMemoryInfo(info);}catch(RuntimeException ignored){}
+            compact=NeoLoad.compact(am.isLowRamDevice(),info.totalMem);
+        }
+        android.util.DisplayMetrics display=getResources().getDisplayMetrics();
+        tileWidth=NeoLoad.tileWidth(compact,Math.max(display.widthPixels,display.heightPixels));
         Prefs.init(this);
         Place.init(this);
         fireHome();

@@ -85,6 +85,7 @@ final class DreamView extends android.widget.FrameLayout implements Choreographe
     private final MusicSaver music = new MusicSaver();
     private final WeatherVisual weatherVisual=new WeatherVisual();
     private final NeoPerformance profile=NeoPrefs.performance();
+    private final boolean idleSaver=NeoPrefs.on(NeoPrefs.IDLE);
     private final NeoRuntime runtime=new NeoRuntime(this::onData);
     private boolean musicVisible;
     private final long pauseDelayMs=NeoPrefs.PAUSE_SECONDS[NeoPrefs.pauseDelay()]*1000L;
@@ -471,7 +472,9 @@ final class DreamView extends android.widget.FrameLayout implements Choreographe
         boolean moving=landscape!=null?(landscape.moving() || showMusic() && !playing.paused && syncedSong!=null):
                 showMusic()?!playing.paused:current!=null;
         NeoPerformance effective=runtime.calm()?NeoPerformance.SAVE:profile;
-        long interval=moving?effective.musicNs:effective.idleNs;
+        long now=clock();
+        long interval=NeoLoad.ambientInterval(moving?effective.musicNs:effective.idleNs,
+                moving,idleSaver,landscape!=null && landscape.still(now,now-startedAt,runtime.calm()));
         if (frameTimeNanos - lastFrame >= interval) {
             lastFrame = frameTimeNanos;
             invalidate();

@@ -38,12 +38,13 @@ final class SettingsPage extends FrameLayout implements DialogInterface {
     private EditText input;
     private ListView list;
     private View panel, illustration;
-    private boolean retain, reading;
+    private boolean retain, reading, dashboard;
     SettingsPage inSection(String name){parent+="  ›  "+name;return this;}
     SettingsPage submenu(String[] labels,DialogInterface.OnClickListener listener){
         retain=true;return setItems(labels,listener);
     }
     SettingsPage panel(View view){panel=view;return this;}
+    SettingsPage dashboard(View view){dashboard=true;return panel(view);}
     SettingsPage illustration(View view){illustration=view;return this;}
     SettingsPage article(String text){reading=true;return setMessage(text);}
     int foreground(){return fg;}
@@ -180,7 +181,8 @@ final class SettingsPage extends FrameLayout implements DialogInterface {
             oldAccess=under.getImportantForAccessibility();
             under.setImportantForAccessibility(IMPORTANT_FOR_ACCESSIBILITY_NO_HIDE_DESCENDANTS);
         }
-        if(panel!=null)place(panel,717,267,1090,635);
+        if(dashboard)place(panel,735,278,1054,614);
+        else if(panel!=null)place(panel,717,267,1090,635);
         if(illustration!=null)place(illustration,747,345,470,470);
         if(items!=null)makeList();
         ScrollView scroll=null;
@@ -200,10 +202,12 @@ final class SettingsPage extends FrameLayout implements DialogInterface {
         }
         LinearLayout bar=new LinearLayout(owner);bar.setGravity(Gravity.CENTER_VERTICAL);
         for(int id:new int[]{-2,-3,-1})if(buttons.containsKey(id)){
-            LinearLayout.LayoutParams lp=new LinearLayout.LayoutParams(0,px(68),1);
-            lp.setMargins(px(6),0,px(6),0);bar.addView(buttons.get(id),lp);
+            LinearLayout.LayoutParams lp=new LinearLayout.LayoutParams(0,px(dashboard?62:68),1);
+            if(!dashboard)lp.setMargins(px(6),0,px(6),0);
+            bar.addView(buttons.get(id),lp);
         }
-        if(panel!=null)place(bar,720,916,1084,73);
+        if(dashboard)place(bar,1563,908,226,62);
+        else if(panel!=null)place(bar,720,916,1084,73);
         else place(bar,712,input==null?916:699,1100,73);
         shown=true;
         owner.addContentView(this,new ViewGroup.LayoutParams(-1,-1));

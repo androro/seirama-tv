@@ -2,14 +2,14 @@ package app.seirama.tv;
 
 /** Seed selection and tonal roles. All accent fills accept dark text, including blue covers. */
 final class MaterialPalette {
-    static final int NEO=0, YOU=1, EXPRESSIVE=2, NOTHING=3, GALLERY=4;
+    static final int NEO=0, YOU=1, EXPRESSIVE=2, NOTHING=3, GALLERY=4, ANIME=5;
     // Distinct from dynamic tones, which always have at least one channel at 255.
     static final int MONO=0xFFEDEDED, SIGNAL=0xFFFF4943, SIGNAL_DARK=0xFFBB1720;
     static final int AUTO=0, WALL=1, APP=2, MUSIC=3, MANUAL=4;
     static final int[] PALETTE={0xFFC7ADFF,0xFF86CEFF,0xFFA1DBB7,0xFFFFB999,0xFFFFAFCA,0xFFFDE28A,0xFFD7D7DC};
     static final String[] KEYS={"matStyle","matSource","matPalette","matStrength","matShape","matMotion","matWall"};
     static final String[][] OPTIONS=Labels.options(new String[][]{
-        {"Neobrutalism","Material You","Material You Expressive",Labels.key("theme|Nothing"),"Gallery"},
+        {"Neobrutalism","Material You","Material You Expressive",Labels.key("theme|Nothing"),"Gallery","Anime"},
         {Labels.key("Automatic"),Labels.key("Wallpaper"),Labels.key("Apps"),Labels.key("Music"),"Manual"},
         {"Lavender","Ocean","Sage","Peach","Rose","Butter","Monochrome"},
         {Labels.key("Soft"),Labels.key("Medium"),Labels.key("Strong")},{Labels.key("Rounded"),Labels.key("Extra round"),Labels.key("Compact")},

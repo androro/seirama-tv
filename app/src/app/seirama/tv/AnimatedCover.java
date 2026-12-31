@@ -22,7 +22,9 @@ final class AnimatedCover implements TextureView.SurfaceTextureListener {
     }
     private static final String TAG="NeoCover";
     private final NeoPerformance profile=NeoPrefs.performance();
-    private final int edge=Math.min(640,profile.artCap);
+    private final int edge;
+    private final FrameLayout container;
+    private final int slot;
     private static final ScheduledExecutorService IO=Executors.newSingleThreadScheduledExecutor();
     private static ArtSource source;
     private final Handler ui=new Handler(Looper.getMainLooper());
@@ -43,7 +45,21 @@ final class AnimatedCover implements TextureView.SurfaceTextureListener {
     private Runnable scheduledRetry;
     private final boolean apple=NeoPrefs.artOption(NeoPrefs.APPLE_ART);
     private final boolean autoRetry=NeoPrefs.artOption(NeoPrefs.RETRY_ART);
+    // A hidden TextureView can keep its last video buffers. Detach it only when
+    // idle and outside the draw/layout pass. A quick track change reuses it.
+    private void detachIdle(){
+        if(video==null && player==null && layer.getParent()==container)container.removeView(layer);
+    }
+    private final Runnable detach=this::detachIdle;
+    private final Runnable pausedTimeout=()->{
+        if(paused && video!=null){
+            waiting=true;
+            fail();
+        }
+    };
     AnimatedCover(FrameLayout parent,int surface){
+        container=parent;slot=parent.getChildCount();
+        edge=Math.min(App.compact && surface==NeoPrefs.ART_HOME?288:640,profile.artCap);
         mode=NeoPrefs.artMode(surface);
         report=new ArtworkReport(surface);
         layer=new TextureView(parent.getContext());
@@ -75,7 +91,7 @@ final class AnimatedCover implements TextureView.SurfaceTextureListener {
         if(by==null || by.trim().isEmpty() || name.trim().isEmpty()){
             report.update(Ui.tr("Static"),Ui.tr("Title or artist not available yet."));return;
         }
-        if(!layer.isHardwareAccelerated()){
+        if(!container.isHardwareAccelerated()){
             report.update(Ui.tr("Static"),Ui.tr("Graphics acceleration unavailable."));return;
         }
         if(session.paused){waiting=true;report.update(Ui.tr("Paused"),Ui.tr("Search starts when playback resumes."));return;}
@@ -100,7 +116,9 @@ final class AnimatedCover implements TextureView.SurfaceTextureListener {
                 }
                 long bytes=file==null?0:file.length();
                 if(file!=null && token==generation)ui.post(()->{
-                    if(token!=generation || !layer.isAttachedToWindow())return;
+                    if(token!=generation || !container.isAttachedToWindow())return;
+                    ui.removeCallbacks(detach);
+                    if(layer.getParent()==null)container.addView(layer,Math.min(slot,container.getChildCount()));
                     report.video(trace.detail,pixels[0],bytes);
                     video=file;
                     layer.setAlpha(.01f);
@@ -121,7 +139,7 @@ final class AnimatedCover implements TextureView.SurfaceTextureListener {
         report.update(Ui.tr("Waiting"),trace.detail+Ui.tr(" · Retry at ")+Ui.time(System.currentTimeMillis()+delay));
         scheduledRetry=()->{
             scheduledRetry=null;
-            if(token!=generation || !layer.isAttachedToWindow())return;
+            if(token!=generation || !container.isAttachedToWindow())return;
             if(paused){waiting=true;report.update(Ui.tr("Paused"),Ui.tr("Try again when playback resumes."));return;}
             report.update(Ui.tr("Retrying"),Ui.tr("Attempt ")+(attempt+1)+Ui.tr(" of 2."));
             request(token,title,artist,seconds,attempt+1);
@@ -162,18 +180,25 @@ final class AnimatedCover implements TextureView.SurfaceTextureListener {
         if(player==null)return;
         try{
             ui.removeCallbacks(timeout);
+            ui.removeCallbacks(pausedTimeout);
             player.playing(!paused);
+            if(paused && App.compact)ui.postDelayed(pausedTimeout,12000);
             if(!paused && frames<3)ui.postDelayed(timeout,8000);
         }catch(RuntimeException | LinkageError bad){retry();}
     }
     private void release(){
         ui.removeCallbacks(timeout);
+        ui.removeCallbacks(pausedTimeout);
         Engine p=player;player=null;
         ready=false;frames=0;
         if(p!=null)p.close();
     }
     private void fail(){
         release();video=null;software=false;layer.setVisibility(View.INVISIBLE);
+        if(App.compact && layer.getParent()!=null){
+            ui.removeCallbacks(detach);
+            ui.postDelayed(detach,1000);
+        }
     }
     void stop(){
         if(title==null && video==null && pending==null)return;

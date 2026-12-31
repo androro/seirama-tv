@@ -2,6 +2,25 @@ package app.seirama.tv;
 
 /** Stable settings and shared geometry for the photographed home screen, in 1080p units. */
 final class GalleryMode {
+    static final String FOLLOW_MUSIC="galleryFollowMusic";
+    static boolean legacyFollow(boolean anime,int source,int rotation){
+        return !anime && follows(source,rotation);
+    }
+    static long remainingPause(long now,long since,long delay){
+        if(delay==0)return Long.MAX_VALUE;
+        return since<0?delay:Math.max(0,delay-Math.max(0,now-since));
+    }
+    static final String CAPTION="galleryCaption",FILENAME="galleryFilename";
+    static final int ALWAYS=0,BRIEF=1,HIDDEN=2;
+    static final long CREDIT_MS=10000;
+    static boolean showCredit(int mode,long elapsed){
+        return mode==ALWAYS || mode==BRIEF && elapsed>=0 && elapsed<CREDIT_MS;
+    }
+    static String displayName(String name){
+        if(name==null)return "";
+        int start=1+Math.max(name.lastIndexOf('/'),Math.max(name.lastIndexOf((char)92),name.lastIndexOf(':')));
+        return name.substring(start).replace('\n',' ').replace('\r',' ').trim();
+    }
     static final String SOURCE="gallerySource",INTERVAL="galleryInterval",BRIGHT="galleryBrightness",
         GLASS="galleryGlass",TYPE="galleryText",SHADE="galleryGradient",FIT="galleryFit",
         SHUFFLE="galleryShuffle",COLOR="galleryColor",CREDIT="galleryCredit",IDLE="galleryIdle",

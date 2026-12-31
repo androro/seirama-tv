@@ -4,7 +4,8 @@ import java.util.concurrent.*;
 
 /** Owned by one display. A late result for an old song cannot replace the current one. */
 final class ReadingTrack {
-    private static final ExecutorService WORKER=Executors.newSingleThreadExecutor();
+    private static final ScheduledExecutorService WORKER=Executors.newSingleThreadScheduledExecutor();
+    private static ScheduledFuture<?> idleTrim;
     private static final LatinReadings ENGINE=new LatinReadings(
             name->Prefs.context().getAssets().open("readings/"+name));
     private final boolean enabled;
@@ -23,8 +24,15 @@ final class ReadingTrack {
                 lines=new java.util.ArrayList<>(song.lines);
                 for(Karaoke.Row row:song.rows)lines.add(row.backing);
             }
-            String[] ready=ENGINE.lines(lines,hint,()->generation==token);
-            synchronized(this){if(generation==token)result=ready;}
+            try{
+                String[] ready=ENGINE.lines(lines,hint,()->generation==token);
+                synchronized(this){if(generation==token)result=ready;}
+            }finally{
+                if(App.compact){
+                    if(idleTrim!=null)idleTrim.cancel(false);
+                    idleTrim=WORKER.schedule(ENGINE::trim,20,TimeUnit.SECONDS);
+                }
+            }
         });
     }
     String[] current(){return result;}

@@ -4,7 +4,13 @@
 
 Launcher TV dengan navigasi remote, pintasan aplikasi, cuaca dan screensaver. Seirama TV adalah pengembangan independen dari [Free My TV](https://github.com/simbasjungles/free-my-tv). Untuk Android TV dan Google TV, gunakan [GitHub Releases](https://github.com/androro/seirama-tv/releases) untuk mencari APK resmi. Versi LG dan Samsung tersedia sebagai kode sumber.
 
-**Android TV v0.5.9** · [GitHub](https://github.com/androro/seirama-tv) · [Catatan perubahan](CHANGELOG.md) · [GPL-3.0-only](LICENSE) · [Kredit](NOTICE.md)
+**Android TV v0.6.0** · [GitHub](https://github.com/androro/seirama-tv) · [Catatan perubahan](CHANGELOG.md) · [GPL-3.0-only](LICENSE) · [Kredit](NOTICE.md)
+
+### Performa di Android TV
+
+Di **Setelan → Performa & Penyimpanan**, buka **Monitor performa** untuk melihat RAM aplikasi, grafis, dan RAM yang tersedia di TV. Angka PSS menghitung bagian memori yang dipakai bersama secara proporsional dan sudah mencakup grafis. Jika Android membatasi informasi proses, monitor menandai pengukuran yang hanya mencakup proses Beranda.
+
+Mode **Seimbang** tetap tersedia. **Performa adaptif** merespons tekanan memori sementara. **Hemat saat diam** mengurangi pembaruan saat tidak ada pergerakan. Di perangkat dengan RAM kecil, **Transisi ringan** melewati efek pudar layar penuh.
 
 [APK Android TV](#instal-apk-resmi-android-tv) · [Instal dengan bantuan AI](#instal-dengan-bantuan-ai) · [Dukungan perangkat](#dukungan-perangkat) · [Mulai di Android TV](#mulai-di-android-tv) · [Build dari sumber](#membangun-aplikasi) · [Privasi](PRIVACY.md) · [Kontribusi](CONTRIBUTING.md)
 
@@ -90,7 +96,11 @@ Identitas aplikasi terpisah dari Free My TV. Pengaturan dan akun versi lama tida
 <summary>Beranda, navigasi remote, dan personalisasi</summary>
 
 - **Setelan Android TV** menampilkan pilihan dan rincian di panel kanan. Ikuti petunjuk di bawah layar. Gunakan kiri atau kanan untuk nilai yang bisa disesuaikan, OK untuk memilih atau membuka daftar, dan Kembali untuk naik satu tingkat. Konfirmasi tetap muncul untuk tindakan seperti menghapus data atau mengaktifkan layanan daring.
-- **Personalisasi** dimulai dengan Material You Expressive, warna gelap, aksen otomatis dan performa Seimbang. Pilihan lain meliputi Material You, Neobrutalism, Nothing dan Gallery.
+- **Personalisasi** dimulai dengan Material You Expressive, warna gelap, aksen otomatis dan performa Seimbang. Pilihan lain meliputi Material You, Neobrutalism, Nothing, Gallery dan Anime.
+- **Anime** tersedia di **Setelan → Personalisasi → Tema**. Setelah dipilih, buka **Anime** di Personalisasi untuk mengatur palet, karakter, sumber ilustrasi, potongan gambar, Panorama, Cinema dan kelopak sakura. Empat ilustrasi tersedia secara offline dan empat lainnya bisa diunduh. Pilih **Sumber wallpaper → Koleksi online** dan centang Pepper&Carrot, Wallhaven atau keduanya, lalu simpan dan konfirmasi. Untuk mengubah pilihan, buka **Penyedia online**. Pilihan lama tetap berlaku. Kategori Wallhaven meliputi Acak, Sakura, Kota Anime, Malam Anime, Pemandangan Anime, Keseharian dan Karakter Anime. Filter Pepper&Carrot berlaku terpisah. Wallpaper diunduh bertahap. Pilih **Sembunyikan wallpaper ini** untuk melewati gambar aktif atau **Wallpaper tersembunyi** untuk mengatur ulang pilihan. Beranda memakai ilustrasi bawaan jika koleksi kosong. Sumber TV atau USB hanya menggunakan gambar yang dipilih. Tekan arah untuk keluar dari Panorama. Setelan Gallery dan screensaver tetap terpisah. Lihat [kredit ilustrator](NOTICE.md).
+- **Koleksi Ambient** di **Setelan → Screensaver → Koleksi gambar** menyediakan Gallery (pemandangan atau foto pribadi) dan Anime. Pilih Anime lalu **Pengaturan Anime** untuk memilih ilustrasi bawaan, koleksi online, cache atau TV/USB. Pilihan sumber, kategori, berkas dan waktu mengikuti pengaturan Ambient sendiri. Cache ilustrasi dan daftar Wallhaven tersembunyi dipakai bersama Beranda.
+- **Foto artis saat musik diputar** di **Personalisasi → Gallery** atau **Personalisasi → Anime** bisa diatur terpisah. Pencarian daring dan warna album bersifat opsional. Di Ambient, pilih **Latar saat musik → Foto artis** atau **Tetap gunakan koleksi**. Jika foto tidak ditemukan, koleksi pilihan tetap tersedia. Waktu kembali saat jeda bisa diatur di masing-masing tampilan.
+- **Kredit wallpaper** di **Personalisasi → Anime** atau **Personalisasi → Gallery** mengatur teks di kiri bawah untuk masing-masing tema. Pilih Selalu tampil, Tampil 10 detik atau Sembunyikan. Pengaturan juga berlaku saat Panorama dan Cinema. Nama berkas lokal opsional dan dinonaktifkan secara bawaan. Informasi sumber dan lisensi dapat dilihat di Kredit dan sumber foto.
 - **Beranda** menampilkan Lanjutkan Menonton jika tersedia. Gunakan tombol arah untuk berpindah kartu. Tahan OK pada aplikasi untuk membuka menu tindakan. Eksplorasi menampilkan feed atau pintasan sesuai dukungan aplikasi.
 - **Pengelompokan setelan** menyatukan mode malam di Personalisasi, urutan dan visibilitas kartu di Kelola Widget, serta indikator kamera di Kamera CCTV. Di Musik & Lirik, pilih Tampilan lirik untuk mengatur bacaan Latin dan terjemahan. Screensaver punya pilihan tampilan lirik sendiri. Pengaturan vokal latar, hitung mundur dan penyedia berlaku untuk keduanya.
 

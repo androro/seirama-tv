@@ -190,7 +190,8 @@ final class AboutScreen {
         }catch(IOException e){return Ui.tr("This document could not be opened.");}
     }
     private String history(){
-        return "0.5.9   ·   31.12.2026\n"+Ui.tr("Backup & Migration: save Gallery, Ambient and location preferences. Imports keep settings missing from older files.")+
+        return "0.6.0   ·   31.12.2026\n"+Ui.tr("Performance & Stability brings lighter navigation, adaptive image caching, idle power saving and a RAM monitor.")+" "+Ui.tr("Ambient offers Gallery and Anime collections. Artist photos can follow playback independently on each Home theme and in Ambient.")+
+                "\n\n0.5.9   ·   31.12.2026\n"+Ui.tr("Backup & Migration: save Gallery, Ambient and location preferences. Imports keep settings missing from older files.")+
                 "\n\n0.5.8   ·   31.12.2026\n"+Ui.tr("The GitHub logo follows your theme in About and the developer profile. Official Android builds check GitHub Releases weekly. You can also check manually in Advanced settings.")+
                 "\n\n0.5.7   ·   30.12.2026\n"+Ui.tr("About and the developer profile now use the GitHub logo.")+
                 "\n\n0.5.6   ·   30.12.2026\n"+Ui.tr("Open the creator profile in About for GitHub and optional support via QRIS or SociaBuzz.")+

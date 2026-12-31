@@ -21,6 +21,8 @@ public final class LatinReadingsTest {
         for(String s:skip)check(s==null,"Latin rows should not repeat");
         check(latin("私は今日図書館へ行きます","").equals("watashi wa kyō toshokan e ikimasu"),"kanji and particles");
         check(latin("花火","はなび").equals("hanabi"),"kanji in Japanese song");
+        engine.trim();
+        check(latin("花火","はなび").equals("hanabi"),"reload after compact mode releases the dictionary");
         check(latin("ヒロイン","").equals("hiroin"),"katakana");
         check(latin("夜空に花火が見える","").equals("yozora ni hanabi ga mieru"),"Japanese spacing");
         check(latin("愛とMusic！","").contains("Music"),"English retained");

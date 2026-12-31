@@ -1,5 +1,18 @@
 # Catatan perubahan
 
+## 0.6.0 · 31 Desember 2026 · Performance & Stability
+
+- Ambient menyediakan Gallery dan Anime dengan pilihan gambar sendiri. Foto artis, warna album di Beranda dan waktu kembali saat jeda bisa diatur per tampilan.
+- Koleksi online menggabungkan Wallhaven dan Pepper&Carrot sesuai pilihan pengguna. Kredit teks di Anime dan Gallery bisa ditampilkan terus, 10 detik atau disembunyikan secara terpisah.
+- Wallhaven tersedia di tema Anime dengan 16 karya kurasi, tujuh pilihan kategori termasuk acak, kredit, cache 50 MB selama 30 hari, serta opsi sembunyikan dan pulihkan.
+- Anime menjadi tema keenam dengan enam palet, ilustrasi sesuai waktu TV, koleksi pilihan, dukungan gambar lokal, Mode Cinema dan kelopak sakura opsional.
+
+- Monitor performa menampilkan RAM Seirama (PSS), bagian untuk grafis, sisa RAM TV, CPU Beranda, FPS animasi terakhir, dan cache musik.
+- TV dengan RAM kecil menyesuaikan ukuran gambar dan melepaskan cache halaman yang tersembunyi. Transisi ringan melewati efek pudar layar penuh saat berganti tab.
+- Hemat saat diam mengurangi frekuensi pembaruan Beranda dan foto Ambient. Pemutaran lirik dan jam tetap mengikuti waktu.
+- Pratinjau CCTV menunggu sebentar saat berpindah kartu. Pemutar sampul melepas sumber daya ketika dijeda lama di TV dengan RAM kecil.
+- Pilihan performa dan pengaturan lama dipertahankan. Ekspor setelan mencakup pilihan Hemat saat diam.
+
 ## 0.5.9 · 31 Desember 2026
 
 - Memperluas cadangan setelan Gallery, Ambient, dan lokasi. Impor mempertahankan pilihan yang tidak ada di berkas lama.

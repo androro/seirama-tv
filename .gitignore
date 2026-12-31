@@ -67,6 +67,7 @@ tools/.i18n-cache.json
 *.png
 !app/assets/symbols/*.png
 !app/assets/ambient-selfoss.jpg
+!app/assets/anime/[0-3].jpg
 !app/res/drawable-nodpi/icon.png
 !app/res/drawable-nodpi/free_my_tv.png
 !app/res/drawable-nodpi/androro.png

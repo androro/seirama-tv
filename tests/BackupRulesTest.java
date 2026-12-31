@@ -43,7 +43,7 @@ public final class BackupRulesTest {
         }
         check(BackupRules.managed().contains("shelf") && BackupRules.managed().contains("watchOff")
                 && BackupRules.managed().containsAll(Arrays.asList("neoExploreOff","neoAccent","neoOrder","neoCard7","neoLatinReading"))
-                && BackupRules.managed().size() == 92 + 8 + 72 + 10 + 3 + 2
+                && BackupRules.managed().size() == 97 + 8 + 80 + 10 + 3 + 2 + 1 + 2 + 9
                 && new java.util.HashSet<>(BackupRules.managed()).size() == BackupRules.managed().size(), "the managed list");
         for(String key:new String[]{"nothingDots","nothingClock","nothingLed","nothingCctv"})
             check(BackupRules.managed().contains(key) && ok(key,true) && !ok(key,1),key);
@@ -54,14 +54,26 @@ public final class BackupRulesTest {
             check(BackupRules.managed().contains(key) && ok(key,0) && ok(key,1) && ok(key,2)
                     && !ok(key,3) && !ok(key,-1) && !ok(key,true),key);
         check(ok("wxVillage","99.11.22.3333") && !ok("wxVillage",7) && ok("wxProvince","Wilayah Uji") && ok("wxNowcast",true) && !ok("wxInterval",3),"weather preferences");
-        check(ok("matStyle",2) && ok("matStyle",3) && ok("matStyle",4) && !ok("matStyle",5) && !ok("matShape",3) && ok("matMode","dark"),"Theme style");
+        check(ok("matStyle",2) && ok("matStyle",3) && ok("matStyle",4) && ok("matStyle",5) && !ok("matStyle",6) && !ok("matShape",3) && ok("matMode","dark"),"Theme style");
+        for(String key:new String[]{"animeCaption","galleryCaption"})
+            check(ok(key,0) && ok(key,1) && ok(key,2) && !ok(key,3) && !ok(key,-1),key);
+        check(ok("ambientBackdrop",1) && !ok("ambientBackdrop",2) && ok("ambientCaption",2),"Ambient collection");
+        check(ok("saverAnimeTime",true) && ok("saverAnimeWallCategory",6) && ok("saverAnimeGroup",3),"Ambient illustration filters");
+        check(ok("animeArtistPause",2) && ok("galleryArtistPause",2) && !ok("galleryArtistPause",3),"Per-theme pause");
+        for(String privateKey:new String[]{"saverAnimeUris","saverAnimeSource","saverAnimeProviders","animeArtistSearch","animeFollowMusic","galleryFollowMusic"})
+            check(!ok(privateKey,true) && !ok(privateKey,1) && !ok(privateKey,"content://test"),privateKey);
+        check(!ok("animeProviders",3) && !ok("animeFilename",true) && !ok("galleryFilename",true),"Consent remains per device");
+        check(ok("animeWallCategory",6) && !ok("animeWallCategory",7) && !ok("animeSource",4),"Wallhaven consent stays local");
+        check(ok("animeTime",true) && ok("animePetals",false) && ok("animeCinema",true) && ok("animeSmart",true),"Anime visuals");
+        check(ok("animePalette",5) && !ok("animePalette",6) && ok("animeGroup",3) && !ok("animeIdle",4),"Anime options");
+        check(!ok("animeSource",1) && !ok("animeUris","content://private"),"Local sources and consent stay on this TV");
         check(ok("matPalette",6) && !ok("matPalette",7) && ok("matSource",4) && !ok("matSource",5),"Material color");
         check(ok("neoAppOptions", "all") && ok("neoAppOptions", "apps") && !ok("neoAppOptions", "folder"), "Neo hold menu");
         check(ok("neoGridOrder","org.first,org.second") && ok("neoHiddenApps","org.hidden") && !ok("neoHiddenApps","org/bad"), "app lists");
         check(ok("neoTapSeek",true) && ok("neoTapSeek",false) && !ok("neoTapSeek",1),"tap to seek");
         check(ok("neoBackingSync",true) && ok("neoBackingSync",false) && !ok("neoBackingSync",1),"backing sync");
-        for(String key:new String[]{"neoAdaptive","neoFastHome","neoLazyLoad","neoSmartCache","neoSmoothPages"})
-            check(ok(key,true) && ok(key,false) && !ok(key,1),key);
+        for(String key:new String[]{"neoAdaptive","neoFastHome","neoLazyLoad","neoSmartCache","neoSmoothPages","neoIdleSaver"})
+            check(BackupRules.managed().contains(key) && ok(key,true) && ok(key,false) && !ok(key,1),key);
         for(String flag:new String[]{"neoDuet","neoBacking","neoGradient","neoVinyl","neoNightMode",
                 "neoLowSpace","neoQuickPanel","neoCard8","neoSaverLatin"})
             check(BackupRules.managed().contains(flag) && ok(flag,true) && ok(flag,false) && !ok(flag,1),flag);

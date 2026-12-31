@@ -75,7 +75,7 @@ final class HomeApps {
     /** A folder in All Apps: `children` are its apps. */
     static final int FOLDER = 12;
     /** Image size of each card (16:9; on screen it shows up to ~330 px wide). */
-    static final int TILE_W = 384, TILE_H = 216;
+    static final int TILE_W = App.tileWidth, TILE_H = TILE_W * 9 / 16;
 
     static final class Item {
         int kind;
@@ -210,6 +210,17 @@ final class HomeApps {
     /** The TV's inputs as the shelf last read them (each one's key, icon and name); null while the saved shelf names none. */
     private static volatile String shelfInputs;
     private static final Map<String, Bitmap> LOGOS = new HashMap<>();   // key → colored logo with no background
+
+    /** Only the shelf stays warm after All Apps has been idle. Views holding a tile
+     * can still draw it. Never recycle a shared bitmap or wait for these locks on UI. */
+    static void trimTiles(Set<String> keep){
+        synchronized(HomeApps.class){
+            TILES.keySet().retainAll(keep);
+        }
+        synchronized(LOGOS){
+            LOGOS.keySet().removeIf(k->!keep.contains(k.startsWith("own:")?k.substring(4):k));
+        }
+    }
 
     /**
      * Home screen apps. `extract`: also lifts the logos that are not on disk yet (slow: background only); without it,
@@ -1768,11 +1779,12 @@ final class HomeApps {
         float size = TILE_H * 0.3f;
         Symbols.warm(c, it.symbol, size);
         Symbols.draw(c, canvas, it.symbol, TILE_W / 2f, TILE_H * 0.37f, size, 0xF2FFFFFF);
-        TextPaint name = new TextPaint(Ui.text(Ui.medium, 40, 0xF2FFFFFF));
+        float scale=TILE_W/384f;
+        TextPaint name = new TextPaint(Ui.text(Ui.medium, 40*scale, 0xF2FFFFFF));
         name.setTextAlign(Paint.Align.CENTER);
         // A long name (an input renamed in the TV's settings) shrinks a little before it gets cut, as in the drawer.
-        float room = TILE_W - 48, wide = name.measureText(label);
-        if (wide > room) name.setTextSize(Math.max(30, 40 * room / wide));
+        float room = TILE_W - 48*scale, wide = name.measureText(label);
+        if (wide > room) name.setTextSize(scale*Math.max(30, 40 * room / wide));
         canvas.drawText(TextUtils.ellipsize(label, name, room, TextUtils.TruncateAt.END).toString(), TILE_W / 2f, TILE_H * 0.8f, name);
         b.setHasMipMap(true);
         INPUT_TILES.put(it.key, b);
