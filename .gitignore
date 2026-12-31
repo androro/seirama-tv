@@ -12,6 +12,7 @@
 *.jpg
 *.jpeg
 *.webp
+!/web/preview.webp
 *.tgz
 *.7z
 *.rar
